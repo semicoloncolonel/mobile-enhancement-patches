@@ -1,3 +1,16 @@
+# [1.4.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.34...v1.4.0-dev.35) (2026-12-12)
+
+
+### Bug Fixes
+
+* Keep the App dropdown's validations when syncing the forms ([65060d7](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/65060d7cef619fc13d2eb4f4078471fc80fc7236))
+* Make the App dropdown required again in the Patches form ([5388588](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5388588770bb329fed03e01b86db7d61210a8307))
+
+
+### Features
+
+* Let the request check mark a request not doable ([c200104](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c2001046691a854c35048e414ed6f54f5b002c04))
+
 # [1.4.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.33...v1.4.0-dev.34) (2026-12-12)
 
 
