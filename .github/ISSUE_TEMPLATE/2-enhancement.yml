@@ -17,7 +17,7 @@ body:
         - A patch causes a new problem, such as out-of-sync subtitles.
         - A patch does not do what [What the patches do](https://github.com/semicoloncolonel/mobile-enhancement-patches/blob/main/docs/patches.md) says it does.
 
-        To ask for a new app, a new patch, or another app version, use the [New app or patch request](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new?template=3-new-app-or-patch.yml) form.
+        To suggest a new app, a new patch, or another app version, post it in [Ideas](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/ideas).
 
         Thank you for helping improve a patch. I maintain these patches as a volunteer, so complete requests are the quickest to act on. A screenshot of the part of the app you would like changed helps the most. Before you submit, remove or cover any private information, such as your email address, account name, phone number, or location, in text and screenshots. If the patches are useful to you and you would like to support the work, you can [buy me a coffee](https://buymeacoffee.com/steven). It is optional.
 
