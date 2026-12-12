@@ -18,6 +18,10 @@ body:
           required: true
         - label: "I read the pinned post, and this idea is not out of scope or on the list of apps that cannot be patched."
           required: true
+        - label: "I read [What the patches do](https://github.com/semicoloncolonel/mobile-enhancement-patches/blob/main/docs/patches.md), and no patch in this source already does this."
+          required: true
+        - label: "I searched the [Morphe patches site](https://morphe-patches.software/) and no other patch source already does this."
+          required: true
   - type: dropdown
     id: kind
     attributes:
