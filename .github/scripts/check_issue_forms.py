@@ -1,7 +1,8 @@
-"""Checks that the issue forms' App dropdowns list every app the patches support,
-and that docs/apps.md and the README's app counts match those apps. Also checks
-each form's description against GitHub's limit: GitHub hides a form whose
-description is longer than 200 characters, without any warning.
+"""Checks that the App dropdowns in the issue forms and the Patches discussion form
+list every app the patches support, and that docs/apps.md and the README's app
+counts match those apps. Also checks each form's description against GitHub's
+limit: GitHub hides a form whose description is longer than 200 characters,
+without any warning.
 
 This compares them with the Compatibility names in the patches, leaving out the
 apps build.gradle.kts excludes from the bundle, and with each other.
@@ -34,7 +35,8 @@ import re
 import sys
 from pathlib import Path
 
-FORMS = [Path(".github/ISSUE_TEMPLATE/0-version-or-build.yml"), Path(".github/ISSUE_TEMPLATE/1-bug-report.yml")]
+FORMS = [Path(".github/ISSUE_TEMPLATE/0-version-or-build.yml"), Path(".github/ISSUE_TEMPLATE/1-bug-report.yml"),
+         Path(".github/DISCUSSION_TEMPLATE/patches.yml")]
 
 
 def excluded_globs():
