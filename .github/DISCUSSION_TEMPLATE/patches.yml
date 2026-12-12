@@ -8,7 +8,7 @@ body:
 
         If someone has already posted your idea, upvote it with the arrow on the first post instead of starting a new one. Votes on one post are how I see what people want most. A comment that says only "+1" does not count as a vote.
 
-        This category is for apps that the patches already support. To suggest an app that is not supported yet, use [Apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/apps). For an Android TV app or patch, use the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose) instead.
+        This category is for ideas for new or enhanced patches of a supported app, such as widening an ad patch to cover more ads. To suggest an app that is not supported yet, use [Apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/apps). For an Android TV app or patch, use the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose) instead.
   - type: checkboxes
     id: before
     attributes:
@@ -20,15 +20,6 @@ body:
           required: true
         - label: "The app is on the [supported apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/blob/main/docs/apps.md) list."
           required: true
-  - type: dropdown
-    id: kind
-    attributes:
-      label: Type of idea
-      options:
-        - A new patch
-        - Patch support for another version of the app
-    validations:
-      required: true
   - type: input
     id: app
     attributes:
@@ -48,14 +39,14 @@ body:
     id: version
     attributes:
       label: App version
-      description: The version you have installed, from the app's page in Android Settings. For a version request, this is the version you want supported.
+      description: The version you have installed, from the app's page in Android Settings.
     validations:
       required: true
   - type: textarea
     id: request
     attributes:
       label: What the patch should do
-      description: For example, which ads, prompts, or tracking to remove. Screenshots help. For a version request, write which patches you use.
+      description: For example, which ads, prompts, or tracking to remove. Screenshots help.
     validations:
       required: true
   - type: textarea

@@ -1,6 +1,6 @@
 # Read this first: how ideas work
 
-The Ideas section is where you can suggest phone apps and patches, and vote on what other people have suggested. Post an app that is not supported yet in [Apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/apps), and a new patch or a request for patch support for another version of a supported app in [Patches](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/patches). Android TV ideas go to the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions).
+The Ideas section is where you can suggest phone apps and patches, and vote on what other people have suggested. Post an app that is not supported yet in [Apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/apps), and a new or enhanced patch of a supported app in [Patches](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/patches). Android TV ideas go to the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions).
 
 ## How to suggest and vote
 

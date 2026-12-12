@@ -8,7 +8,7 @@ body:
 
         If someone has already posted your idea, upvote it with the arrow on the first post instead of starting a new one. Votes on one post are how I see what people want most. A comment that says only "+1" does not count as a vote.
 
-        This category is for phone apps that the patches do not support yet. For a new patch, or for patch support for another version of an app that is already supported, use [Patches](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/patches). For an Android TV app or patch, use the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose) instead.
+        This category is for phone apps that the patches do not support yet. For a new or enhanced patch of an app that is already supported, use [Patches](https://github.com/semicoloncolonel/mobile-enhancement-patches/discussions/categories/patches). For an Android TV app or patch, use the [TV patch source's discussions](https://github.com/semicoloncolonel/tv-stream-patches/discussions). To report a problem with a patch that already exists, [open an issue](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose) instead.
   - type: checkboxes
     id: before
     attributes:
