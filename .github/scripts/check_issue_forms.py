@@ -322,7 +322,11 @@ def apps_md_against(apps, universal, fix):
 def fix_forms(apps):
     for form in FORMS:
         text = form.read_text()
-        block = re.search(r"(id: app\n.*?options:\n)(.*?)(?=\n\s+- \"Other|\n  - type:)", text, re.S)
+        # The options end at an "Other" option, the dropdown's validations, or the
+        # next field. The Patches discussion form has no "Other" option, so its
+        # validations must stop the match too, or the rewrite would drop them.
+        block = re.search(r"(id: app\n.*?options:\n)(.*?)(?=\n\s+- \"Other|\n    validations:|\n  - type:)",
+                          text, re.S)
         if not block:
             continue
         indent = re.match(r"(\s+)- ", block.group(2)).group(1)
