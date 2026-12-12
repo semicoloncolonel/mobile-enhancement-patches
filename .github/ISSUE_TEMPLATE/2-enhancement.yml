@@ -32,7 +32,7 @@ body:
           required: true
         - label: "I searched the [open and closed issues](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues?q=is%3Aissue) and did not find this enhancement."
           required: true
-        - label: "Unless otherwise stated, I understand that none of the patches bypass paywalls or unlock paid content."
+        - label: "I understand that requests to bypass a paywall or unlock premium features are not accepted."
           required: true
         - label: "The patch works. This request asks it to do more, and it is not a report of something that does not work."
           required: true
