@@ -155,6 +155,8 @@ body:
         - "Yonhap News English"
         - "YouTube TV"
         - "Zedge Wallpapers & Ringtones"
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
