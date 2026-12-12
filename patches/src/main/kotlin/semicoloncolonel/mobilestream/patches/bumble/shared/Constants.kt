@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.bumble.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -20,6 +21,9 @@ object Constants {
             // a version can be listed only once, so no code is pinned and both
             // builds are accepted.
             AppTarget("5.495.0"),
+            // As with 5.495.0, no code is pinned, so every build of 5.496.0
+            // is accepted. The APKPure copy is 4165, a 32-bit ARM build.
+            devTarget("5.496.0"),
         )
     )
 
