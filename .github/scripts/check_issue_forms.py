@@ -1,7 +1,8 @@
-"""Checks that the issue forms' App dropdowns list every app the patches support,
-and that docs/apps.md and the README's app counts match those apps. Also checks
-each form's description against GitHub's limit: GitHub hides a form whose
-description is longer than 200 characters, without any warning.
+"""Checks that the App dropdowns in the issue forms and the Patches discussion form
+list every app the patches support, and that docs/apps.md and the README's app
+counts match those apps. Also checks each form's description against GitHub's
+limit: GitHub hides a form whose description is longer than 200 characters,
+without any warning.
 
 This compares them with the Compatibility names in the patches, leaving out the
 apps build.gradle.kts excludes from the bundle, and with each other.
@@ -35,7 +36,7 @@ import sys
 from pathlib import Path
 
 FORMS = [Path(".github/ISSUE_TEMPLATE/0-version-or-build.yml"), Path(".github/ISSUE_TEMPLATE/1-bug-report.yml"),
-         Path(".github/ISSUE_TEMPLATE/2-enhancement.yml")]
+         Path(".github/DISCUSSION_TEMPLATE/patches.yml")]
 
 
 def excluded_globs():
@@ -321,7 +322,11 @@ def apps_md_against(apps, universal, fix):
 def fix_forms(apps):
     for form in FORMS:
         text = form.read_text()
-        block = re.search(r"(id: app\n.*?options:\n)(.*?)(?=\n\s+- \"Other|\n  - type:)", text, re.S)
+        # The options end at an "Other" option, the dropdown's validations, or the
+        # next field. The Patches discussion form has no "Other" option, so its
+        # validations must stop the match too, or the rewrite would drop them.
+        block = re.search(r"(id: app\n.*?options:\n)(.*?)(?=\n\s+- \"Other|\n    validations:|\n  - type:)",
+                          text, re.S)
         if not block:
             continue
         indent = re.match(r"(\s+)- ", block.group(2)).group(1)

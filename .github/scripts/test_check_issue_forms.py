@@ -119,6 +119,21 @@ body:
     id: version
 """
 
+# The Patches discussion form: no "Other" option, and the App dropdown is required.
+FORM_WITHOUT_OTHER = """title: "patch: "
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - "Alpha"
+    validations:
+      required: true
+  - type: input
+    id: version
+"""
+
 
 def compatibility(name, package, version, experimental=False):
     return {"name": name, "packageName": package, "apkFileType": "APKM",
@@ -190,6 +205,17 @@ class FixTest(unittest.TestCase):
         self.assertEqual(output.strip().splitlines()[-1],
                          'docs/apps.md: move the apps under "## Unsorted" into their sections, '
                          "and fill in their Get it from")
+
+    def test_fix_keeps_validations_on_a_form_without_other(self):
+        form = Path(".github/DISCUSSION_TEMPLATE/patches.yml")
+        self.assertIn(form, forms.FORMS)
+        form.write_text(FORM_WITHOUT_OTHER)
+        self.run_script("--fix")
+        self.assertEqual(form.read_text(), FORM_WITHOUT_OTHER.replace(
+            '        - "Alpha"\n', '        - "Alpha"\n        - "Beta"\n'))
+        self.run_script("--fix")
+        self.assertIn("    validations:\n      required: true\n", form.read_text(),
+                      "a run with nothing to change keeps the validations")
 
     def test_fix_twice_changes_nothing_more(self):
         self.run_script("--patches-list", "patches-list.json", "--fix")
