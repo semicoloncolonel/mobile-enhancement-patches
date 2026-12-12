@@ -14,24 +14,38 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants
 
-// HBO Max 22.0.0.321 (phone) and 22.0.0.36 (Android TV) share Discovery's
-// player. Its TrackSelectionFactory builds Media3's adaptive selection, a BOLA
-// selection, or a hybrid of the two, depending on the ABR config from the
-// server. All of them extend Media3's BaseTrackSelection, and the player reads
-// the rendition to play from getSelectedIndex().
+// Force highest quality: HBO Max phone 22.0.0.321 and later, and 7.14.0.530.
+// Discovery's player builds Media3's adaptive selection, a BOLA selection, or
+// a hybrid of the two, depending on the ABR config from the server. All of them
+// extend Media3's BaseTrackSelection, and the player reads the rendition to
+// play from getSelectedIndex(). Two levers, matched to that player:
 //
-// 1. Each getSelectedIndex() of those classes now returns
-//    HboQuality.index(this): the rendition at the chosen height, or the
-//    closest one below it. Audio and text tracks keep the app's own choice,
-//    kept as getSelectedIndex$msp(). R8 compiled these methods with one
-//    register, so the hook reuses p0 instead of wrapping the code in place.
-// 2. The track selector passes over renditions larger than its viewport, which
-//    the Android TV app sets to its 1920x1080 interface size on a 4K Shield.
-//    For 2160, the viewport is at least 3840x2160.
+// 1. Track selection (Resolution option). Each getSelectedIndex() of those
+//    classes now returns HboQuality.index(this): the rendition at the chosen
+//    height, or the closest one below it. Audio and text tracks keep the app's
+//    own choice, kept as getSelectedIndex$msp(). R8 compiled these methods with
+//    one register, so the hook reuses p0 instead of wrapping the code in place.
+//    The track selector also passes over renditions larger than its viewport;
+//    for 2160 the viewport is at least 3840x2160.
 //
-// The server decides which renditions exist. On 2026-11-08 a Shield on a 4K
-// plan received at most 1920x1080 for both Harry Potter 5 and The Pitt, with
-// 2160 chosen, so 2160 plays the highest rendition HBO sends.
+// 2. Decode capability (Decode check option, off by default). Media3 decides
+//    decodability in MediaCodecInfo. "Size and frame rate" forces
+//    isVideoSizeAndRateSupportedV21 true, the performance-point gate, while
+//    the codec, profile, and mime checks stay honest. "All formats" also forces
+//    isFormatSupported(Context, Format) true, for a device that under-reports
+//    codec support; forcing a format the device cannot decode makes playback
+//    stutter or fail. A build that inlines or renames a method skips it.
+//
+// The server decides which renditions exist, from the plan and from the device
+// identity it records when the session starts (bootstrap), not from the device
+// description in the playback request. On 2026-12-11 a Galaxy S25 Ultra on the
+// Standard plan received Dune: Part Two, a 4K Dolby Vision title, as SDR at up
+// to 1920x800, even with the request rewritten to a 4K, BT.2020, Android TV
+// sink. Standard includes 1080p only; 4K and HDR need Premium.
+//
+// This patch replaces Video quality and Force decode capability. The
+// Resolution option keeps its key; the old Aggressive switch is the "All
+// formats" value of the Decode check option.
 
 private const val HYBRID = "Lcom/discovery/player/tracks/HybridTrackSelection;"
 private const val BASE_TRACK_SELECTION = "Landroidx/media3/exoplayer/trackselection/BaseTrackSelection;"
@@ -41,10 +55,30 @@ internal object TrackSelectorViewportFingerprint : Fingerprint(
     strings = listOf("4K- Track selector viewport size "),
 )
 
+private const val MEDIACODEC_INFO = "Landroidx/media3/exoplayer/mediacodec/MediaCodecInfo;"
+
+internal object VideoSizeAndRateSupportedFingerprint : Fingerprint(
+    custom = { method, classDef ->
+        classDef.type == MEDIACODEC_INFO &&
+            method.name == "isVideoSizeAndRateSupportedV21" &&
+            method.returnType == "Z"
+    },
+)
+
+internal object IsFormatSupportedFingerprint : Fingerprint(
+    custom = { method, classDef ->
+        classDef.type == MEDIACODEC_INFO &&
+            method.name == "isFormatSupported" &&
+            method.returnType == "Z" &&
+            method.parameterTypes.size == 2 &&
+            method.parameterTypes.first().toString() == "Landroid/content/Context;"
+    },
+)
+
 @Suppress("unused")
-val videoQualityPatch = bytecodePatch(
-    name = "Video quality",
-    description = "Plays the video resolution you choose instead of letting the app pick one. " +
+val forceHighestQualityPatch = bytecodePatch(
+    name = "Force highest quality",
+    description = "Plays the resolution you choose instead of letting the app pick one. " +
         "Videos can buffer if your connection is too slow for it.",
     default = false,
 ) {
@@ -61,6 +95,21 @@ val videoQualityPatch = bytecodePatch(
         description = "The resolution to play. When a title does not have it, the closest lower one plays.",
         required = true,
     ) { it in setOf("480", "720", "1080", "2160") }
+
+    val decodeCheck by stringOption(
+        key = "decodeCheck",
+        default = "none",
+        values = mapOf(
+            "Off" to "none",
+            "Size and frame rate" to "sizeRate",
+            "All formats" to "all",
+        ),
+        title = "Decode check (experimental)",
+        description = "Makes the app treat video as decodable so it can request higher renditions. " +
+            "Size and frame rate keeps the codec checks. All formats is for a device that under-reports " +
+            "codec support and is more likely to break playback.",
+        required = true,
+    ) { it in setOf("none", "sizeRate", "all") }
 
     execute {
         val height = resolution!!.toInt()
@@ -133,6 +182,19 @@ val videoQualityPatch = bytecodePatch(
         )
 
         if (hooked == 0) throw PatchException("HBO Max: no track selection to hook")
+
+        // Decode capability. methodOrNull, so a build that inlines or renames a
+        // method is skipped instead of failing every other HBO Max patch.
+        val returnTrue = "const/4 v0, 0x1\nreturn v0"
+        if (decodeCheck != "none") {
+            val sizeRate = VideoSizeAndRateSupportedFingerprint.methodOrNull
+            sizeRate?.addInstructions(0, returnTrue)
+            val format = if (decodeCheck == "all") IsFormatSupportedFingerprint.methodOrNull else null
+            format?.addInstructions(0, returnTrue)
+            if (sizeRate == null && format == null) {
+                throw PatchException("HBO Max: no MediaCodecInfo capability method to force")
+            }
+        }
 
         // The chosen resolution.
         mutableClassDefBy(QUALITY).methods.first { it.name == "targetHeight" }.addInstructions(
