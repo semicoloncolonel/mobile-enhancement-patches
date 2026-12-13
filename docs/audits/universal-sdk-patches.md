@@ -1,6 +1,6 @@
 # Universal SDK patches
 
-Date: 2026-12-07. Branch: `feat/universal-sdk-patches`. Design: [docs/plans/2026-12-07-universal-sdk-patches-design.md](../plans/2026-12-07-universal-sdk-patches-design.md).
+Date: 2026-12-07. Branch: `feat/universal-sdk-patches`.
 
 **Update, 2026-12-10.** The per-SDK patches were merged into patches named for what they do: Block attribution trackers (AppsFlyer, Adjust, Kochava), Hide marketing pop-ups (Braze, Airship), and Reject cookie consent (OneTrust, Sourcepoint). An app without the SDK is now left unchanged instead of refused, because a refusal stopped the whole patch run and users could not tell which SDKs an app bundles. A patch still stops when the SDK is present but its hook is not found. The "Refused" cells below now mean "left unchanged", and the table is kept as a record of which app bundles which SDK.
 
