@@ -30,9 +30,9 @@ private const val BLOCKER = "Lsemicoloncolonel/mobilestream/extension/retailmeno
 // permissions, and the app's root screen then fails to load. 10.1.0's root
 // screen checks background location at startup, so the shared "Block
 // background location" patch, which removes that permission from the
-// manifest, left RetailMeNot 10.1.0 on a blank screen. For RetailMeNot, the
-// Background location option of Hide device identifiers denies it here
-// instead (retailMeNotBackgroundLocationPatch below).
+// manifest, left RetailMeNot 10.1.0 on a blank screen. In RetailMeNot and
+// other Expo apps, the Background location option of Hide device identifiers
+// denies it here instead (expoBackgroundLocationPatch below).
 
 internal object IsPermissionGrantedFingerprint : Fingerprint(
     definingClass = SERVICE,
@@ -116,16 +116,34 @@ val removeLocationAccessPatch = bytecodePatch(
     }
 }
 
-// Part of Hide device identifiers: runs only on RetailMeNot, and only when its
-// "backgroundLocation" option is on. The option removes the permission from
-// the manifest in every other app.
-internal val retailMeNotBackgroundLocationPatch = bytecodePatch {
+// Part of Hide device identifiers, when its "backgroundLocation" option is
+// on. Any app that asks Expo's PermissionsService about location gets the
+// same Expo path as RetailMeNot: background location is denied here, and the
+// permission stays in the manifest, because removing it can leave an Expo
+// app's root screen blank. deviceIdentifiersManifestPatch reads
+// expoBackgroundLocation and removes the permission only in apps without
+// Expo. When Expo is present but its two methods do not match, neither path
+// runs and the app is left unchanged.
+internal enum class ExpoBackgroundLocation { NO_EXPO, DENIED_THROUGH_EXPO, LEFT_UNCHANGED }
+
+internal var expoBackgroundLocation = ExpoBackgroundLocation.NO_EXPO
+    private set
+
+internal val expoBackgroundLocationPatch = bytecodePatch {
     extendWith("extensions/extension.mpe")
 
     execute {
-        if (packageMetadata.packageName != Constants.COMPATIBILITY.packageName) return@execute
+        expoBackgroundLocation = ExpoBackgroundLocation.NO_EXPO
         if (!isOptionOn(hideDeviceIdentifiersPatch, "backgroundLocation")) return@execute
+        if (classDefByOrNull(SERVICE) == null) return@execute
+        if (IsPermissionGrantedFingerprint.methodOrNull == null ||
+            DelegateRequestToActivityFingerprint.methodOrNull == null
+        ) {
+            expoBackgroundLocation = ExpoBackgroundLocation.LEFT_UNCHANGED
+            return@execute
+        }
         hookExpoLocation()
         BlockBackgroundFingerprint.method.returnEarly("const/4 v0, 0x1\nreturn v0")
+        expoBackgroundLocation = ExpoBackgroundLocation.DENIED_THROUGH_EXPO
     }
 }
