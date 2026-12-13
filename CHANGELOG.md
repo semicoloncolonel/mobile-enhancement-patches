@@ -1,3 +1,25 @@
+# [1.4.0-dev.37](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.36...v1.4.0-dev.37) (2026-12-13)
+
+
+### Bug Fixes
+
+* **Walmart:** Hide four pop-ups that showed on a signed-in first run ([7b8b5c6](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7b8b5c677992f5d29fa14e6936a38aa78b8a6e31))
+* **Walmart:** Hide the aisle location tooltip on list rows ([b5a9fa5](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b5a9fa50b186a05106008ad5b62e3217f1ffe788))
+* **Walmart:** Hide the list deals banner in the empty-list message too ([e86c57c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e86c57c6f903470be73456b08db84e8d86ade597))
+* **Walmart:** Hide the store mode banner on the store map ([295c50a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/295c50a0b272f4ae1245ad215b384997731f9129))
+* **Walmart:** Hide the Walmart+ banner at the top of Reorder ([74e0eeb](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/74e0eeb1403e16b1cd29ede5b0149ad840473b4e))
+* **Walmart:** Keep Find item on recycled rows and restore any Price history backup ([707e2f3](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/707e2f30bcc2a962540fb9464b4bf50b1acfd7dd))
+* **Walmart:** Keep the end of short My Items pages above the bottom bar ([0d5ec67](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0d5ec67acbd14a4cbad3baa72d0ea0a215342709))
+
+
+### Features
+
+* **Walmart:** Add a List deals banner option to Hide prompts and pop-ups ([d188f46](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d188f46d0647bcbbbf7a9400a3c793f444d61562))
+* **Walmart:** Add In-store tools ([01dc32b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/01dc32b41b865359a70b1b88c026131ed8ad6508))
+* **Walmart:** Add Price history ([0278594](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/02785943699618c47e8bfb92c44f7ba8d49a894a))
+* **Walmart:** Add shared list hook points and view helpers ([2208b22](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2208b2292b180fcd44dae3b1126a89ef8765d1e0))
+* **Walmart:** Add Shopping list tools ([7bf0d9b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7bf0d9b357e43030422c5ad6eb73c319e05e1719))
+
 # [1.4.0-dev.36](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.35...v1.4.0-dev.36) (2026-12-13)
 
 
