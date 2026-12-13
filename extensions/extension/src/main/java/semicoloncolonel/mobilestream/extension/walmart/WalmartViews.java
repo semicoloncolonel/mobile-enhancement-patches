@@ -37,6 +37,24 @@ public final class WalmartViews {
         return id == 0 ? null : root.findViewById(id);
     }
 
+    /**
+     * The row view of a RecyclerView view holder. The app's androidx is minified,
+     * so the itemView field is found as the holder's only field of type View.
+     * Adapted from Mlkem's ShoppingMode.itemView.
+     */
+    public static View itemView(Object holder) throws IllegalAccessException {
+        if (holder == null) return null;
+        for (Class<?> c = holder.getClass(); c != null; c = c.getSuperclass()) {
+            for (java.lang.reflect.Field field : c.getDeclaredFields()) {
+                if (field.getType() != View.class) continue;
+                field.setAccessible(true);
+                Object value = field.get(holder);
+                if (value instanceof View) return (View) value;
+            }
+        }
+        return null;
+    }
+
     /** [dp] density-independent pixels in pixels for [context]. */
     public static int dp(Context context, int dp) {
         return Math.round(context.getResources().getDisplayMetrics().density * dp);
