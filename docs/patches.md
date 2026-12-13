@@ -427,6 +427,8 @@ These patches are off by default. Hide device identifiers works on any app, so i
 
 **Show sensitive media** (Truth Social) shows the media in posts marked sensitive without blurring it first. Content warnings written by the author still show.
 
+**Shopping list tools** (Walmart) improves the Lists screens. Its options choose which tools are on. **Open Lists first** opens the Lists tab instead of Reorder when you tap My Items. **Find item on linked items** shows the Find item button on items already linked to a product, so you can link a different one. **Stock status** shows under each item's name whether Walmart reports it in stock, out of stock, or not available. It never shows how many are left. **Sale end dates** makes the date a sale ends larger and bold. **Larger unit prices** makes the price per ounce, pound, or count larger and bold. **Hide the Shop tab** (off by default) removes Shop from the bottom bar, and the app opens on My Items. A link into Shop still opens it.
+
 **Unlock premium features** (The New York Times, NYT Games, The Weather Channel), **Unlock Premium** (Beta Maniac), **Force local entitlement** (Zedge), and **Unlock local features** (Watch Duty) make the app treat you as a subscriber, so the screens it locks on the phone open. Content that the server sends only to subscribers, such as a full article or a puzzle, can still be withheld. They are off by default, and on Watch Duty its options choose which features to unlock.
 
 ## Patches for any app
