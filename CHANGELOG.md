@@ -1,3 +1,10 @@
+# [1.4.0-dev.38](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.37...v1.4.0-dev.38) (2026-12-13)
+
+
+### Features
+
+* Add the 7-Eleven app (experimental) ([37304d3](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/37304d376419d1d78f46d6016191ec1678ab93fe))
+
 # [1.4.0-dev.37](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.36...v1.4.0-dev.37) (2026-12-13)
 
 
