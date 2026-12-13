@@ -97,7 +97,7 @@ public final class ListRows {
      * Injection point: every return of ListDetailTileView.setActionButton. A linked
      * item hides the Find item button; this shows it under the item's action button
      * so a different product can be linked. A recycled tile gets its original
-     * constraints back first.
+     * constraints back first; the app's own visibility and click listener stay.
      * Adapted from R2bEEaton's WalmartFindItemButton. Changed: the constraint fields
      * are learned from the tile's own layout instead of hard-coded minified names.
      */
@@ -158,8 +158,8 @@ public final class ListRows {
         topToBottom.setInt(findLp, moved.findTopToBottom);
         moved.anchor.setLayoutParams(anchorLp);
         find.setLayoutParams(findLp);
-        find.setVisibility(View.GONE);
-        find.setOnClickListener(null);
+        // setActionButton has already set the button's visibility and click
+        // listener for the new action, so only the constraints are restored.
     }
 
     /** Sends FIND_ITEM to the tile's action callback, as the app's own Find item button does. */

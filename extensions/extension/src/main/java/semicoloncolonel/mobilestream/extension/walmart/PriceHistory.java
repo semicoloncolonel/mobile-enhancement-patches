@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 /**
  * Price history: saves the prices Walmart shows on list items and on search
  * and browse tiles, on the phone only, and keeps up to 30 prices for each of
- * up to 128 products. A price that has not changed is saved once a day.
+ * up to 128 products, plus any favorites. A price that has not changed is saved once a day.
  *
  * Adapted from Mlkem's Walmart Canada patches (GPL-3.0), HistoryStore,
  * HistoryValue, PriceLedger, and ListEnhancements.bindHistory and bindBrowse:

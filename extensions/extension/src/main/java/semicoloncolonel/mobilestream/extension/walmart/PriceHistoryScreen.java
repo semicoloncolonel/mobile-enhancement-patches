@@ -351,7 +351,6 @@ final class PriceHistoryScreen {
             throw new JSONException("This is not a Price history backup.");
         }
         JSONArray items = root.getJSONArray("items");
-        if (items.length() > PriceHistory.MAX_HISTORIES) throw new JSONException("The backup has too many items.");
         Set<String> seen = new HashSet<>();
         List<JSONObject> valid = new ArrayList<>();
         for (int i = 0; i < items.length(); i++) {
@@ -377,10 +376,21 @@ final class PriceHistoryScreen {
             }
             valid.add(item);
         }
-        Set<String> all = new HashSet<>(PriceHistory.keys(c));
-        all.addAll(seen);
-        if (all.size() > PriceHistory.MAX_HISTORIES) {
-            throw new JSONException("Restoring would keep more than 128 items. Delete some histories first.");
+        // Favorites are never trimmed, so only the other histories count toward
+        // the limit. Any backup this phone or another one made fits it.
+        SharedPreferences favs = PriceHistory.meta(c);
+        Set<String> others = new HashSet<>();
+        for (String k : PriceHistory.keys(c)) {
+            if (!favs.getBoolean(k + "_favorite", false)) others.add(k);
+        }
+        for (JSONObject item : valid) {
+            String k = item.getString("key");
+            boolean existing = !PriceHistory.points(c, k).isEmpty();
+            boolean favorite = existing ? favs.getBoolean(k + "_favorite", false) : item.optBoolean("favorite");
+            if (!favorite) others.add(k);
+        }
+        if (others.size() > PriceHistory.MAX_HISTORIES) {
+            throw new JSONException("Restoring would keep more than 128 items that are not favorites. Delete some histories first.");
         }
 
         SharedPreferences.Editor data = PriceHistory.data(c).edit();
