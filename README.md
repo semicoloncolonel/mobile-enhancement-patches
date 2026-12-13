@@ -89,7 +89,7 @@ These patches are free and will stay free. If they save you time and money, and 
 
 ## Credits
 
-This project stands on other people's work. Some patches are phone ports of [ajstrick81's Android TV patches](https://github.com/ajstrick81/morphe-androidtv-patches), and the original hook designs are theirs. [Morphe](https://github.com/MorpheApp/morphe-patches) and [ReVanced](https://github.com/ReVanced) built the patcher and much of what the shared patches use. The Pairip, signature, and Netflix work builds on hoo-dles, kondratjev, sjshb57, hluwa, L-JINBIN, and RLib.
+This project stands on other people's work. Some patches are phone ports of [ajstrick81's Android TV patches](https://github.com/ajstrick81/morphe-androidtv-patches), and the original hook designs are theirs. [Morphe](https://github.com/MorpheApp/morphe-patches) and [ReVanced](https://github.com/ReVanced) built the patcher and much of what the shared patches use. The Pairip, signature, and Netflix work builds on hoo-dles, kondratjev, sjshb57, hluwa, L-JINBIN, and RLib. The Walmart shopping-list tools build on [R2bEEaton's walmart-morphe](https://github.com/R2bEEaton/walmart-morphe) and [Mlkem's Walmart Canada patches](https://github.com/Mlkem/Morphe).
 
 For Android TV apps that neither this source nor [TV Stream Patches](https://github.com/semicoloncolonel/tv-stream-patches) lists, use ajstrick81's project. [NOTICE](NOTICE) lists every project these patches build on and what each one contributed.
 
