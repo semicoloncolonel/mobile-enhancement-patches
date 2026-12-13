@@ -34,6 +34,7 @@ body:
       label: App
       description: The app you patched.
       options:
+        - "7-Eleven"
         - "ABC News"
         - "Al Jazeera"
         - "Amazon Alexa"

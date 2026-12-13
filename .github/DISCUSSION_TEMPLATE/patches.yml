@@ -37,6 +37,7 @@ body:
       label: App
       description: The supported app the idea is for.
       options:
+        - "7-Eleven"
         - "ABC News"
         - "Al Jazeera"
         - "Amazon Alexa"
