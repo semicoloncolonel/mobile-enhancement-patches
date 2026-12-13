@@ -123,6 +123,7 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
+| 7-Eleven | Disable Mobile Protect (experimental)<br>Allow screenshots (experimental, off by default)<br>Disable forced update (experimental, off by default)<br>Disable session replay (experimental, off by default)<br>Disable tracking (experimental, off by default)<br>Enable API debug logging (experimental, off by default)<br>Suppress rating prompt (experimental, off by default) | `4.2612.0` | Google Play, or a full bundle | 12/12/26 |
 | Amazon Shopping | Hide sponsored listings (experimental)<br>Disable AI (experimental, off by default) | `32.21.0.100`<br>`32.20.2.100`<br>`32.20.0.100`<br>`32.19.0.100` | Google Play, or a full bundle. Not APKPure | 12/12/26 |
 | Best Buy | Hide sponsored listings (experimental)<br>Disable AI (experimental, off by default) | `26.12.10`<br>`26.11.10`<br>`26.10.10` | Google Play, or a full bundle | 12/10/26 |
 | BJ's Wholesale Club | Hide sponsored products (experimental)<br>Block analytics & tracking (experimental, off by default) | `15.15.0` | Google Play, or a full bundle | 12/10/26 |
