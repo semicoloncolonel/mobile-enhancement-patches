@@ -238,8 +238,8 @@ Credits:
   a hook before a return cannot be skipped, and the view collapse helper that
   survives row recycling are Mlkem's work, carried over to Walmart US. The
   stock, sale end, and unit price parts of Shopping list tools, and the
-  shopping mode, running total, and scanner parts of In-store tools, are
-  adapted from Mlkem's Walmart Canada features.
+  shopping mode, running total, and scanner parts of In-store tools, and
+  Price history, are adapted from Mlkem's Walmart Canada features.
   Source: https://github.com/Mlkem/Morphe (commit f12eeb8)
 
 All original authors retain credit for their contributions. Thank you.

@@ -207,7 +207,7 @@ public final class ListRows {
         return topToBottom != null && bottomToBottom != null && bottomToTop != null;
     }
 
-    private static ViewGroup.LayoutParams parsedParams(ViewGroup parent, Resources res, int layout, int viewId)
+    static ViewGroup.LayoutParams parsedParams(ViewGroup parent, Resources res, int layout, int viewId)
             throws Exception {
         XmlResourceParser parser = res.getLayout(layout);
         try {
@@ -224,7 +224,7 @@ public final class ListRows {
     }
 
     /** The one instance int field of [params] whose value is [value], or null. */
-    private static Field intFieldHolding(Object params, int value) throws IllegalAccessException {
+    static Field intFieldHolding(Object params, int value) throws IllegalAccessException {
         Field match = null;
         for (Class<?> c = params.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
             for (Field field : c.getDeclaredFields()) {
