@@ -29,11 +29,29 @@ import semicoloncolonel.mobilestream.patches.walmart.shared.forceWalmartFlagsOff
 // .enabled, reads as off, and because the server may send the sheet anyway,
 // the sheet also closes itself as soon as its view is created.
 //
+// Reorder banner: the "member mission" card at the top of My Items > Reorder
+// ("W+ Free Delivery from store"). Its data reaches the page through the
+// Reorder module's constructor. That argument is dropped there, so Walmart
+// takes its own "no member mission data" path and the card is gone with no
+// space left behind.
+//
 // Not touched: member benefits, the activity and streaming trackers, account
 // status, and managing a membership.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The base of the regular and light "repeat benefit" splash sheets.
+// The Reorder page's module state; its last argument is the member mission card.
+internal object ReorderModuleStateFingerprint : Fingerprint(
+    definingClass = "Lcom/walmart/glass/reorder/view/v2/module/i;",
+    name = "<init>",
+    returnType = "V",
+    custom = { method, _ ->
+        method.parameterTypes.size == 6 &&
+            method.parameterTypes[5].toString() ==
+            "Lcom/walmart/glass/membership/ui/shared/memberMissionBanner/viewState/f;"
+    },
+)
+
 internal object RepeatBenefitSplashViewCreatedFingerprint : Fingerprint(
     definingClass = "Lcom/walmart/glass/membership/view/fragment/intro/MembershipRepeatBenefitSplashBaseFragment;",
     name = "onViewCreated",
@@ -59,5 +77,6 @@ val hideWalmartPlusPromotionsPatch = bytecodePatch(
             "invoke-static { p0, p1 }, " +
                 "Lsemicoloncolonel/mobilestream/extension/walmart/WalmartSheets;->close(Ljava/lang/Object;Landroid/view/View;)V",
         )
+        ReorderModuleStateFingerprint.method.addInstructions(0, "const/4 p6, 0x0")
     }
 }
