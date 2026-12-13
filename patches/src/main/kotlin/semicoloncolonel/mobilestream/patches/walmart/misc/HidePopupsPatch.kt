@@ -36,6 +36,11 @@ import semicoloncolonel.mobilestream.patches.walmart.shared.forceWalmartFlagsOff
 //                show method returns a stand-in id for it, as Walmart does
 //                when callouts are off. Callouts opened from an info icon
 //                still show.
+//   Store mode banner
+//                "Shop smarter with store mode" at the bottom of the store
+//                map. Its view data has a hide flag, set when bit 0 of the
+//                constructor's defaults mask is clear, as Walmart does once
+//                store mode is on. The bit is cleared at entry.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The RootActivity observer that queues the notification permission sheet.
@@ -58,6 +63,21 @@ internal object InAppMessageShowFingerprint : Fingerprint(
     },
 )
 
+// The store map's nudge banner view data (NudgeBannerViewData).
+internal object StoreMapNudgeBannerFingerprint : Fingerprint(
+    definingClass = "Lcom/walmart/glass/instoremaps/model/g;",
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/walmart/glass/instoremaps/model/b;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ldesign/foundation/utils/drawable/a;",
+        "Lkotlin/jvm/functions/Function0;",
+        "I",
+    ),
+)
+
 internal object FeedbackViewStateFingerprint : Fingerprint(
     definingClass = "Lcom/walmart/glass/tempo/shared/component/feedback/viewstate/a;",
     name = "<init>",
@@ -78,6 +98,7 @@ internal val hidePopupsPatch = bytecodePatch {
             0,
             "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
         )
+        StoreMapNudgeBannerFingerprint.method.addInstructions(0, "and-int/lit8 p6, p6, -0x2")
         InAppMessageShowFingerprint.method.addInstructions(
             0,
             """
