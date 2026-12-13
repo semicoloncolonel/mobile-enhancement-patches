@@ -1,3 +1,10 @@
+# [1.4.0-dev.39](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.38...v1.4.0-dev.39) (2026-12-13)
+
+
+### Bug Fixes
+
+* testing Prime Video 3.0.484.2747 ([ad5205e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ad5205ec700ef9302f659d10bf87f5de251e2c02))
+
 # [1.4.0-dev.38](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.37...v1.4.0-dev.38) (2026-12-13)
 
 
