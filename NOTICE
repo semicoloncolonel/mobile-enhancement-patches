@@ -223,4 +223,32 @@ Credits:
   not part of the patch bundle.
   Source: https://gitlab.com/AuroraOSS/gplayapi
 
+- walmart-morphe (R2bEEaton/walmart-morphe), GPL-3.0
+  Author: Ryan Eaton (github.com/R2bEEaton)
+  The Walmart US shopping-list hook points (the list tile setters, the My
+  Items and checklist screens, and the checklist row binder) come from
+  R2bEEaton's patches. This project matches them by signature so that they
+  cover Walmart 26.38 and later. The Open Lists first, Find item, and Hide
+  the Shop tab parts of Shopping list tools are adapted from R2bEEaton's
+  Default Lists tab, Find item button, and Remove Shop patches.
+  Source: https://github.com/R2bEEaton/walmart-morphe (v3.1.0, commit 25ea2dd)
+  The project's NOTICE is the Morphe patches template NOTICE, reproduced
+  above, and it applies to the code taken from it.
+
+- Walmart Canada patches (Mlkem/Morphe), GPL-3.0
+  Author: Mlkem (github.com/Mlkem)
+  Mlkem ported walmart-morphe to the Walmart Canada app and extended it. The
+  common list row binder hook, the technique of moving branch labels so that
+  a hook before a return cannot be skipped, and the view collapse helper that
+  survives row recycling are Mlkem's work, carried over to Walmart US. These
+  are adapted from Mlkem's Walmart Canada features:
+  - the Open Lists first, stock, sale end, and unit price parts of Shopping
+    list tools
+  - the shopping mode, running total, and scanner parts of In-store tools
+  - Price history
+  - hiding the list deals banner in Hide prompts and pop-ups
+  Source: https://github.com/Mlkem/Morphe (commit f12eeb8)
+  The project's NOTICE is the Morphe patches template NOTICE, reproduced
+  above, and it applies to the code taken from it.
+
 All original authors retain credit for their contributions. Thank you.

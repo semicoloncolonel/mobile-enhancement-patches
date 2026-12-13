@@ -143,7 +143,7 @@ Whatever the source, check that the version and version code match the table. Th
 | Target | Hide sponsored listings (experimental)<br>Disable AI (experimental, off by default) | `2026.44.0`<br>`2026.43.0` | Google Play, or a full bundle | 11/14/26 |
 | The Home Depot | Hide sponsored listings (experimental)<br>Disable AI (experimental, off by default) | `8.2.9`<br>`8.2.8`<br>`8.2.6`<br>`8.2.5` | Google Play, or a full bundle | 12/05/26 |
 | Walgreens | Hide sponsored products (experimental)<br>Hide prompts and pop-ups (experimental) | `119.1`<br>`119.0`<br>`118.1`<br>`118.0` | Google Play, or a full bundle. Not APKPure | 12/12/26 |
-| Walmart | Hide card offers (experimental)<br>Hide creator videos (experimental)<br>Hide prompts and pop-ups (experimental)<br>Hide sponsored listings (experimental)<br>Hide Walmart+ promotions (experimental)<br>Disable AI (experimental, off by default) | `26.42.3`<br>`26.42.2`<br>`26.42.1`<br>`26.42`<br>`26.38` | Google Play, or a full bundle | 11/18/26 |
+| Walmart | Hide card offers (experimental)<br>Hide creator videos (experimental)<br>Hide prompts and pop-ups (experimental)<br>Hide sponsored listings (experimental)<br>Hide Walmart+ promotions (experimental)<br>In-store tools<br>Shopping list tools<br>Disable AI (experimental, off by default)<br>Price history (off by default) | `26.42.3`<br>`26.42.2`<br>`26.42.1`<br>`26.42`<br>`26.38` | Google Play, or a full bundle | 12/13/26 |
 
 ## Carriers
 
