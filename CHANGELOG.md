@@ -1,3 +1,10 @@
+# [1.4.0-dev.36](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.35...v1.4.0-dev.36) (2026-12-13)
+
+
+### Features
+
+* Offer Hide device identifiers for every app ([f611f67](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/f611f6732bf351228ae3357ef202d9d24a4443c7))
+
 # [1.4.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.34...v1.4.0-dev.35) (2026-12-12)
 
 
