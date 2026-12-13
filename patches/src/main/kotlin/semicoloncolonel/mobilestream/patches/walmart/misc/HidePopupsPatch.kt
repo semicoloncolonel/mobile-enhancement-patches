@@ -30,6 +30,12 @@ import semicoloncolonel.mobilestream.patches.walmart.shared.forceWalmartFlagsOff
 //                the observer that queues it returns at once. Notifications
 //                can still be turned on in Android's settings, and the
 //                thank-you page's own opt-in is not touched.
+//   Aisle tooltip
+//                "Tap to view aisle location on store map" on list rows, a
+//                callout sent through the in-app message queue. The queue's
+//                show method returns a stand-in id for it, as Walmart does
+//                when callouts are off. Callouts opened from an info icon
+//                still show.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The RootActivity observer that queues the notification permission sheet.
@@ -37,6 +43,19 @@ internal object NotificationPromptQueueFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;"),
     strings = listOf("Post_Notifications_BottomSheet"),
+)
+
+// The in-app message queue's show method, (message) -> message id. Its name
+// changes per build (g1 in 26.38, c1 in 26.42.3).
+internal object InAppMessageShowFingerprint : Fingerprint(
+    returnType = "Ljava/lang/String;",
+    custom = { method, classDef ->
+        classDef.type.startsWith("Lglass/platform/inappmessaging/") &&
+            !classDef.type.startsWith("Lglass/platform/inappmessaging/api/") &&
+            method.implementation != null &&
+            method.parameterTypes.size == 1 &&
+            method.parameterTypes[0].toString().startsWith("Lglass/platform/inappmessaging/api/")
+    },
 )
 
 internal object FeedbackViewStateFingerprint : Fingerprint(
@@ -58,6 +77,17 @@ internal val hidePopupsPatch = bytecodePatch {
         NotificationPromptQueueFingerprint.method.addInstructions(
             0,
             "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+        )
+        InAppMessageShowFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static/range { p1 .. p1 }, Lsemicoloncolonel/mobilestream/extension/walmart/WalmartCallouts;->skip(Ljava/lang/Object;)Ljava/lang/String;
+                move-result-object v0
+                if-eqz v0, :msp_show_message
+                return-object v0
+                :msp_show_message
+                nop
+            """,
         )
     }
 }
