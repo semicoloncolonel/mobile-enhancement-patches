@@ -1,5 +1,7 @@
 package semicoloncolonel.mobilestream.patches.walmart.misc
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.walmart.shared.Constants
 import semicoloncolonel.mobilestream.patches.walmart.shared.filterWalmartTempoModules
@@ -21,9 +23,23 @@ import semicoloncolonel.mobilestream.patches.walmart.shared.forceWalmartFlagsOff
 // video each have a switch read through getBoolean. The keys in
 // ShoppingAdsFilter.isWalmartPlusKey read as off.
 //
+// Benefit splash: a "repeat benefit" sheet that Walmart's server pushes to
+// members when the Services tab opens (for example "5% cash back at Walmart
+// as a Walmart+ member"). Its flag, feature.membership.benefitEngagementPage
+// .enabled, reads as off, and because the server may send the sheet anyway,
+// the sheet also closes itself as soon as its view is created.
+//
 // Not touched: member benefits, the activity and streaming trackers, account
 // status, and managing a membership.
 // ─────────────────────────────────────────────────────────────────────────────
+
+// The base of the regular and light "repeat benefit" splash sheets.
+internal object RepeatBenefitSplashViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lcom/walmart/glass/membership/view/fragment/intro/MembershipRepeatBenefitSplashBaseFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+)
 
 @Suppress("unused")
 val hideWalmartPlusPromotionsPatch = bytecodePatch(
@@ -38,5 +54,10 @@ val hideWalmartPlusPromotionsPatch = bytecodePatch(
     execute {
         forceWalmartFlagsOff("isWalmartPlusKey")
         filterWalmartTempoModules("walmartPlusModules")
+        RepeatBenefitSplashViewCreatedFingerprint.method.addInstructions(
+            0,
+            "invoke-static { p0, p1 }, " +
+                "Lsemicoloncolonel/mobilestream/extension/walmart/WalmartSheets;->close(Ljava/lang/Object;Landroid/view/View;)V",
+        )
     }
 }

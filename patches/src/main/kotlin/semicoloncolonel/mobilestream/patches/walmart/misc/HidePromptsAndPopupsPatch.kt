@@ -30,7 +30,7 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
         key = "popUps",
         default = true,
         title = "Pop-ups",
-        description = "Removes surveys, review and feedback requests, tooltips, nudges, and the holiday splash.",
+        description = "Removes surveys, review and feedback requests, tooltips, nudges, the notification prompt, and the holiday splash.",
     )
     booleanOption(
         key = "dealsBanner",
