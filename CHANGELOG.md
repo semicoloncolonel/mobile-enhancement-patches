@@ -1,3 +1,10 @@
+# [1.4.0-dev.41](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.40...v1.4.0-dev.41) (2026-12-14)
+
+
+### Bug Fixes
+
+* Pull Zedge and FreeDrama temporarily for code restructuring, to return in a later build ([d14a16b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d14a16b1db8177a1884e6c633abe0bc684801862))
+
 # [1.4.0-dev.40](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.39...v1.4.0-dev.40) (2026-12-14)
 
 
