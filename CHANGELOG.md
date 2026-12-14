@@ -1,3 +1,10 @@
+# [1.4.0-dev.42](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.41...v1.4.0-dev.42) (2026-12-14)
+
+
+### Features
+
+* Name each app's analytics patch after the app ([2c8b9ca](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c8b9cae4ea14451eddaae68606ed5abe1671998))
+
 # [1.4.0-dev.41](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.40...v1.4.0-dev.41) (2026-12-14)
 
 
