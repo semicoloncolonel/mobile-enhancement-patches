@@ -116,32 +116,10 @@ Credits:
   Source: https://github.com/MorpheApp/morphe-patches
   Original: https://github.com/L-JINBIN/ApkSignatureKillerEx
 
-- sjshb57 (sjshb57/Pairip-Patches), GPL-3.0
-  The general approach of removing Pairip's VM calls from the bytecode, which
-  the FreeDrama and Zedge "Disable Pairip VM" patches follow.
-  Source: https://github.com/sjshb57/Pairip-Patches
-
 - kondratjev (kondratjev/morphe-patches), GPL-3.0
   The Pairip license-check approach, together with hoo-dles, that this
   project's "Disable Pairip license check" patches use.
   Source: https://github.com/kondratjev/morphe-patches
-
-- hluwa (frida-dexdump), GPL-3.0
-  The tool used to dump the classes Pairip's VM generates at runtime from the
-  original apps' memory, which the FreeDrama and Zedge restore files are built
-  from.
-  Source: https://github.com/hluwa/frida-dexdump
-
-- FreeDrama and Zedge restore files
-  freedrama-restore.mpe and zedge-restore.mpe hold the classes that Pairip's
-  VM generates at runtime, dumped from the original apps' memory with
-  frida-dexdump. Pairip encrypts these classes in the APK, so the "Disable
-  Pairip VM" patches cannot rebuild them from the copy of the app that you
-  supply. Besides each app's own code, the files contain code from libraries
-  the apps bundle. FreeDrama's includes the Facebook SDK, Razorpay, Firebase
-  Auth, Google Sign-In, CanHub Android-Image-Cropper (Apache-2.0), and
-  AndroidX. Zedge's includes the Facebook SDK and Google Play services. All
-  of it belongs to its owners.
 
 - And64InlineHook (Rprop/And64InlineHook), MIT
   The inline hooking library inside libnfkill.so, the native library of the

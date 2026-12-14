@@ -1,6 +1,6 @@
 # Mobile Enhancement Patches
 
-[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-enhancement-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/latest) [![120 supported apps](https://img.shields.io/badge/apps-120-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-enhancement-patches?color=64748b)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-enhancement-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/latest) [![118 supported apps](https://img.shields.io/badge/apps-118-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-enhancement-patches?color=64748b)](LICENSE)
 
 Morphe patches that remove ads and block tracking in the phone versions of streaming, news, social, shopping, carrier, and government apps.
 
@@ -56,13 +56,13 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 
 | Category | Apps |
 |----------|------|
-| [Streaming](docs/apps.md#streaming) | 34 |
+| [Streaming](docs/apps.md#streaming) | 33 |
 | [News](docs/apps.md#news) | 38 |
 | [Social](docs/apps.md#social) | 5 |
 | [Government](docs/apps.md#government) | 6 |
 | [Shopping](docs/apps.md#shopping) | 22 |
 | [Carriers](docs/apps.md#carriers) | 7 |
-| [Utilities](docs/apps.md#utilities) | 8 |
+| [Utilities](docs/apps.md#utilities) | 7 |
 
 ## What the patches do
 
@@ -97,7 +97,7 @@ For Android TV apps that neither this source nor [TV Stream Patches](https://git
 
 This project is not affiliated with, endorsed by, or sponsored by any of the companies whose apps it patches. All app names and trademarks belong to their owners and are used here only to identify the apps.
 
-This project does not distribute any app, APK, or app code, apart from the FreeDrama and Zedge restore files that [NOTICE](NOTICE) describes. The patches modify a copy of the app that you supply yourself. Use them on your own devices and accounts, and at your own risk.
+This project does not distribute any app, APK, or app code. The patches modify a copy of the app that you supply yourself. Use them on your own devices and accounts, and at your own risk.
 
 ## License
 
