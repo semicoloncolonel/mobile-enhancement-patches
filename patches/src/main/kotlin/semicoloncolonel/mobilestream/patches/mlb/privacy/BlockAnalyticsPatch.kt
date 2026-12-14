@@ -20,7 +20,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block MLB analytics & tracking",
     description = "Stops the app's analytics and audience-measurement services.",
     default = false,
 ) {

@@ -15,7 +15,7 @@ import semicoloncolonel.mobilestream.patches.usatoday.shared.Constants
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block USA TODAY analytics & tracking",
     description = "Stops the app's analytics, attribution, and audience-measurement services.",
     default = false,
 ) {

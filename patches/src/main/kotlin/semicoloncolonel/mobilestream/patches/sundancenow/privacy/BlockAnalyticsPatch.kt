@@ -20,7 +20,7 @@ import semicoloncolonel.mobilestream.patches.sundancenow.shared.Constants
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Sundance Now analytics & tracking",
     description = "Stops the app's analytics, attribution, and marketing services.",
     default = false,
 ) {

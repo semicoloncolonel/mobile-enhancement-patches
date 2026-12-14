@@ -11,7 +11,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 // only if this build keeps OkHttp's public names).
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block HBO Max analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {

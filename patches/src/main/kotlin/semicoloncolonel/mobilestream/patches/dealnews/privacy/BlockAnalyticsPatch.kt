@@ -22,7 +22,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block DealNews analytics & tracking",
     description = "Stops Firebase Analytics and Google ad measurement.",
     default = false,
 ) {

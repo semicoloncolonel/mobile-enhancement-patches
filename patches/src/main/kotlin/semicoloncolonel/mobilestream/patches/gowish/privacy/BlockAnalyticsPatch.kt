@@ -37,7 +37,7 @@ private val requireNativeLibs = requireNativeLibsPatch("GoWish", "libreactnative
 
 @Suppress("unused")
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block GoWish analytics & tracking",
     description = "Stops the app's analytics, session replay, and marketing services.",
     default = false,
 ) {

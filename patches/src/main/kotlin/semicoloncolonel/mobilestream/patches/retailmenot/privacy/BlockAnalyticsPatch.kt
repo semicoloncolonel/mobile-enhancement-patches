@@ -22,7 +22,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block RetailMeNot analytics & tracking",
     description = "Stops AppsFlyer, Snowplow, Datadog, and Firebase Analytics.",
     default = false,
 ) {

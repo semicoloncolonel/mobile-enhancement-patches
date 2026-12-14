@@ -41,7 +41,7 @@ private val DROPPED = setOf("sendEvent", "setScreen", "setUserInfo")
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Newsweek analytics & tracking",
     description = "Stops Mixpanel, Firebase Analytics, and the OneSignal event tracking.",
     default = false,
 ) {
