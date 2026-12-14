@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-14T02:36:28",
-  "description": "# [1.4.0-dev.42](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.41...v1.4.0-dev.42) (2026-12-14)\n\n\n### Features\n\n* Name each app's analytics patch after the app ([2c8b9ca](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c8b9cae4ea14451eddaae68606ed5abe1671998))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.42/patches-1.4.0-dev.42.mpp",
+  "created_at": "2026-12-14T05:29:53",
+  "description": "# [1.4.0-dev.43](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.42...v1.4.0-dev.43) (2026-12-14)\n\n\n### Bug Fixes\n\n* testing Flipp 117.0.0, Prime Video 3.0.485.2547 ([90341f0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/90341f00ec508ae69111ff628e7101907b0ee596))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.43/patches-1.4.0-dev.43.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.42",
+  "version": "1.4.0-dev.43",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

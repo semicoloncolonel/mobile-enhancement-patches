@@ -1,3 +1,10 @@
+# [1.4.0-dev.43](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.42...v1.4.0-dev.43) (2026-12-14)
+
+
+### Bug Fixes
+
+* testing Flipp 117.0.0, Prime Video 3.0.485.2547 ([90341f0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/90341f00ec508ae69111ff628e7101907b0ee596))
+
 # [1.4.0-dev.42](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.41...v1.4.0-dev.42) (2026-12-14)
 
 
