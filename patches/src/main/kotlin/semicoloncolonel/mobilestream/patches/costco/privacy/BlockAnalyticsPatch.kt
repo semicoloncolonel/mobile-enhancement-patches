@@ -15,7 +15,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 // membership card.
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Costco analytics & tracking",
     description = "Stops Adobe Analytics, comScore, Kochava, and Firebase Analytics.",
     default = false,
 ) {

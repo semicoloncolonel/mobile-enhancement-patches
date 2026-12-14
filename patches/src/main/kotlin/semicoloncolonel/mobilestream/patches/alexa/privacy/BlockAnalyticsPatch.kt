@@ -21,7 +21,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 // Not touched: sign-in, voice requests, devices, routines, and skills.
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Amazon Alexa analytics & tracking",
     description = "Stops Alexa's device metrics. Disable Bugsnag stops its crash reports.",
     default = false,
 ) {

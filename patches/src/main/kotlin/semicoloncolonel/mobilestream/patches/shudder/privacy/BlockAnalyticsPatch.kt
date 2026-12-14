@@ -26,7 +26,7 @@ import semicoloncolonel.mobilestream.patches.shudder.shared.Constants
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Shudder analytics & tracking",
     description = "Stops the app's analytics, playback measurement, and marketing services.",
     default = false,
 ) {

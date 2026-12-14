@@ -22,7 +22,7 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.offFlags
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Yahoo Finance analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {

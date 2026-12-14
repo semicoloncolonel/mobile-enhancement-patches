@@ -26,7 +26,7 @@ import semicoloncolonel.mobilestream.patches.yahoonews.shared.videoOptOutPatch
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Yahoo News analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {

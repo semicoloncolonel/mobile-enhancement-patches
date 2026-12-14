@@ -34,7 +34,7 @@ private const val TRACKING_FILTER =
 
 @Suppress("unused")
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Koupon analytics & tracking",
     description = "Stops the app's analytics and install attribution services.",
     default = false,
 ) {

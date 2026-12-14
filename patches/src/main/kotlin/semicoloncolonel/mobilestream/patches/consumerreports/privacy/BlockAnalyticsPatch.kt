@@ -30,7 +30,7 @@ private val requireNativeLibs = requireNativeLibsPatch("Consumer Reports", "libr
 
 @Suppress("unused")
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Consumer Reports analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {

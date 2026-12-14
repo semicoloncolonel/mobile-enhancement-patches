@@ -19,7 +19,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 // the cart, payment, and the membership card.
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block BJ's analytics & tracking",
     description = "Stops LogRocket session replay, mParticle, AppsFlyer, New Relic, Adobe Analytics, " +
         "and Firebase Analytics.",
     default = false,

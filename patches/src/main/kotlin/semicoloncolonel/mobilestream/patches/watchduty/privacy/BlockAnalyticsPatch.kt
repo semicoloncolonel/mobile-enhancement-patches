@@ -46,7 +46,7 @@ private val webAnalyticsPatch = resourcePatch {
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Watch Duty analytics & tracking",
     description = "Stops the app's PostHog, Sentry, and Firebase analytics.",
     default = false,
 ) {
