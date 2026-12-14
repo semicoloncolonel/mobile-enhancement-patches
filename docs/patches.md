@@ -435,7 +435,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 
 **Price history** (Walmart, off by default) saves the prices you see in the app, on your phone only, and shows how they changed. Nothing is uploaded, and history starts when you install the patch. It keeps up to 30 prices for each of 128 items, and a price that has not changed is saved once a day. **Save prices from lists** saves the price of each item in your lists, and **Save prices from search** saves the price on each search and browse tile that shows that exact price. Each list item gets a Price history link that opens the item's prices with a chart, a favorite, and a target price. A Price history row in the list's settings opens every saved history, with search, sorting, a CSV export, and a backup you can restore.
 
-**Unlock premium features** (The New York Times, NYT Games, The Weather Channel), **Unlock Premium** (Beta Maniac), **Force local entitlement** (Zedge), and **Unlock local features** (Watch Duty) make the app treat you as a subscriber, so the screens it locks on the phone open. Content that the server sends only to subscribers, such as a full article or a puzzle, can still be withheld. They are off by default, and on Watch Duty its options choose which features to unlock.
+**Unlock premium features** (The New York Times, NYT Games, The Weather Channel), **Unlock Premium** (Beta Maniac), and **Unlock local features** (Watch Duty) make the app treat you as a subscriber, so the screens it locks on the phone open. Content that the server sends only to subscribers, such as a full article or a puzzle, can still be withheld. They are off by default, and on Watch Duty its options choose which features to unlock.
 
 ## Patches for any app
 
