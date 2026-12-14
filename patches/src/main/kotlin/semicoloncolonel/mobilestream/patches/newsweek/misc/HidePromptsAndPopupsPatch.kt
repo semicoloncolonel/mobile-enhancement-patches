@@ -20,7 +20,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 //   blocker skips the sheet, as Play does when it decides not to show it.
 // Notification prompt: AnalyticsDispatcher.countScreenForPushRequest asks for
 //   the notification permission on the third screen after onboarding. It now
-//   returns at once. The Enable notifications button in the app still asks.
+//   returns at once. The app's pushpermissions links, which you tap, still ask.
 // Screenshot share sheet: ContentGroupFragment.registerScreenshotObserver
 //   opens the share sheet when you take a screenshot of an article. It is no
 //   longer registered, so the app is not told about screenshots either.
@@ -52,7 +52,7 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
         default = true,
         title = "Notification prompt",
         description = "Stops the app from asking for the notification permission on its own. " +
-            "The app's own button that turns on notifications still asks.",
+            "A link in the app that asks you to turn on notifications still works.",
     )
     booleanOption(
         key = "screenshotShare",
