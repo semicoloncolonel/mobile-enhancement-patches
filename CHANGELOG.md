@@ -1,3 +1,24 @@
+# [1.4.0-dev.40](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.39...v1.4.0-dev.40) (2026-12-14)
+
+
+### Bug Fixes
+
+* **bjs:** Target BJ's Wholesale Club 15.16.0 and record its signing certificate ([e0dd018](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e0dd0181f43a888ede21c00209d3e884802db94e))
+* **bumble:** Target Bumble 5.496.0 ([0ead542](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0ead542a2644d84c8a834085aeacb15f68851887))
+* **netflix:** Support Netflix 9.96.0 build 14 in Auto-skip ([e82647a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e82647a174021fbdef98aae18cb8121536e53157))
+* **reuters:** Support Reuters 8.2.0 in the article renderer patches ([399372b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/399372b0faf7b990f8f9075fa3d828f59737f8fc))
+* **samsclub:** Target Sam's Club 26.12.10 and record its signing certificate ([84e2a9b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/84e2a9b92a3b3aa629a71314dd755120519f99c2))
+* **slickdeals:** Find the ad loader in 6.38.0 and target 6.38.0 ([7e2363c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7e2363c66a17dcb41f2476382973641eafb3c33f))
+* **theathletic:** Return early only from the rating step in Hide rating prompt ([a33e141](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a33e1416d126be1c0c2707eed696f46b8acbc94f))
+* **tubi:** Match the Google sign-in button on 10.49.1 ([d47977f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d47977fc38c20ddf70c75d64d05845be0360e91a))
+* **yahoofinance:** Support Yahoo Finance 26.24.1 in Skip ads ([32bbc8c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/32bbc8c43df74a25d3b1118937af6c42b79a4824))
+
+
+### Features
+
+* Add the Newsweek app (experimental) ([52ca67f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/52ca67f3401e1815ae01a31f289cc8f153409eb2))
+* **proxy:** Start the proxy router in apps without an Application class ([b56710d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b56710dcfc73a726b49f81306050bddae38fb6f9))
+
 # [1.4.0-dev.39](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.38...v1.4.0-dev.39) (2026-12-13)
 
 
