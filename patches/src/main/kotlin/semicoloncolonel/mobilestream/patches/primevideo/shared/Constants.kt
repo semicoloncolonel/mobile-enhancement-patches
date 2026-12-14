@@ -18,6 +18,7 @@ object Constants {
         targets = listOf(
             devTarget("3.0.484.2547", versionCode = 484002547),
             devTarget("3.0.484.2747", versionCode = 484002747),
+            devTarget("3.0.485.2547", versionCode = 485002547),
             AppTarget("3.0.483.2247", versionCode = 483002247),
             AppTarget("3.0.482.2447", versionCode = 482002447),
             AppTarget("3.0.481.2847", versionCode = 481002847),
