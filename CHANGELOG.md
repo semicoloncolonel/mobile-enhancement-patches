@@ -1,3 +1,10 @@
+# [1.4.0-dev.44](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.43...v1.4.0-dev.44) (2026-12-15)
+
+
+### Bug Fixes
+
+* testing DealSeek 1.69.1, ESPN 8.32.1, NewsBreak 26.50.1, NYT Games 6.53.0, South China Morning Post 7.2.11, The Home Depot 8.2.11, Walmart 26.48, Yahoo News 102.0.0 ([be2eaa4](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/be2eaa4b69cf71afeed5adda2877d1e39c77e5ad))
+
 # [1.4.0-dev.43](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.42...v1.4.0-dev.43) (2026-12-14)
 
 
