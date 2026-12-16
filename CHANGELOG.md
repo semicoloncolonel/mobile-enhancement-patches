@@ -1,3 +1,10 @@
+# [1.4.0-dev.45](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.44...v1.4.0-dev.45) (2026-12-16)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.33, Mint Mobile 2.3.44, Netflix 9.96.1 build 16 74920, Reuters 8.2.1, Substack 3.18.0 ([8e3570a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8e3570a6b6df8d9d743ef0ec979d2e0541b098bc))
+
 # [1.4.0-dev.44](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.43...v1.4.0-dev.44) (2026-12-15)
 
 
