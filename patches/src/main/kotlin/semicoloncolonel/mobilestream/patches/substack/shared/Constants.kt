@@ -12,6 +12,6 @@ object Constants {
         description = "The Substack reader app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFF6719,
-        targets = listOf(AppTarget("3.14.0", versionCode = 115818), AppTarget("3.15.0", versionCode = 116490), AppTarget("3.15.1", versionCode = 116715), AppTarget("3.16.0", versionCode = 116974), devTarget("3.17.0", versionCode = 117618), AppTarget("3.13.1"), AppTarget("3.12.0")),
+        targets = listOf(AppTarget("3.14.0", versionCode = 115818), AppTarget("3.15.0", versionCode = 116490), AppTarget("3.15.1", versionCode = 116715), AppTarget("3.16.0", versionCode = 116974), devTarget("3.17.0", versionCode = 117618), devTarget("3.18.0", versionCode = 118262), AppTarget("3.13.1"), AppTarget("3.12.0")),
     )
 }
