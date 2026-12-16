@@ -160,6 +160,7 @@ Whatever the source, check that the version and version code match the table. Th
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
 | Beta Maniac | Disable Pairip license check<br>Unlocks Premium<br>GmsCore support (off by default) | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
+| Instabridge | Disable Pairip license check | `26.12.11` | Google Play, or a full bundle | 12/16/26 |
 | NYT Cooking | Hide rating prompt (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable auto-updates (off by default)<br>GmsCore support (experimental, off by default)<br>Hide device identifiers (experimental, off by default) | `2.144.0` (experimental) | Google Play, or a full bundle | 12/05/26 |
 | NYT Games | Hide rating prompt (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable auto-updates (off by default)<br>GmsCore support (experimental, off by default)<br>Hide device identifiers (experimental, off by default) | `6.51.0` (experimental) | Google Play, or a full bundle. Not APKPure | 12/05/26 |
 | Settings Home | Block ads<br>Disable Pairip license check<br>Block analytics & tracking (off by default)<br>Hide device identifiers (off by default) | `1.6.7`<br>`1.6.6`<br>`1.6.4` | Google Play, or a full bundle | 11/27/26 |
