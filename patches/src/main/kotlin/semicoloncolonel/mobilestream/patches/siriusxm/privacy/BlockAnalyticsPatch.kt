@@ -19,7 +19,7 @@ import semicoloncolonel.mobilestream.patches.siriusxm.shared.Constants
 // SiriusXM's own servers.
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block SiriusXM analytics & tracking",
     description = "Stops Datadog, Mux, Branch, Salesforce, AdsWizz measurement, and Firebase Analytics.",
     default = false,
 ) {

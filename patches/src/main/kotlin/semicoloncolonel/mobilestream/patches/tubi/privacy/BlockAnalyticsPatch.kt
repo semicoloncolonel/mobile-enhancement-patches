@@ -6,7 +6,6 @@
 
 package semicoloncolonel.mobilestream.patches.tubi.privacy
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
@@ -22,8 +21,8 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 // (analytics-ingestion) receives advertiser_id, device_id and postal_code /
 // latitude / longitude fields.
 //
-// Layers: Adjust never starts (initSdk / onCreate -> return-void), plus the
-// shared manifest kill switches and host blocklist (see BlockTrackers.kt).
+// Layers: the shared manifest kill switches, host blocklist, and attribution
+// SDK stop, which keeps Adjust from starting (see BlockTrackers.kt).
 // The TV patch also hooks the TV app's SPA WebView, which the phone app does
 // not use.
 //
@@ -33,7 +32,7 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Tubi analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {
@@ -45,11 +44,8 @@ val blockAnalyticsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        // Adjust never starts, so it never reads ANDROID_ID / GAID or sends
-        // attribution events.
-        AdjustInitSdkFingerprint.methodOrNull?.addInstructions(0, "return-void")
-        AdjustOnCreateFingerprint.methodOrNull?.addInstructions(0, "return-void")
-
+        // blockTrackers() also stops Adjust, so it never reads ANDROID_ID /
+        // GAID or sends attribution events.
         blockTrackers()
     }
 }

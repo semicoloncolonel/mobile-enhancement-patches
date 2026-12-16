@@ -73,6 +73,7 @@ private val webUnlockPatch = resourcePatch {
 
 @Suppress("unused")
 val unlockLocalFeaturesPatch: BytecodePatch = bytecodePatch(
+    default = false,
     name = "Unlock local features",
     description = "Unlocks features that are decided on the device. Server data is not changed.",
 ) {

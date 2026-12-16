@@ -7,6 +7,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -17,12 +18,14 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import semicoloncolonel.mobilestream.patches.businesstimes.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 
-// The Business Times 8.27.0 is a Flutter app. Its ads come from the
-// publisher's plugin, com.sph.flutter_sph_ads, which is Java and can be patched:
+// The Business Times (8.27.0, 8.29.0) is a Flutter app. Its ads come from
+// the publisher's plugin, com.sph.flutter_sph_ads, which is Java and can be
+// patched:
 //
-//   1. In-article banners. Each banner slot is a platform view (class g,
-//      "com.sph/ads/banner") holding a Google Ad Manager AdManagerAdView. Its
-//      setup method builds the view, posts a load timeout, and then loads the
+//   1. In-article banners. Each banner slot is a platform view
+//      ("com.sph/ads/banner"; class g in 8.27.0, moved by R8 to the default
+//      package as kc in 8.29.0) holding a Google Ad Manager AdManagerAdView.
+//      Its setup method builds the view, posts a load timeout, and then loads the
 //      ad. When the timeout fires before an ad arrives, the plugin destroys the
 //      view, collapses it when the slot asks for that, and tells Flutter
 //      "onAdLoadFailed", which removes the slot from the article. The patch
@@ -53,6 +56,7 @@ private const val WEBVIEW = "Landroid/webkit/WebView;"
 private const val STRING = "Ljava/lang/String;"
 private const val MAP = "Ljava/util/Map;"
 private const val SPH_ADS = "Lcom/sph/flutter_sph_ads/"
+private const val SPH_ADS_PLUGIN = "Lcom/sph/flutter_sph_ads/FlutterSphAdsPlugin;"
 private const val AD_VIEW = "Lcom/google/android/gms/ads/admanager/AdManagerAdView;"
 private const val AD_REQUEST = "Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;"
 private const val INTERSTITIAL = "Lcom/google/android/gms/ads/interstitial/InterstitialAd;"
@@ -60,12 +64,19 @@ private const val INTERSTITIAL = "Lcom/google/android/gms/ads/interstitial/Inter
 private val Instruction.methodReference get() = (this as? ReferenceInstruction)?.reference as? MethodReference
 
 // The banner's private load helper: (AdManagerAdView, AdManagerAdRequest, String) -> void.
+// It lives in the banner class itself, which the class filter already limits
+// to the plugin, so only the shape is checked here.
 private fun Instruction.isBannerLoad(): Boolean {
     val reference = methodReference ?: return false
-    return reference.definingClass.startsWith(SPH_ADS) &&
-        reference.returnType == "V" &&
+    return reference.returnType == "V" &&
         reference.parameterTypes.map { it.toString() } == listOf(AD_VIEW, AD_REQUEST, "Ljava/lang/String;")
 }
+
+// The plugin's classes: those still under its package (8.27.0 keeps the
+// banner there as class g), and those R8 moved to the default package but
+// that still hold the plugin instance (8.29.0 moves the banner to class kc).
+private fun ClassDef.isSphAdsClass() =
+    type.startsWith(SPH_ADS) || fields.any { it.type == SPH_ADS_PLUGIN }
 
 private fun Instruction.isPostDelayed(): Boolean {
     val reference = methodReference ?: return false
@@ -106,7 +117,7 @@ val skipAdsPatch = bytecodePatch(
     execute {
         // 1. Banner setup: has both the timeout post and the load call.
         val banners = forEachMatchingMethod(
-            { it.type.startsWith(SPH_ADS) },
+            { it.isSphAdsClass() },
             { method ->
                 val instructions = method.instructionList()
                 instructions.any { it.isBannerLoad() } && instructions.any { it.isPostDelayed() }

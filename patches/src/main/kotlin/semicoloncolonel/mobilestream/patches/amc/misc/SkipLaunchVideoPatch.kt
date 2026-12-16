@@ -56,8 +56,11 @@ val skipLaunchVideoPatch = bytecodePatch(
     compatibleWith(Constants.LEGACY_COMPATIBILITY)
 
     execute {
-        val complete = SplashVideoCompleteFingerprint.method
-        SplashVideoSetupFingerprint.method.addInstructions(
+        // 3.10.0 has no logo video or SplashFragment. There the patch leaves
+        // the app as it is rather than failing the whole patching run.
+        val complete = SplashVideoCompleteFingerprint.methodOrNull ?: return@execute
+        val setup = SplashVideoSetupFingerprint.methodOrNull ?: return@execute
+        setup.addInstructions(
             0,
             """
                 const/4 v0, 0x0

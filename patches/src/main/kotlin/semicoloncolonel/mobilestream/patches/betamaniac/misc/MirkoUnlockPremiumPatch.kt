@@ -62,9 +62,9 @@ internal object PairIpValidateResponseFingerprint : Fingerprint(
 
 @Suppress("unused")
 val mirkoUnlockPremiumPatch = bytecodePatch(
+    default = false,
     name = "Unlock Premium",
     description = "Unlocks premium in Beta Maniac by forcing the pro-plan flag true and neutralizing PairIP license checks.",
-    default = true,
 ) {
     category("Premium")
     compatibleWith(COMPATIBILITY)

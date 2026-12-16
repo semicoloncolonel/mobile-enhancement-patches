@@ -24,7 +24,7 @@ import semicoloncolonel.mobilestream.patches.thescore.shared.Constants
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block theScore analytics & tracking",
     description = "Stops the app's analytics, attribution, and identity tracking services.",
     default = false,
 ) {

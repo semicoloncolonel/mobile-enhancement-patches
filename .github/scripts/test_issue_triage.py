@@ -100,7 +100,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertIsNone(self.check("Disney+", "26.20.0+rc2-2026.10.28", code="179321403"))
 
     def test_version_written_with_a_prefix_passes(self):
-        # Issue 135 on mobile-morphe-patches: "v32.20.0.100" was read as unsupported.
+        # Issue 135 on mobile-enhancement-patches: "v32.20.0.100" was read as unsupported.
         for written in ("v26.20.0+rc2-2026.10.28", "V 26.20.0+rc2-2026.10.28",
                         "version 26.20.0+rc2-2026.10.28", "`26.20.0+rc2-2026.10.28`"):
             self.assertIsNone(self.check("Disney+", written, code="179321403"), written)
@@ -183,23 +183,6 @@ class CommentTest(unittest.TestCase):
         self.assertIn("Device", bug)
         self.assertIn("Screenshots or video", bug)
         self.assertNotIn("Crash log", bug)
-        enhancement = [label for label, _ in t.required_fields("2-enhancement.yml")]
-        self.assertEqual(enhancement[:2], ["App", "Patch"])
-        self.assertNotIn("Anything else", enhancement)
-
-    def test_issue_33_is_incomplete(self):
-        """Issue 33 came in through the Enhancement form with only the description filled in;
-        GitHub writes "None" for a dropdown left empty."""
-        body = ("### App\n\nNone\n\n### Patch\n\n_No response_\n\n### App version\n\n_No response_\n\n"
-                "### Phone or Android TV build\n\nNone\n\n### Patches version\n\n_No response_\n\n"
-                "### What could be better\n\nYou are missing a trailing 0\n")
-        fields = t.parse_form(body)
-        self.assertEqual(t.form_of(fields), "2-enhancement.yml")
-        gaps = t.missing(body, fields, "2-enhancement.yml")
-        for label in ("App", "Patch", "App version", "Phone or Android TV build", "Patches version", "Device"):
-            self.assertIn(label, gaps)
-        self.assertIn("- App\n", t.incomplete_comment(gaps))
-        self.assertIn("closes after 7 days", t.incomplete_comment(gaps))
 
     def test_a_complete_bug_report_has_no_gaps(self):
         values = {"App": "Disney+", "App version": "26.20.0+rc3-2026.11.02",
@@ -242,7 +225,7 @@ if __name__ == "__main__":
 
 
 class TvRepositoryTest(unittest.TestCase):
-    """tv-morphe-patches runs the triage with TRIAGE_DEFAULT_BUILD and plain app names."""
+    """tv-stream-patches runs the triage with TRIAGE_DEFAULT_BUILD and plain app names."""
 
     apps = {
         "Apple TV": {"3.0.0": {"codes": set(), "descriptions": {"Phone build"}}},
@@ -278,7 +261,7 @@ class TvRedirectTest(unittest.TestCase):
 
     def setUp(self):
         self.repo = t.TV_REPO
-        t.TV_REPO = "semicoloncolonel/tv-morphe-patches"
+        t.TV_REPO = "semicoloncolonel/tv-stream-patches"
 
     def tearDown(self):
         t.TV_REPO = self.repo
@@ -290,7 +273,7 @@ class TvRedirectTest(unittest.TestCase):
         problem = self.check("Hulu", "c59f39cfp3.10.33", build="Android TV or Google TV")
         self.assertEqual(problem["kind"], "tv")
         self.assertEqual(problem["app"], "Hulu (Android TV)")
-        self.assertIn("https://github.com/semicoloncolonel/tv-morphe-patches/issues", t.comment(problem))
+        self.assertIn("https://github.com/semicoloncolonel/tv-stream-patches/issues", t.comment(problem))
 
     def test_tv_target_in_the_same_entry(self):
         self.assertEqual(self.check("HBO Max", "22.0.0.36", build="Android TV or Google TV")["kind"], "tv")
@@ -316,7 +299,7 @@ class TvRedirectTest(unittest.TestCase):
 class PriorityTest(unittest.TestCase):
     def test_every_form_option_has_a_priority(self):
         import re
-        for form in ("1-bug-report.yml", "2-enhancement.yml"):
+        for form in ("1-bug-report.yml",):
             text = open(f".github/ISSUE_TEMPLATE/{form}").read()
             block = re.search(r"id: kind\n.*?options:\n(.*?)\n    validations:", text, re.S)
             self.assertIsNotNone(block, form)

@@ -12,7 +12,7 @@ object Constants {
         description = "The phone app, not the Android TV app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0064FF,
-        targets = listOf(AppTarget("17.3.0"), AppTarget("17.4.1", versionCode = 420001015), devTarget("17.5.0", versionCode = 420001043), AppTarget("17.2.0", versionCode = 420000962))
+        targets = listOf(AppTarget("17.3.0"), AppTarget("17.4.1", versionCode = 420001015), AppTarget("17.5.0", versionCode = 420001043), devTarget("17.6.0", versionCode = 420001075), AppTarget("17.2.0", versionCode = 420000962))
     )
 
     // The international app, which accounts outside the US sign in to. It shares
@@ -24,6 +24,6 @@ object Constants {
         description = "The international phone app, for accounts outside the US.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0064FF,
-        targets = listOf(devTarget("17.5.0"))
+        targets = listOf(AppTarget("17.5.0"))
     )
 }

@@ -4,7 +4,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.bumble.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
-import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
+import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Block analytics & tracking (OPT-IN, default OFF).
@@ -16,14 +16,18 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 // (BlockTrackers.kt) already covers appsflyer.com/appsflyersdk.com, braze.com +
 // subdomains / appboy.com, Sentry ingest hosts, Statsig event logging
 // (prodregistryv2.org, NOT its flag host), and graph.facebook.com. These SDKs
-// all connect through URL.openConnection, which blockTrackers() hooks. Bumble
-// and Bumble For Friends rename OkHttp's Builder, so the OkHttp interceptor
-// layer does not attach; their OkHttp clients carry Bumble's own traffic and
-// images, not trackers. Sentry session replay stays off: no code or manifest
+// connect through URL.openConnection, which blockTrackers() hooks. Bumble and
+// Bumble For Friends rename OkHttp, so the OkHttp interceptor layer does not
+// attach. Bumble's Snowplow collector (com-bumble-prod1.collector.snplow.net,
+// enabled by the server flag ALLOW_SNOWPLOW) sends through that renamed OkHttp,
+// so the DNS layer (blockTrackersAtDns) is added: OkHttp's default DNS still
+// resolves through InetAddress.getAllByName, so blocked hosts fail there,
+// whichever client sends to them. That also covers logz.io log shipping and
+// GIPHY analytics. Sentry session replay stays off: no code or manifest
 // value sets its sample rates. The manifest kill switches disable Firebase
 // Analytics + Meta auto-logged events / ad-ID collection.
 //
-// NOT touched: anti-fraud / integrity (Arkose, Veriff, Play Integrity, DexGuard),
+// NOT touched: anti-fraud / integrity (Arkose, Veriff, Probity, Play Integrity, DexGuard),
 // GetStream chat + video, Firebase Cloud Messaging, Play Billing, crash
 // reporting, and anything behind a paywall. This patch removes NO paid feature.
 //
@@ -39,7 +43,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Bumble analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {
@@ -51,9 +55,7 @@ val blockAnalyticsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        // AppsFlyer never starts collecting/uploading (host list also blocks it).
-        killAppsFlyer()
-
         blockTrackers()
+        blockTrackersAtDns()
     }
 }

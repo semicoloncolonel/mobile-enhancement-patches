@@ -26,6 +26,7 @@ private object GetPremiumSubscriptionsFingerprint : Fingerprint(
 
 @Suppress("unused")
 val unlockPremiumFeaturesPatch = bytecodePatch(
+    default = false,
     name = "Unlock premium features",
     description = "Experimental. Makes the app treat the user as premium by " +
         "returning a non-empty subscription list. Locked content may still " +

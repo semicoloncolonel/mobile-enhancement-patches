@@ -153,6 +153,13 @@ public final class TrackerBlocker {
             "analytics.plex.tv", // Plex's own event collector
             "plex.adsmeasurement.com", // Plex ad measurement
             "prodregistryv2.org", // Statsig event logging (not its flag hosts)
+            // Bumble (5.495.0) and Bumble For Friends (5.439.0). Bumble's Snowplow collector,
+            // com-bumble-prod1.collector.snplow.net, is covered by "snplow.net" above.
+            "logz.io", // logz.io log shipping (listener-wa.logz.io)
+            "giphy-analytics.giphy.com", // GIPHY's view and send events (not its GIF API)
+            // Hinge (10.15.0). Split's flag hosts (sdk, auth, streaming) are left alone.
+            "events.split.io", // Split impressions and tracked events
+            "telemetry.split.io", // Split SDK telemetry
             // Fandango at Home (10.24)
             "kochava.kvaedit.site", "kochava.dewrain.life", // Kochava fallback hosts
             "kvaedit.site", "dewrain.life", "dewrain.site", "dewrain.world", // Kochava rotating failover domains
@@ -196,6 +203,8 @@ public final class TrackerBlocker {
             "quantserve.com", "quantcount.com", // Quantcast measurement
             "tahoe-analytics.publishers.advertising.a2z.com", // Amazon publisher ad analytics
             "apcdp.apnews.com", // AP News BlueConic customer-data platform
+            // Amazon Alexa (2.2.739222.0)
+            "minerva.devices.a2z.com", // Amazon device metrics
             // SiriusXM (2610.4.0)
             "evergage.com", // Salesforce Personalization (Evergage)
             // The Weather Channel (16.31.0): event pipelines, marketing engagement,
@@ -219,6 +228,11 @@ public final class TrackerBlocker {
             "prod.cm.publishers.advertising.a2z.com", // Amazon ad metrics
             // Kanopy (6.32.0)
             "sentry-tmp.kanopy.com", // Kanopy's Sentry server, which receives screenshots
+            // Sam's Club (26.11.50): Quantum Metric session replay. One host covers its
+            // config (cdn), its capture uploads (<subscription>-app), and rl.
+            "quantummetric.com",
+            // BJ's Wholesale Club (15.15.0): LogRocket session replay and its error reports.
+            "logrocket.io", "logrocket.com", "lr-intake.com",
             // GoWish (9.3.7): Amplitude Session Replay. Its events upload through
             // api2/api.eu.amplitude.com above; this is the config host that starts the
             // capture, so blocking it stops the recording at the source.

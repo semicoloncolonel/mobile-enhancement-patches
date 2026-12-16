@@ -11,6 +11,6 @@ object Constants {
         description = "The Truth Social phone app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x5448EE,
-        targets = listOf(AppTarget(version = "1.28.3", versionCode = 1279), AppTarget("1.28.4", versionCode = 1281)),
+        targets = listOf(AppTarget("1.29.0", versionCode = 1282), AppTarget(version = "1.28.3", versionCode = 1279), AppTarget("1.28.4", versionCode = 1281)),
     )
 }

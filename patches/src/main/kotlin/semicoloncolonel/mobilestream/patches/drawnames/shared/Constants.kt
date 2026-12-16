@@ -17,7 +17,10 @@ object Constants {
         targets = listOf(
             AppTarget("1.81.24", versionCode = 2000, isExperimental = true),
             AppTarget("1.81.27", versionCode = 2007, isExperimental = true),
-            devTarget("1.81.28", versionCode = 2010),
+            AppTarget("1.81.28", versionCode = 2010),
+            devTarget("1.81.31", versionCode = 2023),
+            devTarget("1.81.33", versionCode = 2034),
+            devTarget("1.81.35", versionCode = 2041),
         ),
     )
 }

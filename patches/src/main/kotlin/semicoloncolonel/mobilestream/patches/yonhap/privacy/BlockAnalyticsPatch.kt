@@ -16,7 +16,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Yonhap News analytics & tracking",
     description = "Stops the app's analytics and audience-measurement services.",
     default = false,
 ) {

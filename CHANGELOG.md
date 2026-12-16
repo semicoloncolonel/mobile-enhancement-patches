@@ -1,3 +1,746 @@
+# [1.4.0-dev.46](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.45...v1.4.0-dev.46) (2026-12-16)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.35, NFL 61.0.25, Paramount+ 17.6.0, Prime Video 3.0.485.3047, Sam's Club 26.12.20, Walmart 26.49 ([976b2bd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/976b2bdfe7306b47d0f7484f2c76d9c47e68f858))
+
+# [1.4.0-dev.45](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.44...v1.4.0-dev.45) (2026-12-16)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.33, Mint Mobile 2.3.44, Netflix 9.96.1 build 16 74920, Reuters 8.2.1, Substack 3.18.0 ([8e3570a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8e3570a6b6df8d9d743ef0ec979d2e0541b098bc))
+
+# [1.4.0-dev.44](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.43...v1.4.0-dev.44) (2026-12-15)
+
+
+### Bug Fixes
+
+* testing DealSeek 1.69.1, ESPN 8.32.1, NewsBreak 26.50.1, NYT Games 6.53.0, South China Morning Post 7.2.11, The Home Depot 8.2.11, Walmart 26.48, Yahoo News 102.0.0 ([be2eaa4](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/be2eaa4b69cf71afeed5adda2877d1e39c77e5ad))
+
+# [1.4.0-dev.43](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.42...v1.4.0-dev.43) (2026-12-14)
+
+
+### Bug Fixes
+
+* testing Flipp 117.0.0, Prime Video 3.0.485.2547 ([90341f0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/90341f00ec508ae69111ff628e7101907b0ee596))
+
+# [1.4.0-dev.42](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.41...v1.4.0-dev.42) (2026-12-14)
+
+
+### Features
+
+* Name each app's analytics patch after the app ([2c8b9ca](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c8b9cae4ea14451eddaae68606ed5abe1671998))
+
+# [1.4.0-dev.41](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.40...v1.4.0-dev.41) (2026-12-14)
+
+
+### Bug Fixes
+
+* Pull Zedge and FreeDrama temporarily for code restructuring, to return in a later build ([d14a16b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d14a16b1db8177a1884e6c633abe0bc684801862))
+
+# [1.4.0-dev.40](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.39...v1.4.0-dev.40) (2026-12-14)
+
+
+### Bug Fixes
+
+* **bjs:** Target BJ's Wholesale Club 15.16.0 and record its signing certificate ([e0dd018](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e0dd0181f43a888ede21c00209d3e884802db94e))
+* **bumble:** Target Bumble 5.496.0 ([0ead542](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0ead542a2644d84c8a834085aeacb15f68851887))
+* **netflix:** Support Netflix 9.96.0 build 14 in Auto-skip ([e82647a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e82647a174021fbdef98aae18cb8121536e53157))
+* **reuters:** Support Reuters 8.2.0 in the article renderer patches ([399372b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/399372b0faf7b990f8f9075fa3d828f59737f8fc))
+* **samsclub:** Target Sam's Club 26.12.10 and record its signing certificate ([84e2a9b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/84e2a9b92a3b3aa629a71314dd755120519f99c2))
+* **slickdeals:** Find the ad loader in 6.38.0 and target 6.38.0 ([7e2363c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7e2363c66a17dcb41f2476382973641eafb3c33f))
+* **theathletic:** Return early only from the rating step in Hide rating prompt ([a33e141](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a33e1416d126be1c0c2707eed696f46b8acbc94f))
+* **tubi:** Match the Google sign-in button on 10.49.1 ([d47977f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d47977fc38c20ddf70c75d64d05845be0360e91a))
+* **yahoofinance:** Support Yahoo Finance 26.24.1 in Skip ads ([32bbc8c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/32bbc8c43df74a25d3b1118937af6c42b79a4824))
+
+
+### Features
+
+* Add the Newsweek app (experimental) ([52ca67f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/52ca67f3401e1815ae01a31f289cc8f153409eb2))
+* **proxy:** Start the proxy router in apps without an Application class ([b56710d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b56710dcfc73a726b49f81306050bddae38fb6f9))
+
+# [1.4.0-dev.39](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.38...v1.4.0-dev.39) (2026-12-13)
+
+
+### Bug Fixes
+
+* testing Prime Video 3.0.484.2747 ([ad5205e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ad5205ec700ef9302f659d10bf87f5de251e2c02))
+
+# [1.4.0-dev.38](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.37...v1.4.0-dev.38) (2026-12-13)
+
+
+### Features
+
+* Add the 7-Eleven app (experimental) ([37304d3](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/37304d376419d1d78f46d6016191ec1678ab93fe))
+
+# [1.4.0-dev.37](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.36...v1.4.0-dev.37) (2026-12-13)
+
+
+### Bug Fixes
+
+* **Walmart:** Hide four pop-ups that showed on a signed-in first run ([7b8b5c6](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7b8b5c677992f5d29fa14e6936a38aa78b8a6e31))
+* **Walmart:** Hide the aisle location tooltip on list rows ([b5a9fa5](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b5a9fa50b186a05106008ad5b62e3217f1ffe788))
+* **Walmart:** Hide the list deals banner in the empty-list message too ([e86c57c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e86c57c6f903470be73456b08db84e8d86ade597))
+* **Walmart:** Hide the store mode banner on the store map ([295c50a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/295c50a0b272f4ae1245ad215b384997731f9129))
+* **Walmart:** Hide the Walmart+ banner at the top of Reorder ([74e0eeb](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/74e0eeb1403e16b1cd29ede5b0149ad840473b4e))
+* **Walmart:** Keep Find item on recycled rows and restore any Price history backup ([707e2f3](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/707e2f30bcc2a962540fb9464b4bf50b1acfd7dd))
+* **Walmart:** Keep the end of short My Items pages above the bottom bar ([0d5ec67](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0d5ec67acbd14a4cbad3baa72d0ea0a215342709))
+
+
+### Features
+
+* **Walmart:** Add a List deals banner option to Hide prompts and pop-ups ([d188f46](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d188f46d0647bcbbbf7a9400a3c793f444d61562))
+* **Walmart:** Add In-store tools ([01dc32b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/01dc32b41b865359a70b1b88c026131ed8ad6508))
+* **Walmart:** Add Price history ([0278594](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/02785943699618c47e8bfb92c44f7ba8d49a894a))
+* **Walmart:** Add shared list hook points and view helpers ([2208b22](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2208b2292b180fcd44dae3b1126a89ef8765d1e0))
+* **Walmart:** Add Shopping list tools ([7bf0d9b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7bf0d9b357e43030422c5ad6eb73c319e05e1719))
+
+# [1.4.0-dev.36](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.35...v1.4.0-dev.36) (2026-12-13)
+
+
+### Features
+
+* Offer Hide device identifiers for every app ([f611f67](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/f611f6732bf351228ae3357ef202d9d24a4443c7))
+
+# [1.4.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.34...v1.4.0-dev.35) (2026-12-12)
+
+
+### Bug Fixes
+
+* Keep the App dropdown's validations when syncing the forms ([65060d7](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/65060d7cef619fc13d2eb4f4078471fc80fc7236))
+* Make the App dropdown required again in the Patches form ([5388588](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5388588770bb329fed03e01b86db7d61210a8307))
+
+
+### Features
+
+* Let the request check mark a request not doable ([c200104](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c2001046691a854c35048e414ed6f54f5b002c04))
+
+# [1.4.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.33...v1.4.0-dev.34) (2026-12-12)
+
+
+### Bug Fixes
+
+* testing Amazon Shopping 32.21.0.100, CNN 26.25.0, DrawNames 1.81.31, GoWish 9.3.11, JustWatch 26.49.1, NBC News 15.1.1, Settings Home 1.6.9, Substack 3.17.0, The Weather Channel 16.32.0, Walgreens 119.1 ([30f963a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/30f963adc020e30ce477ff711490eab8b9ed6efa))
+
+# [1.4.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.32...v1.4.0-dev.33) (2026-12-12)
+
+
+### Bug Fixes
+
+* **hbomax:** Do not decide on a cancelled manifest load ([9e155cf](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e155cf91cacc07b0a524e8542f10ef260253148))
+* **hbomax:** Skip ads keeps full quality ([a80da4d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a80da4d1423ecd96e76a7b41a4a99af8eecc1fcd))
+* **hbomax:** Tie Skip ads decisions to the title playing now ([8c35fac](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8c35fac3e1eccc01e5ed201d3d5ff956530bd660))
+
+
+### Features
+
+* **hbomax:** Skip promos, and stop Apptentive prompts ([b75b3a2](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b75b3a27b6fb234cde66199e61569402775abbd0))
+
+# [1.4.0-dev.32](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.31...v1.4.0-dev.32) (2026-12-12)
+
+
+### Features
+
+* **paramount:** Remove the server's quality limits ([d8a486b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d8a486b2d4f64cc3b44b4cd39c8d2d1aeed2fcf5))
+* **peacock:** Force highest quality ([89a6d40](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/89a6d40bcaec1f44f124fe68efdf8109bdad3b98))
+
+# [1.4.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.30...v1.4.0-dev.31) (2026-12-12)
+
+
+### Features
+
+* **espn:** Force highest quality ([cdb90cc](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/cdb90cccf77ef42dfe6bfa837bd65cbee5248297))
+
+# [1.4.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.29...v1.4.0-dev.30) (2026-12-12)
+
+
+### Features
+
+* **disney:** Force highest quality ([fd64447](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/fd64447a761db4620fc9f61ef6df4bbee4d01ffc))
+* **disney:** Sign in as a TV while the app stays a phone ([9a96d79](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9a96d79cd1537422e7a1951f70ce834cda9cd7a0))
+
+# [1.4.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.28...v1.4.0-dev.29) (2026-12-12)
+
+
+### Bug Fixes
+
+* Add HBO Max 22.2.1.2 and The New York Times 12.3.0 as dev targets ([6b77c48](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6b77c486d267cd7f4f36ea40b40e452e1b8a0372))
+
+# [1.4.0-dev.28](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.27...v1.4.0-dev.28) (2026-12-12)
+
+
+### Bug Fixes
+
+* **Spoof signature:** Support apps signed with the v3 scheme only ([67dafe0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/67dafe0e294f1cfb15a6dfa97a57dd6c0fbce996))
+
+# [1.4.0-dev.27](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.26...v1.4.0-dev.27) (2026-12-12)
+
+
+### Features
+
+* Rename the project to Mobile Enhancement Patches ([c2eed19](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c2eed19afee11fdd6c52876f499cc115078e4de4))
+* Rename the project to Mobile Privacy Patches ([1c260d8](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1c260d8b53e3104b45bce1eeb534133898808cd2))
+
+# [1.4.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.25...v1.4.0-dev.26) (2026-12-12)
+
+
+### Bug Fixes
+
+* Add the native library sources and restore missing credits ([3bd5f73](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bd5f734c473e878e16feba27c1302fce1e9866f))
+
+# [1.4.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.24...v1.4.0-dev.25) (2026-12-11)
+
+
+### Features
+
+* **hbomax:** force local isDownloadable true ([adca875](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/adca875fdf90ecec8e49644af048d0c00088abcc))
+* **hinge:** force isSubscriber / isPaidUser true ([c231950](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c231950b5d27c520df281aac02f16022144c9570))
+* **paramount:** force isSubscribed true to hide upsells ([32d03df](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32d03df1726efa6d27c5e72ee152aca56551aa93))
+* **primevideo:** force local canDownload true ([3f1d949](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3f1d949f6b798070d6b77b238dddbd69314f0c94))
+
+# [1.4.0-dev.24](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.23...v1.4.0-dev.24) (2026-12-11)
+
+
+### Bug Fixes
+
+* testing CVS 26.12.20, NFL 61.0.24, Recreation.gov 2.2.71, Visible 3.0.9, WebMD 11.38.0.17448597 ([6898415](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/68984159254f3f5cf8dbd22ab75611119119eeb9))
+
+# [1.4.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.22...v1.4.0-dev.23) (2026-12-11)
+
+
+### Features
+
+* **netflix:** hide content advisory ([06b6488](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/06b6488dfe6a2ce5f6936d1584e553e7c64f491e))
+* **netflix:** hide pause ads ([cd5d061](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cd5d0612fdf697534ff689965049448d3a6c99af))
+* **netflix:** remove bitrate cap ([c54e948](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c54e948b929b92f527f2559d0dd29542398e8147))
+
+# [1.4.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.21...v1.4.0-dev.22) (2026-12-11)
+
+
+### Features
+
+* Merge the universal SDK patches into patches named for what they do ([6d14bcc](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6d14bccf1b32f39add3add9c8ea2f504accdb932))
+* Stop attribution SDKs in every Block analytics & tracking ([bd4e980](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/bd4e9806a30bdc8ac45dbc74cee45467b51b5341))
+
+# [1.4.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.20...v1.4.0-dev.21) (2026-12-11)
+
+
+### Bug Fixes
+
+* **Zedge:** Restore the Pairip recovery on 9.46.1 and refuse 9.48.0 ([4b4494e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4b4494ecd9ee6e50a66caf422523e611912863ab))
+
+
+### Features
+
+* **Zedge:** Add Opt out of Huq data collection ([f71fcb9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f71fcb9ee33fcfcb470659f8a9f8b7706de0947b))
+
+# [1.4.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.19...v1.4.0-dev.20) (2026-12-10)
+
+
+### Bug Fixes
+
+* testing GoWish 9.3.10, NewsBreak 26.50.0, The Athletic 13.162.0, The Daily Wire 3.5.26 ([92893ed](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/92893ed2cc0abcdd30acce1d423c681698491d5f))
+
+# [1.4.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.18...v1.4.0-dev.19) (2026-12-09)
+
+
+### Bug Fixes
+
+* testing Lowe's 26.11.3, Moviebase 7.8.1, NYT Games 6.52.0, Peacock 7.12.12, Plex 2026.24.0, Prime Video 3.0.484.2547, Shudder 11.6.3 ([e1c2925](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e1c292512570d43fb80a3ad9fee5abc2ce4447b4))
+
+# [1.4.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.17...v1.4.0-dev.18) (2026-12-09)
+
+
+### Bug Fixes
+
+* **zedge:** do not merge 9.46.1 restore on 9.48.0 (prevents immediate crash) ([15b1b76](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/15b1b76f9c4ec4599227fc7cd50f35c06460f94e))
+
+# [1.4.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.16...v1.4.0-dev.17) (2026-12-09)
+
+
+### Bug Fixes
+
+* **athletic:** also force isSuppressed true ([4a1feb5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4a1feb5da40a2322cab30ea5162fc7b344e76089))
+* **athletic:** also force showPaywall false, hitSoftPaywall false, and no-op onPaywallShown ([192c75a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/192c75adeafc90db4f5340b257d6717e74235620))
+
+# [1.4.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.15...v1.4.0-dev.16) (2026-12-09)
+
+
+### Bug Fixes
+
+* **athletic:** move unlock patch into existing theathletic package ([9f357ed](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9f357edf28014de4d0c4e26cdb5f1fb561a72c60))
+
+# [1.4.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.14...v1.4.0-dev.15) (2026-12-09)
+
+
+### Features
+
+* **athletic:** add compatibility constants ([dbd9664](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/dbd96642b43db6c985131e5a858707cbfc99eee9))
+* **athletic:** force local hitPaywall false and isSubscribed true ([991ba27](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/991ba272c931d721bef5fada4ca8bf6aeb1e8283))
+* **economist:** force local isPremium / isSubscribed to true ([e4deb7e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e4deb7eebd16c75832dd5daffedce01ad18072f3))
+
+# [1.4.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.13...v1.4.0-dev.14) (2026-12-09)
+
+
+### Features
+
+* **substack:** force local hasAccess / isPaidPaywalled / freeUnlockRequired for cached posts ([0ab3a83](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0ab3a8343edf1e2e08c41059777a74c8b1fc65e8))
+
+# [1.4.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.12...v1.4.0-dev.13) (2026-12-09)
+
+
+### Features
+
+* **cnbc:** inject JS to expand paywalled article content in WebView ([7eb77c2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7eb77c20e17f36b072f7cfb0144fc2af75f1f5dd))
+
+# [1.4.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.11...v1.4.0-dev.12) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** also force isLockedContent false and isPremiumContent true ([89d80e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/89d80e36be242b7a577f84f45bbe3d1250cb43e0))
+
+# [1.4.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.10...v1.4.0-dev.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** only force methods that have an implementation ([344cb57](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/344cb57624869011b506c9cb0f6fbff007ba7117))
+
+# [1.4.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.9...v1.4.0-dev.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** use COMPATIBILITY instead of UNLOCK_COMPATIBILITY ([70fbd88](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/70fbd886a801ed28ec78eb5729a66188a6658509))
+
+
+### Features
+
+* **cnbc:** force local isProUser / hasPlusAccess to true ([ad7ae82](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ad7ae8268ebdbeef25870db091e5b55f618014d9))
+* **cnbc:** make unlock compatibility version-agnostic ([c581d45](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c581d45c795f16412e64315f6f12c6fe93f14a22))
+
+# [1.4.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.8...v1.4.0-dev.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* **zedge:** allow Pairip license + SignatureCheck on 9.48.0; VM restore still 9.46.1 only ([396d03c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/396d03cb84dc316b798a23bafafe03d89c35c596))
+
+
+### Features
+
+* **zedge:** add 9.48.0 target; Pairip restore remains 9.46.1 only ([005aa17](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/005aa174356130ddfe1685c0ecd093b8f6d58621))
+
+# [1.4.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* **nyt:** fully permissive entitlement fingerprint for 12.2.0 ([a307a2a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a307a2a3e482f9ac5d890774663f7563c346c086))
+
+# [1.4.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **nyt:** loosen isEntitledForNews fingerprint for 12.2.0 ([0289510](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/028951074116d0706598cb6a0c7b600a17b4c324))
+* **nyt:** remove top-level name constraint so string fallback works ([593b851](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/593b8510cfbd397df266c0a3b3ceb0576fdeb36e))
+
+# [1.4.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* **issue forms:** Shorten the bug report description so GitHub shows the form ([728f268](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/728f26872adb97fa6d4f1f726ef94d073ddda7b0))
+* **Walmart, Sam's Club:** Show search results when Disable AI is selected ([517e5a4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/517e5a44528bd8e22b8107aa751a112cfb6769fa)), closes [#422](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/422)
+
+# [1.4.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **The New York Times:** unlock premium features applies to any version ([b5db293](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b5db29316812618f6b610ceb786668d61b720aff))
+
+# [1.4.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-09)
+
+
+### Features
+
+* **HBO Max:** Hide upsell messages ([687ff35](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/687ff3580544bef054cc7dc9c979a541253d57a2))
+
+# [1.4.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-09)
+
+
+### Features
+
+* **Paramount+:** Hide upgrade prompts ([b1b8739](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b1b8739adc26df1a646a773720f8ddaf32a956b9))
+
+# [1.4.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* testing DealSeek 1.68.6, Fox News 5.53.0, GoWish 9.3.9 ([8c210a7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c210a724f3d8dc28d7f23afd5c7e2dc681ebd0f))
+
+# [1.4.0-dev.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-08)
+
+
+### Features
+
+* **release:** Begin the 1.4.0 dev line ([8773ab2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8773ab2275bc7e92e4849cbd5f4c38bafbb35948))
+
+# [1.3.0](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.3...v1.3.0) (2026-12-08)
+
+This release adds 19 apps, for 117 in total. It also brings new playback patches to most streaming apps and updates 47 apps to newer versions.
+
+Patches marked *off by default* must be turned on in Morphe Manager. *Experimental* means not yet confirmed on every device.
+
+### Highlights
+
+- **19 new apps**, among them Bumble, Hinge, Sam's Club, The Economist, The Weather Channel and Zedge.
+- **Streaming playback:** auto-skip intros, skip "Are you still watching?", respect the rotation lock, and strip tracking from shared links. These cover Disney+, HBO Max, Netflix, Prime Video, Peacock and more.
+- **Paramount+** now also supports the international app.
+- **Spoof signature**, a new patch for any app, for apps that close when they detect a re-signed install.
+
+### New apps
+
+Most new apps also include optional privacy patches: Block analytics & tracking, Hide device identifiers and Disable auto-updates. Where the app needs them, they also include GmsCore support and Route traffic through a proxy. Each list below names only the patches specific to that app.
+
+**News and reading**
+- **The Economist:** Skip ads, Hide prompts and pop-ups. Off by default: Disable AI
+- **The Athletic:** Skip ads, Hide rating prompt
+- **The Business Times:** Skip ads
+- **NYT Cooking:** Skip ads, Hide rating prompt. Off by default: Library pass reminder
+- **NYT Games:** Skip ads, Hide rating prompt. Off by default: Library pass reminder, Unlock premium features
+- **Medscape** and **WebMD:** Skip ads
+
+**Shopping**
+- **Sam's Club:** Hide sponsored listings, Hide rating prompt. Off by default: Disable AI
+- **BJ's Wholesale Club:** Hide sponsored products, Hide rating prompt
+- **DrawNames:** Strip affiliate links
+- **GoWish:** privacy patches only
+
+**Dating**
+
+All of these are off by default.
+- **Bumble** and **Bumble For Friends:** Remove ads, Hide upsells, Hide rating prompt
+- **Hinge:** Hide rating prompt
+
+**Weather and safety**
+- **The Weather Channel:** Hide premium upsells, Hide rating prompt, Block analytics & tracking. Off by default: Unlock premium features
+- **Watch Duty:** Hide prompts and pop-ups. Off by default: Unlock local features
+
+**Entertainment and other apps**
+- **FreeDrama:** Skip ads
+- **Zedge Wallpapers & Ringtones:** Skip ads, Hide upsells and prompts. Off by default: Force local entitlement
+- **Beta Maniac:** Off by default: Unlock Premium
+
+FreeDrama, Zedge and Beta Maniac include the Pairip patches they need to run once patched.
+
+### New patches for supported apps
+
+#### Streaming
+
+Unless a note says otherwise, these are off by default and experimental.
+
+| Patch | Apps |
+| --- | --- |
+| Auto-skip intros, recaps or credits | AMC+, Disney+, Fawesome, HBO Max, MGM+, Paramount+, Peacock, Prime Video, Shudder, Starz, Tubi, Viki |
+| Skip "Are you still watching?" | Disney+, Fandango at Home, HBO Max, Paramount+, PBS, Prime Video, Starz, Tubi |
+| Respect rotation lock | Fandango at Home, Fawesome, Fox One, HBO Max, MGM+, Peacock, Starz, Sundance Now |
+| Strip tracking from shared links | ESPN, Fandango at Home, Netflix, NFL, Prime Video, Tubi, Xumo Play, YouTube TV |
+| Background audio | Fox One, NFL |
+| Picture-in-picture | Movies Anywhere, Viki |
+| Skip ads | Netflix |
+| Force highest quality (not experimental) | Apple TV, MLB, NBA, Viki. On by default for Pluto TV |
+
+Also new:
+- **Paramount+ (international app):** Skip ads, Enable picture-in-picture, Force highest quality, Skip launch video. Off by default: Auto-skip intro, Skip "Are you still watching?"
+- **Tubi:** Load local subtitles
+- **CNN:** Disable autoplay (off by default)
+
+#### News
+
+- **BBC, Reuters, Yonhap News English:** Skip cookies
+- **AP News:** Skip ad personalization
+- **CNA:** Skip ads, Hide games
+- **South China Morning Post:** Skip tracking notice, Suppress Piano paywall
+- **The Straits Times:** Hide article sections. Off by default: Hide subscribe banner, Route traffic through a proxy
+- **The New York Times:** Unlock premium features (off by default)
+
+#### Other
+
+- **Libby:** Volume buttons turn pages, Block analytics & tracking (both off by default)
+
+### Patches for any app
+
+- **Spoof signature** (off by default): shows an app its original signature when it checks itself, so apps that close after being re-signed keep running.
+
+### Newer app versions
+
+<details>
+<summary>47 apps now have patches for a newer version</summary>
+
+ABC News 8.102.0 · Al Jazeera 12.3.0 · AMC+ 3.10.0 · AP News 6.33 · Best Buy 26.12.10 · CVS 26.11.50 · DealNews 10.7.4 · Disney+ 26.22.0 · ESPN 8.31.0 · Fawesome 21.6 · Fox Local 7.24.0 · Fox One 1.28.0 · Hulu 6.36.0 · JustWatch 26.48.1 · Kanopy 6.33.0 · Koupon 3.1.10 · MGM+ 243.0 · MLB 26.23.0 · MS NOW 14.8.0 · NBA 1.5.0 · Netflix 9.94.0, 9.95.0 · NewsBreak 26.46.2, 26.49.0 · NFL 61.0.23 · Paramount+ 17.5.0 · Peacock 7.11.25 · Plex 2026.23.1 · Pluto TV 17.5.0 · Prime Video 3.0.482, 3.0.483 · Recreation.gov 2.2.70 · South China Morning Post 7.2.10 · Starz 6.12.3 · Substack 3.16.0 · T-Life 12.6.0 · The Daily Wire 3.5.25 · The Home Depot 8.2.9 · The New York Times 12.2.0 · The Wall Street Journal 15.14.0 · The Washington Post 7.21.1 · theScore 26.17.0 · Truth Social 1.29.0 · Tubi 10.46.1, 10.48.0 · Visible 3.0.8 · White House 47.7.13 · Xfinity 6.16.1 · Yahoo Finance 26.24.0 · Yahoo News 101.0.0, 101.0.1 · YouTube TV 10.49.0
+
+</details>
+
+# [1.3.0-dev.91](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.90...v1.3.0-dev.91) (2026-12-08)
+
+
+### Bug Fixes
+
+* **The New York Times:** disable Unlock premium features by default ([2ab9468](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2ab94689f87848ffaa4029e332854217847bca80))
+
+
+### Features
+
+* **The New York Times:** add experimental Unlock premium features patch ([afe763b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/afe763b61839fe92a50ff9b2eff570fac1ea782a))
+
+
+### Reverts
+
+* **The New York Times:** remove Unlock premium features from main ([d37828a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d37828a75da859dc5e75708579a8e54f073015d3))
+
+# [1.3.0-dev.90](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.89...v1.3.0-dev.90) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Beta Maniac, Zedge, Watch Duty:** Turn off the unlock patches by default ([5f956b0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5f956b088a3e0098f7b61d37cdab8d02cdba8a0c))
+* **NYT Games, The Weather Channel:** Turn off Unlock premium features by default and document it ([12f8cd2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/12f8cd2bf3e25f9a81ddf01c34b6d9d35ba3d545))
+
+
+### Reverts
+
+* Revert "feat: Add Reject Sourcepoint consent" ([6a9134c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6a9134ce221a45aaf23732e05dfa08ea5e3cb3e1))
+* Revert "fix: Match a renamed message model in Hide Braze in-app messages" ([2a223b8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2a223b87dd5073d3e5690caee4d4ecd37ed11194))
+* Revert "Merge pull request [#408](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/408) from semicoloncolonel/c/onetrust-universal" ([7bc853d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7bc853d8bd51754aacf050ee7c985aea84509bd7))
+* Revert "Merge pull request [#409](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/409) from semicoloncolonel/feat/universal-sdk-patches" ([0045cfb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0045cfb8a2264110d1c1578a2fd4ac0a307a06e0))
+* Revert "Merge pull request [#412](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/412) from semicoloncolonel/fix/rating-prompt-already-blocked" ([248b95b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/248b95bd11bedf85b3b592c2f17e99da5fa78680))
+* Revert "Merge pull request [#413](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/413) from semicoloncolonel/feat/alexa" ([976df96](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/976df9644561e2b204bcd37d72fb9f5084a2b67a))
+
+# [1.3.0-dev.89](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.88...v1.3.0-dev.89) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Bumble, Hinge:** Accept Bumble 5.495.0 build 4159 and Hinge 10.15.0 ([77327a2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/77327a201fa7f648b1d7f48acc05652a62c8eb4a))
+* Keep Hide upsells and Reject Sourcepoint consent extension entry points ([9c82e34](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9c82e3444710329bbf617fd719c0106f734c833c))
+* Match a renamed message model in Hide Braze in-app messages ([a38e93a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a38e93a785c54cf109823f37e63a1c4332e2b8fe))
+
+
+### Features
+
+* Add Reject Sourcepoint consent ([540f098](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/540f0982d4fc11ea7edf3e74c9a55d28dae90dcb))
+* **Bumble, Hinge:** Add Hide rating prompt ([06abeac](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/06abeac9db3b7ea189080920fd23feba15fc10b8))
+* **Bumble, Hinge:** Block Snowplow, logz.io, GIPHY analytics and Split events ([32af8d0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32af8d0f01387a1cb18bb98716ae512b1384db7e))
+* **Bumble:** Add Hide upsells ([abd6bea](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/abd6beab73530e01fa61bbd51c03f65bddf6ddef))
+
+# [1.3.0-dev.88](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.87...v1.3.0-dev.88) (2026-12-08)
+
+
+### Bug Fixes
+
+* Mark older Prime Video and Yahoo News versions as stable ([9aa30c5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9aa30c5219a7f92eefc9cf5e6c39fad465853475))
+* testing the latest Google Play releases of 16 apps ([c286441](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c286441c13e17bfde212707d0e77d4d444ccfae0))
+
+# [1.3.0-dev.87](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.86...v1.3.0-dev.87) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Amazon Alexa:** Refuse base.apk with the setup patch alone, and correct the analytics description ([db0b03c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/db0b03cadb9362bd38df4a411c164e1eae9292fd))
+
+
+### Features
+
+* **Amazon Alexa:** Add experimental Block analytics & tracking and Disable Bugsnag ([f5da7e8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f5da7e83ec6e8a29e178c23c970652d7eb84774e))
+
+# [1.3.0-dev.86](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.85...v1.3.0-dev.86) (2026-12-08)
+
+
+### Bug Fixes
+
+* Accept rating calls another patch already blocked in Hide Google Play rating prompt ([a22035c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a22035cb95d22dd268dff141bd8ab38342c85b9e))
+
+# [1.3.0-dev.85](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.84...v1.3.0-dev.85) (2026-12-08)
+
+
+### Features
+
+* Add experimental Hide Braze in-app messages for any app ([b2ee926](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b2ee9262d207e02dcf2d7aca10bddc92d2998d16))
+* Add experimental universal rating, Airship, and attribution patches ([d70a113](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d70a113df5559a480592baaa2f45b9e3275a326f))
+
+# [1.3.0-dev.84](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.83...v1.3.0-dev.84) (2026-12-07)
+
+
+### Bug Fixes
+
+* testing Xinhua News 5.4.3 ([c252152](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c25215235bc884f4b4656104e27eb861c15ce0ad))
+
+
+### Features
+
+* Add experimental Reject OneTrust consent for any app ([cbdd060](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cbdd06029f4b6d8895f8c10c5472b712a9a7a697))
+
+# [1.3.0-dev.83](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.82...v1.3.0-dev.83) (2026-12-07)
+
+
+### Bug Fixes
+
+* testing The Economist 4.116.0 ([0561fd6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0561fd6edee2d37f69e886770c8ffb00fcb98d57))
+
+# [1.3.0-dev.82](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.81...v1.3.0-dev.82) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Disney+, AMC+:** Patch the newest Disney+ and AMC+ releases ([05ead77](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/05ead77ef1be616392fe3d031ac6a2322bfd5e9d))
+* **MGM+:** Let Skip ads and Remove social sign-in patch 243 ([8c177d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c177d53f46b9758b60722e45bc7d7262a35c50b))
+
+# [1.3.0-dev.81](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.80...v1.3.0-dev.81) (2026-12-07)
+
+
+### Bug Fixes
+
+* Fix the screen in place when auto-rotate turns off during playback ([351195a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/351195ab75439e5fe1c1860e4f4024d96734d361))
+* Keep the FixedRotationLock and PictureInPicture extension classes ([ceff3cb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ceff3cb3d9e78e02f0c0cbe06afb053b8ab80b51))
+
+
+### Features
+
+* Add experimental Strip tracking from shared links ([78991fe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/78991fe05fc73dff3bde89952c98d9b209f6e6af))
+* **Fandango at Home, Fox One:** Add experimental Respect rotation lock ([2607ada](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2607adaa1ef8e335ab0a170575cdf1f7844a057e))
+* **Fox One, NFL:** Add experimental Background audio ([3f8d182](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3f8d182280460c9ad9aabf16f42242e1f1e521f6))
+* **Movies Anywhere:** Add experimental Picture-in-picture ([b6d72d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b6d72d598f189c39f8f8b291b7b659ecd71b5879))
+* **PBS, Fandango at Home:** Add experimental Skip Still watching ([c1174eb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c1174eb6fa48fb948b851db7a3ad406770cab51e))
+
+# [1.3.0-dev.80](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.79...v1.3.0-dev.80) (2026-12-07)
+
+
+### Features
+
+* Add experimental player features for eight streaming apps ([3b30142](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3b3014234044641b9d56394c69434426e65536e6))
+
+# [1.3.0-dev.79](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.78...v1.3.0-dev.79) (2026-12-07)
+
+
+### Features
+
+* **Disney+:** Add experimental auto-skip and Skip Are you still watching ([71f215f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/71f215fa2cadfce37607da9dc7a51051479b0155))
+* **HBO Max:** Add experimental auto-skip, Skip Are you still watching, and Respect rotation lock ([136f5f9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/136f5f90d5155021ff2bee7c7826a722c9db7f6f))
+* **Paramount+:** Add experimental auto-skip intro and Skip Are you still watching ([ecbae12](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ecbae124e835dba7a14ac6ff881ae8c72ffc26c6))
+* **Peacock:** Add experimental auto-skip and Respect rotation lock ([db2f5b6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/db2f5b652e8794f2f8de1c33a9e5fcc1319b6bb1))
+* **Prime Video:** Add experimental auto-skip and Skip Are you still watching ([916faa4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/916faa4476b29698eb749f618df48f5714583264))
+
+# [1.3.0-dev.78](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.77...v1.3.0-dev.78) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Zedge:** Refuse to patch versions the Pairip recovery does not support ([c013047](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c0130478d02ce2dcadb60bccafcc7bebc2bd842a))
+
+
+### Features
+
+* **Zedge:** Add Hide upsells and prompts ([81c2c8e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/81c2c8e530fea80c4a0058a6fc5769309b090cce))
+
+# [1.3.0-dev.77](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.76...v1.3.0-dev.77) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Sam's Club, BJ's Wholesale Club:** Add both apps to the issue forms, the apps list, and the README counts ([1c32183](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c32183047eef269eafd6457b8a691e363872bd7))
+* **Tubi:** Check the Local file row in the captions menu ([064cfb8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/064cfb81907d162d844d3697b732fe6f986a1023))
+* **Tubi:** Read the picked subtitle file off the main thread ([98317c0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/98317c0ad9ed47ae356fd70c99ba17491fd7dd36))
+
+
+### Features
+
+* **Sam's Club, BJ's Wholesale Club:** Add support for Sam's Club 26.11.50 and BJ's Wholesale Club 15.15.0 ([0bf4fe2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0bf4fe2adc1fa677679a539b4e2ca51a8550d8ba))
+* **Tubi:** Add Load local subtitles ([3bb9717](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bb97176f54809ef76b1e7e3fb3fc57a0d0a1e89))
+
+# [1.3.0-dev.76](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.75...v1.3.0-dev.76) (2026-12-06)
+
+
+### Features
+
+* **NYT Games, NYT Cooking:** Add the Library pass reminder ([32453cd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32453cdd420453c2cbe77ef28ee134b3247db0a6))
+
+# [1.3.0-dev.75](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.74...v1.3.0-dev.75) (2026-12-06)
+
+
+### Bug Fixes
+
+* **The New York Times:** Remind every three hours, and start over after a reinstall ([0bc7832](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0bc7832625413365dbb59be35085b3c462eab0d6))
+
+# [1.3.0-dev.74](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.73...v1.3.0-dev.74) (2026-12-06)
+
+
+### Bug Fixes
+
+* **The New York Times:** Library pass reminder reads the account level on each foreground ([9151f35](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9151f3516af96a39009e37ae1aad69552cb7db0d))
+* **The New York Times:** Name the NYTimes Library Pass in the reminder ([4f4ffbe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4f4ffbec0523c7e7581f87d2c461c33c335e4c80))
+
+
+### Features
+
+* **The New York Times:** Keep the Library Pass reminder as a notification when it is dismissed ([a55af41](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a55af41605617dec844d824f1e63e2983c4f61cc))
+
+# [1.3.0-dev.73](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.72...v1.3.0-dev.73) (2026-12-05)
+
+
+### Bug Fixes
+
+* testing The Home Depot 8.2.9 ([b478620](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b47862072639a59aa533f1804246d42e497f3670))
+
+# [1.3.0-dev.72](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.71...v1.3.0-dev.72) (2026-12-05)
+
+
+### Bug Fixes
+
+* **CVS:** Find the Hide sponsored listings hooks in 26.11.50 ([5c9273d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5c9273d74e70c867a99b1d112367cf2270907273))
+
+# [1.3.0-dev.71](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.70...v1.3.0-dev.71) (2026-12-05)
+
+
+### Bug Fixes
+
+* testing The Athletic 13.161.0, White House 47.7.13 ([13bc05f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/13bc05f1c557a9195c853c31443c4d299af6c24d))
+
+# [1.3.0-dev.70](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.69...v1.3.0-dev.70) (2026-12-05)
+
+
+### Reverts
+
+* **NYT Cooking, The Athletic:** remove Unlock premium features ([9499ab7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9499ab7f73e84b6cc20cbb5ffc47724b86ff1c04))
+
+# [1.3.0-dev.69](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.68...v1.3.0-dev.69) (2026-12-05)
+
+
+### Bug Fixes
+
+* **NYT Cooking, The Athletic:** target NYTEntitlementDetail for entitlement checks ([b8cd54f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b8cd54f128becb1f746941bf3e888fbe2a71ce29))
+
+# [1.3.0-dev.68](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.67...v1.3.0-dev.68) (2026-12-05)
+
+
+### Features
+
+* **NYT Cooking, The Athletic:** add experimental Unlock premium features patches ([adf6d6b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/adf6d6b5488a44faf28c74b56ad4c960d8a52e89))
+* **The New York Times:** add experimental Unlock premium features patch ([2048e71](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2048e71374e3caf45f477465aee8f8e3bdd9f6ae))
+
+# [1.3.0-dev.67](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.66...v1.3.0-dev.67) (2026-12-05)
+
+
+### Features
+
+* **NYT Cooking, The Athletic:** Add support for NYT Cooking 2.144.0 and The Athletic 13.160.0 ([0ba4e95](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0ba4e95ad4f756e026e10fc6a4e4cb0ed7c684b5))
+
 # [1.3.0-dev.66](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.65...v1.3.0-dev.66) (2026-12-05)
 
 
@@ -553,6 +1296,38 @@
 ### Features
 
 * **release:** Begin the 1.3.0 dev line ([b1651c3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b1651c3f36b7b381da451d69000c979019fa046c))
+
+## [1.2.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-05)
+
+
+### Reverts
+
+* **The New York Times:** remove Unlock premium features from main ([d37828a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d37828a75da859dc5e75708579a8e54f073015d3))
+
+## [1.2.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **The New York Times:** disable Unlock premium features by default ([2ab9468](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2ab94689f87848ffaa4029e332854217847bca80))
+
+
+### Features
+
+* **The New York Times:** add experimental Unlock premium features patch ([afe763b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/afe763b61839fe92a50ff9b2eff570fac1ea782a))
+
+## [1.2.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.0...v1.2.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **C-SPAN Now:** skip the cookie consent shown on first launch ([c17a796](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c17a796096bc2156052076919dfd32585cad731b))
+* **CBS News:** collapse the ad slots that leave blank space ([734b42a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/734b42aa6d557869bd2f841bf65012288d41f1f0))
+* **CGTN:** drop it from the issue forms and app counts ([8d97484](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8d974844b798b4a74cf41bcf305e0f0f460b6c44))
+* **CGTN:** remove the app until its hardening can be bypassed ([90177ea](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/90177ea507c9f74139693a0de413792c067b62df))
+* **CNA:** support 4.5.2 ([c16e66e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c16e66e5f50883194774407080c33993cae75e33))
+* **The Straits Times:** remove the full-screen ad shown on launch ([f29de1c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f29de1c37291167d7298c4fb70c9ccf44693c50b))
+* **The Straits Times:** support 11.11.0 ([1c4c47e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c4c47e47c07ee52f0e78864debca63e3d5d34be))
 
 # [1.2.0](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.1.2...v1.2.0) (2026-11-28)
 

@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.watchduty.shared
 
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -12,7 +12,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFBB92D,
         targets = listOf(
-            devTarget("2026.11.18", versionCode = 1795054080),
+            AppTarget("2026.11.18", versionCode = 1795054080),
         )
     )
 }

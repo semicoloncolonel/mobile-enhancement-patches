@@ -1,7 +1,10 @@
 /*
  * Same approach as hoo-dles' "Disable Pairip license check" (GPL-3.0):
  * https://github.com/hoo-dles/morphe-patches/tree/main/patches/src/main/kotlin/hoodles/morphe/patches/all/pairip/license
- * CREDIT FOR THE APPROACH GOES TO hoo-dles.
+ * (GitHub disabled that repository on 2026-11-18), and kondratjev's
+ * "Disable Pairip license check" (GPL-3.0):
+ * https://github.com/kondratjev/morphe-patches/tree/main/patches/src/main/kotlin/app/morphe/patches/all/pairip/license
+ * CREDIT FOR THE APPROACH GOES TO hoo-dles AND kondratjev.
  */
 
 package semicoloncolonel.mobilestream.patches.shared.pairip

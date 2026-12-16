@@ -25,6 +25,7 @@ internal object BuildEntitlementStatusFingerprint : Fingerprint(
 
 @Suppress("unused")
 val unlockPremiumFeaturesPatch = bytecodePatch(
+    default = false,
     name = "Unlock premium features",
     description = "Experimental. Forces the local entitlement status to " +
         "subscribed so puzzle lock states resolve to available. Puzzle " +

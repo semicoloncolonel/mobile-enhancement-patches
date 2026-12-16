@@ -18,7 +18,7 @@ private const val SESSIONS_SWITCH = "firebase_sessions_enabled"
 
 @Suppress("unused")
 val blockAnalyticsPatch = resourcePatch(
-    name = "Block analytics & tracking",
+    name = "Block Libby analytics & tracking",
     description = "Stops Libby's Firebase session reporting. Crash reporting stays on.",
     default = false,
 ) {

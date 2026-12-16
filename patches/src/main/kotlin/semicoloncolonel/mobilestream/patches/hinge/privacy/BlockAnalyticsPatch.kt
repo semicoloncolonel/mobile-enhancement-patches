@@ -4,17 +4,19 @@ import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.hinge.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
-import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Block analytics & tracking (OPT-IN, default OFF).
 //
-// Hinge 10.16.0 (static teardown 2026-12-01): the dominant third-party tracker
+// Hinge 10.16.0 (static teardown 2026-12-01; 10.15.0 checked 2026-12-07): the dominant third-party tracker
 // is AppsFlyer (~845 class refs) plus minimal Firebase Analytics. The shared
 // host blocklist (BlockTrackers.kt) covers appsflyer.com / appsflyersdk.com, and
 // the manifest kill switches disable Firebase Analytics + Meta ad-ID collection.
 // Hinge keeps okhttp3.OkHttpClient + okhttp3.Interceptor public, so the
-// interceptor layer attaches.
+// interceptor layer attaches. The host list also blocks Split's event and
+// telemetry hosts (events.split.io, telemetry.split.io: feature impressions and
+// tracked events). Split's flag hosts (sdk, auth, streaming) stay open, since
+// the app's features depend on them.
 //
 // LIMITATION specific to Hinge: most of Hinge's behavioral profiling is
 // FIRST-PARTY (events to hinge.co / api.hinge.co), which is inseparable from the
@@ -23,7 +25,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 // Firebase/Meta kill switches.
 //
 // NOT touched: integrity/attestation (co.hinge.attestation Play Integrity flow,
-// DexGuard, hCaptcha, reCAPTCHA Enterprise, FaceTec liveness), Firebase Cloud
+// DexGuard, Incognia, hCaptcha, reCAPTCHA Enterprise, FaceTec liveness), Firebase Cloud
 // Messaging + Remote Config, Play Billing, crash reporting, and anything behind a
 // paywall. This patch removes NO paid feature.
 //
@@ -33,14 +35,11 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 // DexGuardHardwareAttestation). A re-signed build risks forced logout / account
 // flag. UNVERIFIED — settle with an on-device throwaway test before release. Do
 // not ship untested.
-//
-// NEXT STEP (not yet wired, needs fingerprint verified against the APK):
-//   - AppsFlyerLib start/init -> return-void (network already blocked by host list)
 // ─────────────────────────────────────────────────────────────────────────────
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block Hinge analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
     default = false,
 ) {
@@ -52,9 +51,6 @@ val blockAnalyticsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        // AppsFlyer never starts collecting/uploading (host list also blocks it).
-        killAppsFlyer()
-
         blockTrackers()
     }
 }
