@@ -1,3 +1,10 @@
+# [1.4.0-dev.46](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.45...v1.4.0-dev.46) (2026-12-16)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.35, NFL 61.0.25, Paramount+ 17.6.0, Prime Video 3.0.485.3047, Sam's Club 26.12.20, Walmart 26.49 ([976b2bd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/976b2bdfe7306b47d0f7484f2c76d9c47e68f858))
+
 # [1.4.0-dev.45](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.44...v1.4.0-dev.45) (2026-12-16)
 
 
