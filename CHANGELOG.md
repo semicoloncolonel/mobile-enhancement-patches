@@ -1,3 +1,10 @@
+# [1.4.0-dev.48](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.47...v1.4.0-dev.48) (2026-12-17)
+
+
+### Bug Fixes
+
+* testing NBA 1.6.0, Plex 2026.24.1, Settings Home 1.7.0, Target 2026.44.1, The Daily Wire 3.6.0 ([c70e54a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c70e54ace677efc95e669b30903301ad11363847))
+
 # [1.4.0-dev.47](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.46...v1.4.0-dev.47) (2026-12-17)
 
 
