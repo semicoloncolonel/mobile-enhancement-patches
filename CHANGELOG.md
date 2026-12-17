@@ -1,3 +1,10 @@
+# [1.4.0-dev.47](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.46...v1.4.0-dev.47) (2026-12-17)
+
+
+### Bug Fixes
+
+* testing Fox News 5.54.0, RetailMeNot 10.2.1 ([2f75fce](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2f75fce5eae9f71590c2dd50ef4287a2a2000946))
+
 # [1.4.0-dev.46](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.45...v1.4.0-dev.46) (2026-12-16)
 
 
