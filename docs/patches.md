@@ -390,7 +390,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 | Patch | App | Why |
 |-----|-----|-----|
 | Bypass tamper protection | Netflix | Netflix closes a few seconds after it opens when it is not signed by Netflix, which includes every patched copy. A bundled native library stops that, so the app runs and plays without root. Every other Netflix patch needs it. |
-| Disable Pairip license check | DealNews, DealSeek, Fox One, Moviebase, National Forests & Grasslands, RetailMeNot, White House | Google's Pairip check blocks any copy not installed from the Play Store, which includes every patched app. |
+| Disable Pairip license check | DealNews, DealSeek, Fetch Rewards, Fox One, Moviebase, National Forests & Grasslands, RetailMeNot, White House | Google's Pairip check blocks any copy not installed from the Play Store, which includes every patched app. |
 | Disable signature check | CBS News | CBS News erases its data and closes when it is not signed by CBS. This also skips its block on rooted phones. |
 | Fix media connection crash | NPR | NPR closes when Android Auto, the Google app, or another approved player connects with a signature the app does not expect. The connection is refused or allowed instead. |
 | Rename shared permissions | Amazon Alexa, Prime Video | Lets Amazon Shopping and other Amazon apps install beside the patched app. |
