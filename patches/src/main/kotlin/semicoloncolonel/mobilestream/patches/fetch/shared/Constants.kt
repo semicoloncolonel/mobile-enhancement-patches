@@ -12,6 +12,7 @@ object Constants {
         description = "The Fetch Rewards receipt-scanning app. Only a privacy patch is offered, and it is off by " +
             "default. Fetch runs Google Play Integrity, reCAPTCHA Enterprise, FingerprintJS, and Adjoe Protection, " +
             "all of which report to its servers, so a re-signed copy can get the account and its points banned. " +
+            "Use a test or secondary account, not your main one. " +
             "Install it from Google Play and patch it with \"Use installed app\".",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFFCB05,
