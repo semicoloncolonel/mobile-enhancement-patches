@@ -10,6 +10,7 @@ import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants as DealSe
 import semicoloncolonel.mobilestream.patches.ebay.shared.Constants as Ebay
 import semicoloncolonel.mobilestream.patches.flipp.shared.Constants as Flipp
 import semicoloncolonel.mobilestream.patches.homedepot.shared.Constants as HomeDepot
+import semicoloncolonel.mobilestream.patches.kcl.shared.Constants as Kcl
 import semicoloncolonel.mobilestream.patches.kouponai.shared.Constants as Koupon
 import semicoloncolonel.mobilestream.patches.lowes.shared.Constants as Lowes
 import semicoloncolonel.mobilestream.patches.retailmenot.shared.Constants as RetailMeNot
@@ -40,4 +41,5 @@ internal val SHOPPING_APPS = arrayOf(
     Koupon.COMPATIBILITY,
     SamsClub.COMPATIBILITY,
     Bjs.COMPATIBILITY,
+    Kcl.COMPATIBILITY,
 )

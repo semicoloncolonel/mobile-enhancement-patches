@@ -60,7 +60,7 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 | [News](docs/apps.md#news) | 38 |
 | [Social](docs/apps.md#social) | 6 |
 | [Government](docs/apps.md#government) | 6 |
-| [Shopping](docs/apps.md#shopping) | 22 |
+| [Shopping](docs/apps.md#shopping) | 23 |
 | [Carriers](docs/apps.md#carriers) | 7 |
 | [Utilities](docs/apps.md#utilities) | 7 |
 
