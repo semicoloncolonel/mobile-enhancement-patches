@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-18T22:57:28",
-  "description": "# [1.4.0-dev.54](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.53...v1.4.0-dev.54) (2026-12-18)\n\n\n### Features\n\n* **fetch:** Bypass the Pairip license check so a re-signed install launches ([9e67d2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e67d2f023878d1bf29d67cc554a129cbc81e254))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.54/patches-1.4.0-dev.54.mpp",
+  "created_at": "2026-12-18T23:27:05",
+  "description": "# [1.4.0-dev.55](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.54...v1.4.0-dev.55) (2026-12-18)\n\n\n### Bug Fixes\n\n* **pairip:** Remove the duplicate Fetch import and compatibility entry ([8ea4f2e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8ea4f2e847229ee01eb781bc0b44012ef1d904e0))\n* **pairip:** Remove the duplicate Fetch import that broke the build ([073d100](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/073d1004c5ee4d09f1c19759ce4148cb474ae569))\n\n\n### Features\n\n* **iheartradio:** Add iHeartRadio with an opt-in analytics blocker ([b31b155](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b31b15589301bc042a24d7b134d2c457fd89e244))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.55/patches-1.4.0-dev.55.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.54",
+  "version": "1.4.0-dev.55",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

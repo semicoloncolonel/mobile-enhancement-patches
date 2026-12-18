@@ -1,3 +1,16 @@
+# [1.4.0-dev.55](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.54...v1.4.0-dev.55) (2026-12-18)
+
+
+### Bug Fixes
+
+* **pairip:** Remove the duplicate Fetch import and compatibility entry ([8ea4f2e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8ea4f2e847229ee01eb781bc0b44012ef1d904e0))
+* **pairip:** Remove the duplicate Fetch import that broke the build ([073d100](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/073d1004c5ee4d09f1c19759ce4148cb474ae569))
+
+
+### Features
+
+* **iheartradio:** Add iHeartRadio with an opt-in analytics blocker ([b31b155](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b31b15589301bc042a24d7b134d2c457fd89e244))
+
 # [1.4.0-dev.54](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.53...v1.4.0-dev.54) (2026-12-18)
 
 
