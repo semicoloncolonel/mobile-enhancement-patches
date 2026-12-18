@@ -61,7 +61,7 @@ Whatever the source, check that the version and version code match the table. Th
 |-----|---------|----------------|-------------|--------------|
 | ABC News | Skip ads (experimental)<br>Block ABC News analytics & tracking (off by default)<br>Route traffic through a proxy (experimental, off by default) | `8.102.0`<br>`8.101.0`<br>`8.100.0`<br>`8.98.2` | Google Play, or a full bundle. Not APKPure | 12/10/26 |
 | Al Jazeera | Hide prompts and pop-ups (experimental)<br>Skip ads (experimental)<br>Skip cookie settings (experimental)<br>Block Al Jazeera analytics & tracking (experimental, off by default)<br>Route traffic through a proxy (experimental, off by default) | `12.3.0`<br>`12.2.0` (experimental) | Google Play, or a full bundle | 11/30/26 |
-| AP News | Hide donate button<br>Skip ads<br>Skip ad personalization<br>Block AP News analytics & tracking (off by default)<br>GmsCore support (off by default)<br>Route traffic through a proxy (off by default) | `6.33 PROD`<br>`6.32.1`<br>`6.32`<br>`6.31.2 PROD` | Google Play, or a full bundle | 12/10/26 |
+| AP News | Hide donate button<br>Skip ads<br>Skip ad personalization<br>Block AP News analytics & tracking (off by default)<br>GmsCore support (off by default)<br>Route traffic through a proxy (off by default) | `6.34 PROD`<br>`6.33 PROD`<br>`6.32.1`<br>`6.32`<br>`6.31.2 PROD` | Google Play, or a full bundle | 12/18/26 |
 | BBC: World News & Stories | Skip ads<br>Skip cookies<br>Block BBC News analytics & tracking (off by default)<br>Route traffic through a proxy (experimental, off by default) | `2026.11.0` | Google Play, or a full bundle | 11/23/26 |
 | CBS News | Disable signature check<br>Hide prompts and pop-ups<br>Skip ads<br>Block CBS News analytics & tracking<br>Route traffic through a proxy (experimental, off by default) | `5.20` | Any | 11/28/26 |
 | CNA | Skip ads (experimental)<br>Hide games (experimental)<br>Block CNA analytics & tracking (experimental, off by default)<br>Route traffic through a proxy (experimental, off by default) | `4.5.2` (experimental) | Google Play, or a full bundle | 12/01/26 |
@@ -155,7 +155,7 @@ Whatever the source, check that the version and version code match the table. Th
 | My Verizon | Block My Verizon analytics & tracking<br>Disable AI (experimental, off by default) | `22.3.5`<br>`22.2.5` | Google Play, or a full bundle | 12/10/26 |
 | T-Life | Block T-Life analytics & tracking<br>Disable AI (off by default)<br>Mask device identity (off by default) | `12.6.0`<br>`12.4.0`<br>`12.3.1` | Google Play, or a full bundle | 12/10/26 |
 | T-Mobile Play | Block ads<br>Block T-Mobile Play analytics & tracking (off by default)<br>Block TV discovery (off by default)<br>Hide stories (off by default) | `19.5.2`<br>`19.4.4` | Any | 11/10/26 |
-| Visible | Block ads<br>Block Visible analytics & tracking | `3.0.9`<br>`3.0.8`<br>`3.0.7`<br>`3.0.6`<br>`3.0.5` | Google Play, or a full bundle | 12/11/26 |
+| Visible | Block ads<br>Block Visible analytics & tracking | `3.0.10`<br>`3.0.9`<br>`3.0.8`<br>`3.0.7`<br>`3.0.6`<br>`3.0.5` | Google Play, or a full bundle | 12/18/26 |
 | Xfinity | Block Advanced Security telemetry (off by default)<br>Block Xfinity analytics & tracking (off by default)<br>Disable AI (off by default) | `6.17.0-3`<br>`6.16.1-4`<br>`6.16.0-2`<br>`6.14.0-2` | Google Play, or a full bundle | 12/18/26 |
 
 ## Utilities
