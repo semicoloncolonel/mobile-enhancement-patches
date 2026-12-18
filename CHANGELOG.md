@@ -1,3 +1,10 @@
+# [1.4.0-dev.49](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.48...v1.4.0-dev.49) (2026-12-18)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.36, NewsBreak 26.51.0, Xfinity 6.17.0-3, YouTube TV 10.50.3 ([552e401](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/552e4014feb6fde8de067616586f06bf00aa81d0))
+
 # [1.4.0-dev.48](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.47...v1.4.0-dev.48) (2026-12-17)
 
 

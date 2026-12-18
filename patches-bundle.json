@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-17T19:38:31",
-  "description": "# [1.4.0-dev.48](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.47...v1.4.0-dev.48) (2026-12-17)\n\n\n### Bug Fixes\n\n* testing NBA 1.6.0, Plex 2026.24.1, Settings Home 1.7.0, Target 2026.44.1, The Daily Wire 3.6.0 ([c70e54a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c70e54ace677efc95e669b30903301ad11363847))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.48/patches-1.4.0-dev.48.mpp",
+  "created_at": "2026-12-18T09:02:03",
+  "description": "# [1.4.0-dev.49](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.48...v1.4.0-dev.49) (2026-12-18)\n\n\n### Bug Fixes\n\n* testing DrawNames 1.81.36, NewsBreak 26.51.0, Xfinity 6.17.0-3, YouTube TV 10.50.3 ([552e401](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/552e4014feb6fde8de067616586f06bf00aa81d0))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.49/patches-1.4.0-dev.49.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.48",
+  "version": "1.4.0-dev.49",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
