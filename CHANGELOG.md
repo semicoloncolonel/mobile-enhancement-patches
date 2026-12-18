@@ -1,3 +1,10 @@
+# [1.4.0-dev.56](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.55...v1.4.0-dev.56) (2026-12-18)
+
+
+### Features
+
+* **iheartradio:** Add a Mute ads patch for custom radio ([6250377](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/625037786086664f90aa8355d9fc11fb73ebabd3))
+
 # [1.4.0-dev.55](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.54...v1.4.0-dev.55) (2026-12-18)
 
 
