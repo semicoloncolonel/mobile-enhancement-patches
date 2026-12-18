@@ -21,6 +21,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import semicoloncolonel.mobilestream.patches.dealnews.shared.Constants as DealNews
 import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants as DealSeek
+import semicoloncolonel.mobilestream.patches.fetch.shared.Constants as Fetch
 import semicoloncolonel.mobilestream.patches.foxone.shared.Constants as FoxOne
 import semicoloncolonel.mobilestream.patches.moviebase.shared.Constants as Moviebase
 import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as WhiteHouse
@@ -60,6 +61,7 @@ val disablePairipLicenseCheckPatch = bytecodePatch(
         FoxOne.COMPATIBILITY,
         DealSeek.COMPATIBILITY,
         DealNews.COMPATIBILITY,
+        Fetch.COMPATIBILITY,
         RetailMeNot.COMPATIBILITY,
         SettingsHome.COMPATIBILITY,
         WhiteHouse.COMPATIBILITY,
