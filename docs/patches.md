@@ -363,6 +363,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 | Keep screen brightness | Netflix | Keeps the screen brightness you set. Without it, Netflix changes the brightness while a video plays. |
 | Respect rotation lock | Netflix (off by default) | Keeps the player on one side of landscape while auto-rotate is off. Without it, Netflix turns the video upside down when you turn the phone over, even with rotation locked. With auto-rotate on, the player turns as before. |
 | Highest quality | Tubi | Plays the highest-resolution version of each title and live channel, and keeps it at the highest bitrate Tubi sends. Most titles stop at 720p, and a few have 1080p. Tubi sends the app fewer renditions than its website, so some titles play below the resolution the website offers. Turn it off if videos buffer. |
+| Keep playing in the background (experimental) | Disney+ (off by default) | Stops the app from closing the player when you leave it or turn off the screen. Android may still stop the app after a while, because it declares no media playback service. Not yet confirmed on a device. |
 | Skip launch video | AMC+, Disney+, Paramount+, Pluto TV, Starz, White House | Opens the app without the intro video. |
 | Skip lion intro | MGM+ | Opens the app without the lion video. |
 | Skip pre-roll promo | Starz | Skips the app's own promo before a title. On MGM+, this is the Skip pre-roll promo option of Skip ads, which is experimental and off by default. |
