@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-18T22:29:56",
-  "description": "# [1.4.0-dev.53](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.52...v1.4.0-dev.53) (2026-12-18)\n\n\n### Bug Fixes\n\n* **links:** Strip Amazon associate-campaign tracking from deal links ([d2b4396](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d2b43969d31f78b9cf70cee96e71804cb50eb47f))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.53/patches-1.4.0-dev.53.mpp",
+  "created_at": "2026-12-18T22:57:28",
+  "description": "# [1.4.0-dev.54](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.53...v1.4.0-dev.54) (2026-12-18)\n\n\n### Features\n\n* **fetch:** Bypass the Pairip license check so a re-signed install launches ([9e67d2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e67d2f023878d1bf29d67cc554a129cbc81e254))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.54/patches-1.4.0-dev.54.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.53",
+  "version": "1.4.0-dev.54",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

@@ -1,3 +1,10 @@
+# [1.4.0-dev.54](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.53...v1.4.0-dev.54) (2026-12-18)
+
+
+### Features
+
+* **fetch:** Bypass the Pairip license check so a re-signed install launches ([9e67d2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e67d2f023878d1bf29d67cc554a129cbc81e254))
+
 # [1.4.0-dev.53](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.52...v1.4.0-dev.53) (2026-12-18)
 
 
