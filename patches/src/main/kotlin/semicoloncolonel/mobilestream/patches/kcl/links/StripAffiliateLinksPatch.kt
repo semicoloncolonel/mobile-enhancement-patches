@@ -1,6 +1,7 @@
 package semicoloncolonel.mobilestream.patches.kcl.links
 
 import semicoloncolonel.mobilestream.patches.kcl.shared.Constants
+import semicoloncolonel.mobilestream.patches.kcl.shared.requireNativeLibsPatch
 import semicoloncolonel.mobilestream.patches.shared.links.stripAffiliateLinksPatch
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -18,4 +19,5 @@ import semicoloncolonel.mobilestream.patches.shared.links.stripAffiliateLinksPat
 val stripAffiliateLinksPatch = stripAffiliateLinksPatch(
     Constants.COMPATIBILITY,
     description = "Opens each deal at the store's own page, without affiliate tags or click tracking.",
+    dependencies = setOf(requireNativeLibsPatch),
 )
