@@ -179,6 +179,9 @@ public final class TrackerBlocker {
             "api-diagnostics.revenuecat.com", // RevenueCat SDK diagnostics, not purchases
             // NPS (2.15.0)
             "events.mapbox.com", // Mapbox map usage events
+            // Groupon (26.20.1)
+            "bloomreach.co", // Bloomreach Engagement (Exponea CDP) behavioral events: groupon-api / msdk hosts
+            "exponea.com", // Exponea / Bloomreach Engagement SDK default collection host
             // Google Analytics / Firebase Analytics upload
             "app-measurement.com", "google-analytics.com",
             // Google Ads conversion tracking (not ad serving)

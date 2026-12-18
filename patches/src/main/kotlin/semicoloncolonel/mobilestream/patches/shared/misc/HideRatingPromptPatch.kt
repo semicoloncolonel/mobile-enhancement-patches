@@ -6,6 +6,7 @@ import semicoloncolonel.mobilestream.patches.retailmenot.shared.Constants as Ret
 import semicoloncolonel.mobilestream.patches.kouponai.shared.Constants as Koupon
 import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants as DealSeek
 import semicoloncolonel.mobilestream.patches.dealnews.shared.Constants as DealNews
+import semicoloncolonel.mobilestream.patches.groupon.shared.Constants as Groupon
 import semicoloncolonel.mobilestream.patches.checkout51.shared.Constants as Checkout51
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -198,6 +199,7 @@ private val OWN_PROMPTS_PATCH = setOf(
     Checkout51.COMPATIBILITY,
     DealNews.COMPATIBILITY,
     DealSeek.COMPATIBILITY,
+    Groupon.COMPATIBILITY,
     Koupon.COMPATIBILITY,
     RetailMeNot.COMPATIBILITY,
     Walgreens.COMPATIBILITY,
