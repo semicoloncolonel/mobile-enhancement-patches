@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-18T20:51:26",
-  "description": "# [1.4.0-dev.52](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.51...v1.4.0-dev.52) (2026-12-18)\n\n\n### Bug Fixes\n\n* **groupon:** Guard Strip affiliate links and Block analytics with the native-libs check ([2a52e03](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2a52e03579a569adf08ac557e6952eb8d30e6737))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.52/patches-1.4.0-dev.52.mpp",
+  "created_at": "2026-12-18T22:29:56",
+  "description": "# [1.4.0-dev.53](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.52...v1.4.0-dev.53) (2026-12-18)\n\n\n### Bug Fixes\n\n* **links:** Strip Amazon associate-campaign tracking from deal links ([d2b4396](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d2b43969d31f78b9cf70cee96e71804cb50eb47f))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.53/patches-1.4.0-dev.53.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.52",
+  "version": "1.4.0-dev.53",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

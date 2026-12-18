@@ -1,3 +1,10 @@
+# [1.4.0-dev.53](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.52...v1.4.0-dev.53) (2026-12-18)
+
+
+### Bug Fixes
+
+* **links:** Strip Amazon associate-campaign tracking from deal links ([d2b4396](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d2b43969d31f78b9cf70cee96e71804cb50eb47f))
+
 # [1.4.0-dev.52](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.51...v1.4.0-dev.52) (2026-12-18)
 
 
