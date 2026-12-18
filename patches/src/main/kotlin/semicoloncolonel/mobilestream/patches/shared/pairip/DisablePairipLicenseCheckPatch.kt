@@ -28,7 +28,6 @@ import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as Whit
 import semicoloncolonel.mobilestream.patches.nfg.shared.Constants as Nfg
 import semicoloncolonel.mobilestream.patches.retailmenot.shared.Constants as RetailMeNot
 import semicoloncolonel.mobilestream.patches.settingshome.shared.Constants as SettingsHome
-import semicoloncolonel.mobilestream.patches.fetch.shared.Constants as Fetch
 
 // Google's Pairip licensing (com.pairip.licensecheck) asks the Play Store
 // whether this install came from Play, and blocks the app when it did not.
@@ -67,7 +66,6 @@ val disablePairipLicenseCheckPatch = bytecodePatch(
         WhiteHouse.COMPATIBILITY,
         Nfg.COMPATIBILITY,
         Moviebase.COMPATIBILITY,
-        Fetch.COMPATIBILITY,
     )
 
     // A root mount keeps the stock package name and Google's signature, so it
