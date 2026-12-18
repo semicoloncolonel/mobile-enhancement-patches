@@ -237,6 +237,11 @@ public final class TrackerBlocker {
             // api2/api.eu.amplitude.com above; this is the config host that starts the
             // capture, so blocking it stops the recording at the source.
             "sr-client-cfg.amplitude.com", "sr-client-cfg.eu.amplitude.com",
+            // Instabridge (26.12.7): Singular, Embrace, Amplitude, Firebase, and Meta are
+            // covered above. Adjoe is a data-monetization SDK that profiles app and device
+            // usage; the embedded Mozilla browser reports Glean telemetry.
+            "adjoe.zone", "adjoe.io", // Adjoe usage/device profiling and fraud telemetry
+            "incoming.telemetry.mozilla.org", // Glean telemetry from the bundled Mozilla browser
             // Malware served through compromised Optimizely Web snippets on 16 November
             // 2026 (report-uri.com, "World's largest brands infected with malware via
             // Optimizely"). It swapped crypto wallet addresses, skimmed card forms, and
