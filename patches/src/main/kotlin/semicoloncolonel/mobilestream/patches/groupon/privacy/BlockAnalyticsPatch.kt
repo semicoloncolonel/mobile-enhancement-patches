@@ -2,6 +2,7 @@ package semicoloncolonel.mobilestream.patches.groupon.privacy
 
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.groupon.shared.Constants
+import semicoloncolonel.mobilestream.patches.groupon.shared.requireNativeLibsPatch
 import semicoloncolonel.mobilestream.patches.shared.misc.filterJsRequests
 import semicoloncolonel.mobilestream.patches.shared.privacy.TRACKER_BLOCKER
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
@@ -34,7 +35,7 @@ val blockAnalyticsPatch = bytecodePatch(
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
 
-    dependsOn(analyticsKillSwitchesPatch)
+    dependsOn(requireNativeLibsPatch, analyticsKillSwitchesPatch)
 
     extendWith("extensions/extension.mpe")
 
