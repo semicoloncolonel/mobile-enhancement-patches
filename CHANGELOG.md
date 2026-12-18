@@ -1,3 +1,10 @@
+# [1.4.0-dev.52](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.51...v1.4.0-dev.52) (2026-12-18)
+
+
+### Bug Fixes
+
+* **groupon:** Guard Strip affiliate links and Block analytics with the native-libs check ([2a52e03](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2a52e03579a569adf08ac557e6952eb8d30e6737))
+
 # [1.4.0-dev.51](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.50...v1.4.0-dev.51) (2026-12-18)
 
 
