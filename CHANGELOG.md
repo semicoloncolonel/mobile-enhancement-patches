@@ -1,3 +1,19 @@
+# [1.4.0-dev.51](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.50...v1.4.0-dev.51) (2026-12-18)
+
+
+### Bug Fixes
+
+* **kcl:** Guard the affiliate and GmsCore patches with the native-libs check ([dc24bf0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/dc24bf0c49a5b2e2ad0a3d91db1e33de2a591136))
+
+
+### Features
+
+* Add Bookclubz ([ba5266c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ba5266c5671b77d5b2f4b320246516b75d6912c0))
+* Add Fetch Rewards privacy patch ([1b1b3f1](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1b1b3f1521219193f871f9fa4d3ccd0cceb005f1))
+* Add Groupon patches ([1ea7227](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1ea7227231a73f6e02a36308943e0ed8762c0ff6))
+* Add The Krazy Coupon Lady app (experimental) ([bd139a6](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/bd139a608588fa07e69c7b21738bb38643b280ef))
+* **Xfinity:** Add dark mode ([9189c49](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9189c490894aa2c395efa171ad1bdd235f2f9461))
+
 # [1.4.0-dev.50](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.49...v1.4.0-dev.50) (2026-12-18)
 
 
