@@ -1,3 +1,15 @@
+# [1.4.0-dev.61](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.60...v1.4.0-dev.61) (2026-12-19)
+
+
+### Bug Fixes
+
+* Silence the bundled hook library's logging and audit it in CI ([312a3ee](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/312a3eef6ae76e7340cbe3b16b1c549dc7b166a2))
+
+
+### Features
+
+* Harden the Netflix tamper bypass ([f371f35](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/f371f3512651a0a195ccc2716d2eb204968a7063))
+
 # [1.4.0-dev.60](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.59...v1.4.0-dev.60) (2026-12-19)
 
 
