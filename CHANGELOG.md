@@ -1,3 +1,10 @@
+# [1.4.0-dev.58](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.57...v1.4.0-dev.58) (2026-12-19)
+
+
+### Bug Fixes
+
+* testing Disney+ 26.23.1+rc1-2026.12.17, The Weather Channel 16.33.0 ([aeafd41](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/aeafd41acba8477611db68701fbbed379aff81e0))
+
 # [1.4.0-dev.57](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.56...v1.4.0-dev.57) (2026-12-19)
 
 

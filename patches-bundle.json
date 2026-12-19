@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-19T00:02:52",
-  "description": "# [1.4.0-dev.57](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.56...v1.4.0-dev.57) (2026-12-19)\n\n\n### Features\n\n* **Bumble:** Add an opt-in patch to hide typing and read status ([99f8c6e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/99f8c6eb0582284a5406bef7659d28ef8561518f))\n* **Disney:** Add an experimental patch to keep playing in the background ([6a4c3e7](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6a4c3e78e358501d1ade52b85909dddfb9c29a46))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.57/patches-1.4.0-dev.57.mpp",
+  "created_at": "2026-12-19T00:12:36",
+  "description": "# [1.4.0-dev.58](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.57...v1.4.0-dev.58) (2026-12-19)\n\n\n### Bug Fixes\n\n* testing Disney+ 26.23.1+rc1-2026.12.17, The Weather Channel 16.33.0 ([aeafd41](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/aeafd41acba8477611db68701fbbed379aff81e0))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.58/patches-1.4.0-dev.58.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.57",
+  "version": "1.4.0-dev.58",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
