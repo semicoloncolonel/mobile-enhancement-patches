@@ -1,0 +1,92 @@
+name: Native library
+
+# Rebuilds extensions-native/platform_util_jni from source with the pinned NDK
+# and checks the result against the committed
+# patches/src/main/resources/native/arm64-v8a/libplatform_util_jni.so, so the
+# shipped binary stays reproducible and auditable from this repository's own
+# source. It also checks that the release build leaks nothing that identifies
+# the library: one exported symbol, stripped, and no telltale log strings.
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'extensions-native/platform_util_jni/**'
+      - 'patches/src/main/resources/native/arm64-v8a/libplatform_util_jni.so'
+      - '.github/workflows/native_lib.yml'
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - 'extensions-native/platform_util_jni/**'
+      - 'patches/src/main/resources/native/arm64-v8a/libplatform_util_jni.so'
+      - '.github/workflows/native_lib.yml'
+
+permissions:
+  contents: read
+
+env:
+  NDK_VERSION: '28.2.13676358'
+
+jobs:
+  build:
+    name: Build and audit libplatform_util_jni.so
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install the pinned NDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build from source
+        working-directory: extensions-native/platform_util_jni
+        run: ./build.sh
+
+      - name: Match the committed binary
+        working-directory: extensions-native/platform_util_jni
+        run: |
+          built=out/arm64-v8a/libplatform_util_jni.so
+          committed="$GITHUB_WORKSPACE/patches/src/main/resources/native/arm64-v8a/libplatform_util_jni.so"
+          if ! cmp -s "$built" "$committed"; then
+            echo "::error::Rebuilt library does not match the committed binary."
+            echo "Rebuild with ./build.sh and commit the result."
+            shasum -a 256 "$built" "$committed"
+            exit 1
+          fi
+          echo "Committed binary reproduced byte for byte."
+
+      - name: Audit the release build
+        working-directory: extensions-native/platform_util_jni
+        run: |
+          built=out/arm64-v8a/libplatform_util_jni.so
+          bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          # Exactly one exported symbol: JNI_OnLoad.
+          exports=$("$bin/llvm-nm" -D --defined-only "$built" | awk '{print $3}' | sort | tr '\n' ' ')
+          if [ "$exports" != "JNI_OnLoad " ]; then
+            echo "::error::Unexpected exported symbols: $exports"; exit 1
+          fi
+          # No symbol table (stripped).
+          if "$bin/llvm-readelf" -S "$built" | grep -q '\.symtab'; then
+            echo "::error::Binary is not stripped (.symtab present)"; exit 1
+          fi
+          # No strings that would identify the library in logcat or its own strings.
+          if strings -a "$built" | grep -qiE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64Hook'; then
+            echo "::error::Release build leaks identifying strings"
+            strings -a "$built" | grep -iE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64Hook'
+            exit 1
+          fi
+          # Branch protection (BTI/PAC) must be present.
+          if ! "$bin/llvm-readelf" -n "$built" | grep -qiE 'BTI|PAC'; then
+            echo "::error::AArch64 branch-protection property missing"; exit 1
+          fi
+          echo "Release build is stripped, minimally exported, quiet, and BTI/PAC hardened."
+
+      - name: Upload the library
+        uses: actions/upload-artifact@v7
+        with:
+          name: libplatform_util_jni
+          path: extensions-native/platform_util_jni/out/arm64-v8a/libplatform_util_jni.so

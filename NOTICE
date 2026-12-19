@@ -122,9 +122,9 @@ Credits:
   Source: https://github.com/kondratjev/morphe-patches
 
 - And64InlineHook (Rprop/And64InlineHook), MIT
-  The inline hooking library inside libnfkill.so, the native library of the
-  Netflix "Bypass tamper protection" patch. The source of libnfkill.so is in
-  extensions-native/nfkill.
+  The inline hooking library inside libplatform_util_jni.so, the native library
+  of the Netflix "Bypass tamper protection" patch. The source of
+  libplatform_util_jni.so is in extensions-native/platform_util_jni.
   Source: https://github.com/Rprop/And64InlineHook
 
     MIT License
