@@ -396,7 +396,7 @@
 # Netflix — "Bypass tamper protection". load() is called only from injected
 # smali at the top of the Application's attachBaseContext.
 -keep class semicoloncolonel.mobilestream.extension.netflix.bypass.NetflixBypassLoader {
-    public static void load();
+    public static void load(android.content.Context);
 }
 
 # Netflix — "Browse hidden categories" / "Surprise me". The activities are
