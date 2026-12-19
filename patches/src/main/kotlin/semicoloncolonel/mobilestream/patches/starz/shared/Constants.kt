@@ -14,7 +14,14 @@ object Constants {
         // 6.12.0 is matched by version name. The phone and tablet build has version
         // code 4518; the Android TV build of the same version is patched from the
         // TV patch source.
-        targets = listOf(AppTarget("6.12.0"), AppTarget("6.12.1", versionCode = 4519), AppTarget("6.12.3", versionCode = 4522), AppTarget("6.11.0"))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("6.12.0"),
+            AppTarget("6.12.1", versionCode = 4519),
+            AppTarget("6.12.3", versionCode = 4522),
+            // No version code: predates the version code rule.
+            AppTarget("6.11.0"),
+        )
     )
 
     // Skip Are you still watching, Auto-skip, and Respect rotation lock were

@@ -16,6 +16,7 @@ object Constants {
         // phone build, since the Android TV build shares its version name.
         targets = listOf(
             AppTarget("2611.2.1", 1726111300),
+            // No version code: predates the version code rule.
             AppTarget("2610.4.0"),
         ),
     )

@@ -20,6 +20,7 @@ object Constants {
             devTarget("8.32.1", versionCode = 28111),
             AppTarget("8.30.0", versionCode = 27339),
             AppTarget("8.30.1", versionCode = 27731),
+            // No version code: predates the version code rule.
             AppTarget("8.29.0"),
             AppTarget("8.27.0", versionCode = 26169),
         )

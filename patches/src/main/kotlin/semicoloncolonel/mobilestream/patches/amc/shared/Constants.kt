@@ -13,7 +13,11 @@ object Constants {
         description = "The AMC+ phone app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x081424,
-        targets = listOf(AppTarget("1.8.62.1"), AppTarget("3.10.0", versionCode = 200000306))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("1.8.62.1"),
+            AppTarget("3.10.0", versionCode = 200000306),
+        )
     )
 
     // Skip launch video targets the native com.amcn.microapp build. 3.10.0 has
@@ -24,7 +28,10 @@ object Constants {
         description = "The AMC+ phone app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x081424,
-        targets = listOf(AppTarget("1.8.62.1"))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("1.8.62.1"),
+        )
     )
 
     // Auto-skip hooks the Doris player, so it targets 3.10.0, where it was

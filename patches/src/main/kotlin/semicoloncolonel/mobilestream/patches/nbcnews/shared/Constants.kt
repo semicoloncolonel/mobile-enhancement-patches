@@ -12,6 +12,10 @@ object Constants {
         description = "The NBC News app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0A0A0A,
-        targets = listOf(AppTarget("15.0.1"), devTarget("15.1.1", versionCode = 1720240072))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("15.0.1"),
+            devTarget("15.1.1", versionCode = 1720240072),
+        )
     )
 }

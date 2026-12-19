@@ -16,13 +16,11 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFFC629,
         targets = listOf(
-            // 5.495.0 ships under two version codes, 4158 and 4159 (the
-            // Android 12L and later build). A target holds one code per ABI and
-            // a version can be listed only once, so no code is pinned and both
-            // builds are accepted.
+            // No version code: Bumble ships one version under more than one code,
+            // such as 4158 and 4159 (Android 12L and later) for 5.495.0.
             AppTarget("5.495.0"),
-            // As with 5.495.0, no code is pinned, so every build of 5.496.0
-            // is accepted. The APKPure copy is 4165, a 32-bit ARM build.
+            // No version code: Bumble ships one version under more than one code,
+            // such as 4158 and 4159 (Android 12L and later) for 5.495.0.
             devTarget("5.496.0"),
         )
     )

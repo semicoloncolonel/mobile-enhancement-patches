@@ -37,7 +37,7 @@ body:
       options:
         - label: "I updated the patches in Morphe Manager and patched the app again with the latest release."
           required: true
-        - label: "The app version and version code match [Supported apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/blob/main/docs/apps.md), and the APK came from a source the FAQ recommends."
+        - label: "The app version is listed in [Supported apps](https://github.com/semicoloncolonel/mobile-enhancement-patches/blob/main/docs/apps.md), the version code matches any build that Morphe Manager shows for it, and the APK came from a source the FAQ recommends."
           required: true
         - label: "I uninstalled the patched app, installed a fresh copy of the app, and patched it again."
           required: true

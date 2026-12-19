@@ -11,6 +11,9 @@ object Constants {
         description = "The PBS app for phones.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x2638C4,
-        targets = listOf(AppTarget("5.27.0"))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("5.27.0"),
+        )
     )
 }

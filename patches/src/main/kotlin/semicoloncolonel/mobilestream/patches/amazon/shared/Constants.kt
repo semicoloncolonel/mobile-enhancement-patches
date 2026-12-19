@@ -12,6 +12,13 @@ object Constants {
         description = "The Amazon Shopping app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x232F3E,
-        targets = listOf(AppTarget("32.20.0.100"), AppTarget("32.20.2.100", versionCode = 1243262206), devTarget("32.21.0.100", versionCode = 1243270506), AppTarget("32.19.0.100"))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("32.20.0.100"),
+            AppTarget("32.20.2.100", versionCode = 1243262206),
+            devTarget("32.21.0.100", versionCode = 1243270506),
+            // No version code: predates the version code rule.
+            AppTarget("32.19.0.100"),
+        )
     )
 }
