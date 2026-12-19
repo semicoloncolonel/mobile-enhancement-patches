@@ -13,7 +13,7 @@ Each table lists an app's patches and the versions they were tested on. [What th
 - **Not APKPure:** APKPure's file for this app is missing the 64-bit native code. Many newer phones, such as the Galaxy S25 and Pixel 7 and later, run only 64-bit apps, so an app patched from it closes as soon as it opens.
 - **Google Play only:** APKMirror does not carry the app, and APKPure's file does not work.
 
-Whatever the source, check that the version and version code match the table. The [FAQ](faq.md) explains how.
+Whatever the source, check that the version matches the table, and that the version code matches the build that Morphe Manager shows next to that version. The [FAQ](faq.md) explains how.
 
 **Contents:** [Streaming](#streaming) · [News](#news) · [Social](#social) · [Government](#government) · [Shopping](#shopping) · [Carriers](#carriers) · [Utilities](#utilities)
 

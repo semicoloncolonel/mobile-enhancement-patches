@@ -12,6 +12,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xC9A227,
         targets = listOf(
+            // No version code: predates the version code rule.
             AppTarget("240.0.2026240000"),
         )
     )
@@ -24,6 +25,9 @@ object Constants {
         description = "The MGM+ phone app (formerly Epix).",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xC9A227,
-        targets = listOf(AppTarget("243.0.2026243000", minSdk = 32)),
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("243.0.2026243000", minSdk = 32),
+        ),
     )
 }

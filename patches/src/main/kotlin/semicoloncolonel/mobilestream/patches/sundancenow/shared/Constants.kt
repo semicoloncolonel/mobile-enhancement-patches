@@ -11,7 +11,11 @@ object Constants {
         description = "The Sundance Now streaming app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xF5B400,
-        targets = listOf(AppTarget("5.0.25.2"), AppTarget("5.0.30.1", versionCode = 1031111)),
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget("5.0.25.2"),
+            AppTarget("5.0.30.1", versionCode = 1031111),
+        ),
     )
 
     // Respect rotation lock was built against 5.0.30.1 and checked on it only.

@@ -12,6 +12,11 @@ object Constants {
         description = "The Mint Mobile app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x6FBE4A,
-        targets = listOf(AppTarget(version = "2.3.42"), AppTarget("2.3.43", versionCode = 401), devTarget("2.3.44", versionCode = 403))
+        targets = listOf(
+            // No version code: predates the version code rule.
+            AppTarget(version = "2.3.42"),
+            AppTarget("2.3.43", versionCode = 401),
+            devTarget("2.3.44", versionCode = 403),
+        )
     )
 }

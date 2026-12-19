@@ -17,6 +17,7 @@ object Constants {
             // from Google Play) is accepted. The Android TV build of the same
             // version (1793662190) crashes on a phone. The older +rc2 phone build
             // is pinned below.
+            // No version code: predates the version code rule.
             AppTarget("26.20.0+rc3-2026.11.02"),
             AppTarget("26.21.0+rc3-2026.11.17", versionCode = 179487942),
             AppTarget("26.22.0+rc3-2026.12.02", versionCode = 179625039),

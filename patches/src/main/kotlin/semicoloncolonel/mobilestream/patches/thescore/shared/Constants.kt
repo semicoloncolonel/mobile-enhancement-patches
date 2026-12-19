@@ -11,6 +11,11 @@ object Constants {
         description = "The theScore sports news and scores app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x1B1B1B,
-        targets = listOf(AppTarget("26.16.1", versionCode = 40216), AppTarget("26.17.0", versionCode = 40597), AppTarget("26.16.0")),
+        targets = listOf(
+            AppTarget("26.16.1", versionCode = 40216),
+            AppTarget("26.17.0", versionCode = 40597),
+            // No version code: predates the version code rule.
+            AppTarget("26.16.0"),
+        ),
     )
 }
