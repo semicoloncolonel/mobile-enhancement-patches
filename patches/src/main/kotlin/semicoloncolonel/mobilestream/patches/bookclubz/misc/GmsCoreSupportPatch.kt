@@ -3,9 +3,9 @@ package semicoloncolonel.mobilestream.patches.bookclubz.misc
 import semicoloncolonel.mobilestream.patches.bookclubz.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.gms.gmsCoreSupportPatch
 
-// Bookclubz 3.0.129 signs in with Google through react-native-google-signin
+// Bookclubs 3.0.129 signs in with Google through react-native-google-signin
 // and registers for push with Firebase Cloud Messaging. Both reach Google's
-// servers, which answer only the app signed with Bookclubz's Play signing key,
+// servers, which answer only the app signed with Bookclubs's Play signing key,
 // so a re-signed copy cannot sign in with Google or receive push on its own. It
 // also uses Firebase Installations and Analytics, which call Google's servers
 // with the app's package name and signing certificate.
@@ -18,7 +18,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.gms.gmsCoreSupportPatch
 @Suppress("unused")
 val gmsCoreSupportPatch = gmsCoreSupportPatch(
     compatibility = Constants.COMPATIBILITY,
-    appName = "Bookclubz",
+    appName = "Bookclubs",
     packageName = "com.bookclubz",
     clonePackageName = "app.mobilestream.bookclubz",
     // SHA-1 of the Play app signing certificate.

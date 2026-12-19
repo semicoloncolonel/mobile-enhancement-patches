@@ -6,7 +6,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
-// Bookclubz 3.0.129 is a React Native (Hermes) app. Its analytics and tracking
+// Bookclubs 3.0.129 is a React Native (Hermes) app. Its analytics and tracking
 // come from the bundled Java SDKs, which this patch covers:
 //   Firebase Analytics (react-native-firebase): the manifest ships collection
 //     enabled, with the advertising ID, the Android ID (SSAID), automatic
@@ -29,7 +29,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
-    name = "Block Bookclubz analytics & tracking",
+    name = "Block Bookclubs analytics & tracking",
     description = "Stops the app's analytics and ad-measurement services. Sign-in and push alerts still work.",
     default = false,
 ) {
