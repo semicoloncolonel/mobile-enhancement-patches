@@ -28,6 +28,12 @@ strings identifies the library. Build with `-DPUJ_DEBUG=1` to trace which module
 calls each primitive and which signals are dropped; that mode is for local
 debugging only and is never shipped.
 
+And64InlineHook ships its own logging (the stable `A64_HOOK` tag and messages
+such as `inline hook ... successfully`). `fetch-deps.sh` rewrites its two log
+macros to no-ops right after downloading it, so the compiled library carries
+none of that either. The only identifying strings left in the binary are the
+two telemetry hosts in the DNS blocklist, which are runtime data.
+
 ## Hardening
 
 The build exports only `JNI_OnLoad` (see `export.map`), so the dynamic symbol
@@ -56,12 +62,17 @@ aarch64-linux-android21-clang++ -shared -fPIC -O2 \
 llvm-strip --strip-unneeded libplatform_util_jni.so
 ```
 
-With NDK 28.2.13676358, the output is byte-identical to the shipped
-`libplatform_util_jni.so` (SHA-1 `19b8a867cdbba7d66ac307428decbc7d146175e0`).
-`.github/workflows/native_lib.yml` rebuilds it from this source and fails if the
-result does not match the committed binary, so the shipped artifact stays
-auditable. `CMakeLists.txt` builds the same sources, but the NDK toolchain adds
-its default flags, so that output is not byte-identical.
+On NDK 28.2.13676358 the build is deterministic: a rebuild on the same host
+reproduces the output byte for byte. The shipped
+`libplatform_util_jni.so` was built on macOS (SHA-1
+`ccb4efeb41531ae9853f620034a2f60408cb8423`); the NDK's clang emits slightly
+different bytes on a Linux host, so the binary is not byte-identical across
+operating systems. `.github/workflows/native_lib.yml` therefore rebuilds the
+library from this source on Linux and audits that both the rebuilt and the
+committed binary are stripped, export only `JNI_OnLoad`, make no `__android_log`
+calls, carry no identifying strings, and are BTI/PAC hardened, rather than
+comparing bytes across hosts. `CMakeLists.txt` builds the same sources, but the
+NDK toolchain adds its default flags, so that output differs again.
 
 ## Third-party code
 

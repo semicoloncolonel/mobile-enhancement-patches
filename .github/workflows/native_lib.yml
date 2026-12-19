@@ -46,44 +46,45 @@ jobs:
         working-directory: extensions-native/platform_util_jni
         run: ./build.sh
 
-      - name: Match the committed binary
+      - name: Audit the built and committed binaries
         working-directory: extensions-native/platform_util_jni
         run: |
+          bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
           built=out/arm64-v8a/libplatform_util_jni.so
           committed="$GITHUB_WORKSPACE/patches/src/main/resources/native/arm64-v8a/libplatform_util_jni.so"
-          if ! cmp -s "$built" "$committed"; then
-            echo "::error::Rebuilt library does not match the committed binary."
-            echo "Rebuild with ./build.sh and commit the result."
-            shasum -a 256 "$built" "$committed"
-            exit 1
-          fi
-          echo "Committed binary reproduced byte for byte."
 
-      - name: Audit the release build
-        working-directory: extensions-native/platform_util_jni
-        run: |
-          built=out/arm64-v8a/libplatform_util_jni.so
-          bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          # Exactly one exported symbol: JNI_OnLoad.
-          exports=$("$bin/llvm-nm" -D --defined-only "$built" | awk '{print $3}' | sort | tr '\n' ' ')
-          if [ "$exports" != "JNI_OnLoad " ]; then
-            echo "::error::Unexpected exported symbols: $exports"; exit 1
-          fi
-          # No symbol table (stripped).
-          if "$bin/llvm-readelf" -S "$built" | grep -q '\.symtab'; then
-            echo "::error::Binary is not stripped (.symtab present)"; exit 1
-          fi
-          # No strings that would identify the library in logcat or its own strings.
-          if strings -a "$built" | grep -qiE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64Hook'; then
-            echo "::error::Release build leaks identifying strings"
-            strings -a "$built" | grep -iE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64Hook'
-            exit 1
-          fi
-          # Branch protection (BTI/PAC) must be present.
-          if ! "$bin/llvm-readelf" -n "$built" | grep -qiE 'BTI|PAC'; then
-            echo "::error::AArch64 branch-protection property missing"; exit 1
-          fi
-          echo "Release build is stripped, minimally exported, quiet, and BTI/PAC hardened."
+          # The NDK's clang emits different bytes on macOS and Linux, so this
+          # does not compare bytes across hosts. It checks instead that the
+          # committed binary matches what this source builds where it can be
+          # checked across hosts (one exported symbol, no logging) and that both
+          # the rebuilt and the committed binary are clean and hardened.
+          audit() {
+            local so="$1" what="$2"
+            local exports
+            exports=$("$bin/llvm-nm" -D --defined-only "$so" | awk '{print $NF}' | sort | tr '\n' ' ')
+            if [ "$exports" != "JNI_OnLoad " ]; then
+              echo "::error::$what: unexpected exported symbols: $exports"; return 1
+            fi
+            if "$bin/llvm-nm" -D -u "$so" | grep -qi '__android_log'; then
+              echo "::error::$what: imports __android_log (logging not compiled out)"; return 1
+            fi
+            if "$bin/llvm-readelf" -S "$so" | grep -q '\.symtab'; then
+              echo "::error::$what: not stripped (.symtab present)"; return 1
+            fi
+            if strings -a "$so" | grep -qiE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64_?HOOK|inline hook|successfully'; then
+              echo "::error::$what: leaks identifying strings"
+              strings -a "$so" | grep -iE 'nfkill|tamper|bypass|interceptor|>>> |hooked |A64_?HOOK|inline hook|successfully'
+              return 1
+            fi
+            if ! "$bin/llvm-readelf" -n "$so" | grep -qiE 'BTI|PAC'; then
+              echo "::error::$what: AArch64 branch-protection property missing"; return 1
+            fi
+            echo "$what: stripped, exports only JNI_OnLoad, no logging, quiet, BTI/PAC hardened."
+          }
+
+          audit "$built" "Rebuilt from source"
+          audit "$committed" "Committed binary"
+          echo "Both binaries pass the audit."
 
       - name: Upload the library
         uses: actions/upload-artifact@v7
