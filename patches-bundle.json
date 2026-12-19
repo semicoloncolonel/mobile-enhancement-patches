@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-19T00:12:36",
-  "description": "# [1.4.0-dev.58](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.57...v1.4.0-dev.58) (2026-12-19)\n\n\n### Bug Fixes\n\n* testing Disney+ 26.23.1+rc1-2026.12.17, The Weather Channel 16.33.0 ([aeafd41](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/aeafd41acba8477611db68701fbbed379aff81e0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.58/patches-1.4.0-dev.58.mpp",
+  "created_at": "2026-12-19T00:29:46",
+  "description": "# [1.4.0-dev.59](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.58...v1.4.0-dev.59) (2026-12-19)\n\n\n### Reverts\n\n* **Xfinity:** Remove dark mode ([cc85c29](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/cc85c2959d2d3b6b0d4c2130c36425d740cd35ce))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.59/patches-1.4.0-dev.59.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.58",
+  "version": "1.4.0-dev.59",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

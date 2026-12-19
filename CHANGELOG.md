@@ -1,3 +1,10 @@
+# [1.4.0-dev.59](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.58...v1.4.0-dev.59) (2026-12-19)
+
+
+### Reverts
+
+* **Xfinity:** Remove dark mode ([cc85c29](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/cc85c2959d2d3b6b0d4c2130c36425d740cd35ce))
+
 # [1.4.0-dev.58](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.57...v1.4.0-dev.58) (2026-12-19)
 
 
