@@ -1,3 +1,10 @@
+# [1.4.0-dev.62](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.61...v1.4.0-dev.62) (2026-12-19)
+
+
+### Bug Fixes
+
+* testing Fox One 1.29.0 ([43ce58c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/43ce58cca09df723497648c3a7384ee0cdf2288e))
+
 # [1.4.0-dev.61](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.60...v1.4.0-dev.61) (2026-12-19)
 
 
