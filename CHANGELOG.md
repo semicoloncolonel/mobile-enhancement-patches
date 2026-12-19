@@ -1,3 +1,10 @@
+# [1.4.0-dev.60](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.59...v1.4.0-dev.60) (2026-12-19)
+
+
+### Bug Fixes
+
+* **bookclubs:** Spell the display name "Bookclubs", not "Bookclubz" ([0e49fca](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0e49fcaa28cf29b3c80b9c860d226f9acef56f2f))
+
 # [1.4.0-dev.59](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.58...v1.4.0-dev.59) (2026-12-19)
 
 
