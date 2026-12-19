@@ -6,9 +6,9 @@ import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
-        name = "Bookclubz",
+        name = "Bookclubs",
         packageName = "com.bookclubz",
-        description = "The Bookclubz book club organizer.",
+        description = "The Bookclubs book club organizer.",
         // A React Native (Hermes) app whose native libraries live in the
         // per-ABI split, so a single base APK is refused. Patch the full bundle.
         apkFileType = ApkFileType.APKM,
