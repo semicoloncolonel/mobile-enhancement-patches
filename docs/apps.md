@@ -161,7 +161,7 @@ Whatever the source, check that the version and version code match the table. Th
 | T-Life | Block T-Life analytics & tracking<br>Disable AI (off by default)<br>Mask device identity (off by default) | `12.6.0`<br>`12.4.0`<br>`12.3.1` | Google Play, or a full bundle | 12/10/26 |
 | T-Mobile Play | Block ads<br>Block T-Mobile Play analytics & tracking (off by default)<br>Block TV discovery (off by default)<br>Hide stories (off by default) | `19.5.2`<br>`19.4.4` | Any | 11/10/26 |
 | Visible | Block ads<br>Block Visible analytics & tracking | `3.0.10`<br>`3.0.9`<br>`3.0.8`<br>`3.0.7`<br>`3.0.6`<br>`3.0.5` | Google Play, or a full bundle | 12/18/26 |
-| Xfinity | Block Advanced Security telemetry (off by default)<br>Block Xfinity analytics & tracking (off by default)<br>Dark mode (off by default)<br>Disable AI (off by default) | `6.17.0-3`<br>`6.16.1-4`<br>`6.16.0-2`<br>`6.14.0-2` | Google Play, or a full bundle | 12/18/26 |
+| Xfinity | Block Advanced Security telemetry (off by default)<br>Block Xfinity analytics & tracking (off by default)<br>Disable AI (off by default) | `6.17.0-3`<br>`6.16.1-4`<br>`6.16.0-2`<br>`6.14.0-2` | Google Play, or a full bundle | 12/18/26 |
 
 ## Utilities
 
