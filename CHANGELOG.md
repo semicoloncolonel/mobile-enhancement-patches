@@ -1,3 +1,11 @@
+# [1.4.0-dev.57](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.56...v1.4.0-dev.57) (2026-12-19)
+
+
+### Features
+
+* **Bumble:** Add an opt-in patch to hide typing and read status ([99f8c6e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/99f8c6eb0582284a5406bef7659d28ef8561518f))
+* **Disney:** Add an experimental patch to keep playing in the background ([6a4c3e7](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6a4c3e78e358501d1ade52b85909dddfb9c29a46))
+
 # [1.4.0-dev.56](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.55...v1.4.0-dev.56) (2026-12-18)
 
 

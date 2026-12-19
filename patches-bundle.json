@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-18T23:57:13",
-  "description": "# [1.4.0-dev.56](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.55...v1.4.0-dev.56) (2026-12-18)\n\n\n### Features\n\n* **iheartradio:** Add a Mute ads patch for custom radio ([6250377](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/625037786086664f90aa8355d9fc11fb73ebabd3))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.56/patches-1.4.0-dev.56.mpp",
+  "created_at": "2026-12-19T00:02:52",
+  "description": "# [1.4.0-dev.57](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.56...v1.4.0-dev.57) (2026-12-19)\n\n\n### Features\n\n* **Bumble:** Add an opt-in patch to hide typing and read status ([99f8c6e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/99f8c6eb0582284a5406bef7659d28ef8561518f))\n* **Disney:** Add an experimental patch to keep playing in the background ([6a4c3e7](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6a4c3e78e358501d1ade52b85909dddfb9c29a46))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.57/patches-1.4.0-dev.57.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.56",
+  "version": "1.4.0-dev.57",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
