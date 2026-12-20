@@ -7,13 +7,6 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.Constants
 // its own sign-in, so this is off by default. With it on, Google sign-in,
 // price alert notifications, and Firebase go through GmsCore. See
 // GmsCoreSupportBuilder for the details.
-//
-// Yahoo uses the modern GetGoogleIdOption flow, which Android serves through
-// the system credential provider. useSystemCredentialProvider adds the
-// experimental "Sign in with Google via GmsCore" option (off by default) that
-// routes it to GmsCore's GoogleIdService. That path only works where GmsCore is
-// the system credential provider, so it is unverified on a normal device; see
-// GmsCoreSupportBuilder for the details.
 @Suppress("unused")
 val gmsCoreSupportPatch = gmsCoreSupportPatch(
     compatibility = Constants.COMPATIBILITY,
@@ -23,5 +16,4 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     // SHA-1 of the Play app signing certificate.
     signature = "bef32362c09f50807e025fad8e1f78a8c34a3805",
     launcherActivity = "Lcom/yahoo/mobile/client/android/finance/main/MainActivity;",
-    useSystemCredentialProvider = true,
 )
