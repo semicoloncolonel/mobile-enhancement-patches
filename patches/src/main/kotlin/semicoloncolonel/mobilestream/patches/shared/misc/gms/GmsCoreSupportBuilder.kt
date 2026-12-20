@@ -216,21 +216,12 @@ internal fun gmsCoreSupportPatch(
     signature: String,
     launcherActivity: String,
     required: Boolean = false,
-    // Offer the experimental "Sign in with Google via GmsCore" option, which
-    // routes the modern Credential Manager flow (GetGoogleIdOption / Google
-    // Identity Services) through GmsCore's system credential provider instead of
-    // forcing the Play services provider. Set this for apps that sign in with
-    // GetGoogleIdOption (Yahoo Finance); the option is off by default. See the
-    // Credential Manager block in execute for why.
-    useSystemCredentialProvider: Boolean = false,
     // App-specific fixes that only matter when sign-in goes through GmsCore.
     extraPatches: Set<Patch> = emptySet(),
     cloneSharedNames: Set<String> = emptySet(),
 ): BytecodePatch {
     lateinit var cloneApp: Option<Boolean>
     lateinit var clonePackage: Option<String>
-    // Only present for apps that opt into the system-credential-provider path.
-    var systemCredentialProvider: Option<Boolean>? = null
     fun targetPackage() = if (cloneApp.value == false) packageName else clonePackage.value ?: clonePackageName
     // The app's own provider authorities that clone mode renames, old to new.
     val renamedAuthorities = mutableMapOf<String, String>()
@@ -356,20 +347,6 @@ internal fun gmsCoreSupportPatch(
             it!!.matches(Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$")) && it != packageName
         }
 
-        if (useSystemCredentialProvider) {
-            systemCredentialProvider = booleanOption(
-                key = "systemCredentialProvider",
-                default = false,
-                title = "Sign in with Google via GmsCore (experimental)",
-                description = "Routes the modern Sign in with Google flow (Android Credential Manager) to " +
-                    "GmsCore instead of Google Play services. Experimental and not yet confirmed on a device. " +
-                    "It only works where GmsCore is enabled as a system credential provider, which in practice " +
-                    "means a ROM where GmsCore is the system Google Play services. You also have to enable " +
-                    "GmsCore under Android settings, in Passwords, passkeys, and accounts. On a normal device " +
-                    "with Google Play services installed, the button does nothing.",
-            )
-        }
-
         dependsOn(resources)
         extraPatches.forEach { dependsOn(it) }
 
@@ -447,32 +424,11 @@ internal fun gmsCoreSupportPatch(
                 )
             }
 
-            // Credential Manager, where the app uses it.
-            if (systemCredentialProvider?.value == true) {
-                // The modern "Sign in with Google" flow (GetGoogleIdOption,
-                // Google Identity Services) is served by the system credential
-                // provider, not by the Play services provider the block below
-                // forces. GmsCore registers its own system credential provider
-                // (GoogleIdService) that advertises the credential type under
-                // the app.revanced namespace, so the request must carry that
-                // type for Android to route it to GmsCore instead of Google
-                // Play services; a device with real Play services does not
-                // compete for it, since Play services advertises only the
-                // com.google type. Only the credential type is renamed. The
-                // request's data bundle keys stay com.google, which is what
-                // GmsCore reads. The framework (system) provider is left in
-                // place so the request reaches it, which means the user must
-                // enable GmsCore as a credential provider in Android settings.
-                replaceStrings(
-                    "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL",
-                    "$VENDOR.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL",
-                )
-            } else {
-            // On Android 14 and up it prefers the system provider, which
-            // reaches Google Play services directly. Where R8 merged the
-            // provider choice into the caller, the system provider's
-            // isAvailableOnDevice() check now says no, so the Play services
-            // provider is used.
+            // Credential Manager, where the app uses it. On Android 14 and up
+            // it prefers the system provider, which reaches Google Play
+            // services directly. Where R8 merged the provider choice into the
+            // caller, the system provider's isAvailableOnDevice() check now
+            // says no, so the Play services provider is used.
             var mergedChoice = 0
             string("android.software.leanback").matchAllMethodIndicesForEach(requireMatches = false) { _ ->
                 val calls = instructions.withIndex().filter { (_, insn) ->
@@ -537,7 +493,6 @@ internal fun gmsCoreSupportPatch(
                 }
                 val result = getInstruction<OneRegisterInstruction>(call + 1)
                 replaceInstruction(call + 1, "const/4 v${result.registerA}, 0x0")
-            }
             }
 
             // Google API keys restricted to Android apps check the package and

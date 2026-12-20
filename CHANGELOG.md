@@ -1,3 +1,10 @@
+# [1.4.0-dev.64](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.63...v1.4.0-dev.64) (2026-12-20)
+
+
+### Bug Fixes
+
+* **yahoofinance:** Remove the non-functional experimental Google sign-in ([168a245](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/168a245de77d43680d3420043f4287446cc9e5f2))
+
 # [1.4.0-dev.63](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.62...v1.4.0-dev.63) (2026-12-20)
 
 
