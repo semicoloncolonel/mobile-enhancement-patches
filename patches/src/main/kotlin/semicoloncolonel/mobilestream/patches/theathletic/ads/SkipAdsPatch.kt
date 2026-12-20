@@ -4,7 +4,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -18,17 +17,20 @@ import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 // does not, the app returns the slot's placeholder and requests no ad. The
 // patch sets that flag off right after it is read. The method is found by the
 // consent preferences it sets before an ad request, and by the AdManagerAdView
-// it builds for the request. Before 13.163.0 this was a static method that
-// returned void and took the AdManagerAdView as a parameter; it is now an
-// instance method that builds the view itself.
+// for the request. Up to 13.162.0 this is a static method that returns void and
+// takes the AdManagerAdView as a parameter; from 13.163.0 it is an instance
+// method that builds the view itself and returns it. The access flags and
+// return type therefore differ between versions, so the fingerprint matches
+// only on the two preferences and accepts the AdManagerAdView either as a
+// parameter or built in the body.
 internal object LoadAdFingerprint : Fingerprint(
     strings = listOf("gad_has_consent_for_cookies", "gad_rdp"),
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     custom = { method, _ ->
-        method.implementation?.instructions?.any {
-            it is ReferenceInstruction &&
-                it.reference.toString().contains("Lcom/google/android/gms/ads/admanager/AdManagerAdView;")
-        } == true
+        method.parameterTypes.any { it.toString() == "Lcom/google/android/gms/ads/admanager/AdManagerAdView;" } ||
+            method.implementation?.instructions?.any {
+                it is ReferenceInstruction &&
+                    it.reference.toString().contains("Lcom/google/android/gms/ads/admanager/AdManagerAdView;")
+            } == true
     },
 )
 
