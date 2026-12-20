@@ -1,3 +1,10 @@
+# [1.4.0-dev.65](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.64...v1.4.0-dev.65) (2026-12-20)
+
+
+### Bug Fixes
+
+* **theathletic:** Update Skip ads for 13.163.0 and add the target ([65f7924](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/65f7924015f85c157f86727396e2da8b02312ef1))
+
 # [1.4.0-dev.64](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.63...v1.4.0-dev.64) (2026-12-20)
 
 
