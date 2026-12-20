@@ -100,8 +100,12 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // it instead of drawing the placeholder.
 //
 // With the ad gone, the 45dp spacer above "Your most actives" (the section
-// header after the ad, home/news/compose/j, n in 26.24.1) left a wide empty band. It is now
-// 12dp.
+// header after the ad, home/news/compose/j) left a wide empty band, so it is
+// tightened to 12dp. This is purely cosmetic and the version most likely to
+// move: the spacer's value and the class holding it drift between releases (in
+// 26.24.1 Yahoo already ships the header with a 12dp spacer, so there is nothing
+// to tighten). It is therefore best-effort: the 45dp band is shrunk wherever it
+// is found, and when no such spacer exists the ad removal still applies in full.
 //
 // Articles are finance.yahoo.com pages in a WebView, with their own ad slots.
 // When a Yahoo page finishes loading, ArticleCleanup.hideAds adds a style that
@@ -398,11 +402,13 @@ val skipAdsPatch = bytecodePatch(
             """,
         )
 
-        MostActivesHeaderFingerprint.method.apply {
+        // Best-effort: the 45dp band only exists on releases that have not already
+        // tightened it, so a miss here is skipped rather than failing the patch.
+        MostActivesHeaderFingerprint.methodOrNull?.apply {
             val index = implementation!!.instructions.indexOfFirst {
                 it.opcode == Opcode.CONST_HIGH16 && (it as NarrowLiteralInstruction).narrowLiteral == HEADER_SPACER
             }
-            if (index < 0) throw PatchException("Your most actives spacer not found")
+            if (index < 0) return@apply
             val register = (implementation!!.instructions.elementAt(index) as OneRegisterInstruction).registerA
             replaceInstruction(index, "const/high16 v$register, $TIGHT_SPACER")
         }
