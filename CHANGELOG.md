@@ -1,3 +1,10 @@
+# [1.4.0-dev.66](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.65...v1.4.0-dev.66) (2026-12-20)
+
+
+### Bug Fixes
+
+* **theathletic:** Restore Skip ads on 13.160.0-13.162.0 ([cd050b6](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/cd050b62be5732a2a7852c1b93b6869f76bb7826))
+
 # [1.4.0-dev.65](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.64...v1.4.0-dev.65) (2026-12-20)
 
 
