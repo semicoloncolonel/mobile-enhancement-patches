@@ -1,3 +1,10 @@
+# [1.4.0-dev.67](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.66...v1.4.0-dev.67) (2026-12-20)
+
+
+### Bug Fixes
+
+* testing NewsBreak 26.51.1, The Economist 4.118.0 ([157cb2a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/157cb2a5ec86d726dc6ba26847ccae6db556348e))
+
 # [1.4.0-dev.66](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.65...v1.4.0-dev.66) (2026-12-20)
 
 
