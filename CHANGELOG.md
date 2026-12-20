@@ -1,3 +1,15 @@
+# [1.4.0-dev.63](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.62...v1.4.0-dev.63) (2026-12-20)
+
+
+### Bug Fixes
+
+* **yahoofinance:** Apply Skip ads on 26.24.1 ([2120139](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2120139e666bad2f07e5bab969722d08518d0abb))
+
+
+### Features
+
+* **yahoofinance:** Add experimental Google sign-in via GmsCore ([3921690](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/39216904923337a64ee6dc1a9108cb4972b129b7))
+
 # [1.4.0-dev.62](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.61...v1.4.0-dev.62) (2026-12-19)
 
 
