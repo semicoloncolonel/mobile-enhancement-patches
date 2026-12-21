@@ -1,3 +1,10 @@
+# [1.4.0-dev.68](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.67...v1.4.0-dev.68) (2026-12-21)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.37, PBS 5.28.0, Substack 3.19.1, The Home Depot 8.2.13 ([14f1a74](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/14f1a74dc0ec80d502e7c8d2b34a43f2c85e6b34))
+
 # [1.4.0-dev.67](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.66...v1.4.0-dev.67) (2026-12-20)
 
 
