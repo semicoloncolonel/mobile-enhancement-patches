@@ -22,6 +22,7 @@ object Constants {
             devTarget("1.81.33", versionCode = 2034),
             devTarget("1.81.35", versionCode = 2041),
             devTarget("1.81.36", versionCode = 2045),
+            devTarget("1.81.37", versionCode = 2051),
         ),
     )
 }
