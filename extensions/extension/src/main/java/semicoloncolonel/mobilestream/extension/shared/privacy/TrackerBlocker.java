@@ -64,7 +64,7 @@ public final class TrackerBlocker {
     private static final String[] BLOCKED_DOMAINS = {
             // Attribution
             "adjust.com", "adjust.io", "adjust.world", "adjust.net.in",
-            "branch.io",
+            // Branch is not blocked by host: see BRANCH_LINK_PATHS.
             // Marketing / engagement. Some apps also deliver push alerts
             // through Braze; see keepBraze().
             "braze.com", "braze.eu", "appboy.com",
@@ -314,6 +314,29 @@ public final class TrackerBlocker {
             {"data-ai.washingtonpost.com", "/collections/api/v1/articles"},
     };
 
+    /**
+     * Branch serves both shared links and tracking from branch.io. These calls
+     * open a shared link at the right item (install and open return the link's
+     * data) and create the links the app shares. Every other Branch call
+     * (events, page views, identity, cross-platform IDs) is blocked.
+     */
+    private static final String BRANCH_DOMAIN = "branch.io";
+    private static final String[] BRANCH_LINK_PATHS = {
+            "/v1/install", "/v1/open", "/v1/url", "/v1/qr-code", "/v1/app-link-settings",
+    };
+
+    private static boolean isBlockedBranchPath(String host, String path) {
+        if (!matches(host, BRANCH_DOMAIN)) {
+            return false;
+        }
+        for (String allowed : BRANCH_LINK_PATHS) {
+            if (path.startsWith(allowed)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** Overwritten to return true by a news app's Incognito reading patch. */
     public static boolean incognitoReading() {
         return false;
@@ -403,6 +426,9 @@ public final class TrackerBlocker {
             return false;
         }
         String h = host.toLowerCase();
+        if (isBlockedBranchPath(h, path)) {
+            return true;
+        }
         for (String[] rule : BLOCKED_PATHS) {
             if (matches(h, rule[0]) && path.contains(rule[1])) {
                 return true;
