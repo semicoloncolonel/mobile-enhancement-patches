@@ -6,7 +6,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Third-party SDKs in 5.27.0: AppsFlyer, Firebase Analytics and Mux Data,
 // whose beacons PBS sends to its own qoe.pbs.org instead of litix.io. PBS
@@ -21,7 +21,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block PBS analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

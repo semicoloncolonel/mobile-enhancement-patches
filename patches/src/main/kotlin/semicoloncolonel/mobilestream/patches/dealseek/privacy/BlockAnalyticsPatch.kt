@@ -10,7 +10,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // DealSeek 1.65.0 ships AppsFlyer, the Meta SDK (auto-logged events and ad-ID
 // collection switched on), Firebase Analytics, the TikTok Business SDK and
@@ -30,7 +30,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
     name = "Block DealSeek analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

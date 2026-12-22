@@ -12,7 +12,6 @@ import semicoloncolonel.mobilestream.patches.shared.GOV_APPS
 val govBlockAnalyticsPatch = bytecodePatch(
     name = "Block government app analytics & tracking",
     description = "Stops Firebase Analytics, and on NPS, Mapbox's map usage reports.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(*GOV_APPS)

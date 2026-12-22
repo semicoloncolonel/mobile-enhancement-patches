@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Fetch Rewards 4.73.0 sends Firebase Analytics, Facebook, AppsFlyer, Iterable,
 // and Embrace, which are turned off with the shared manifest kill switches and
@@ -32,7 +32,6 @@ val blockAnalyticsPatch = bytecodePatch(
     name = "Block Fetch Rewards analytics & tracking",
     description = "Stops Firebase Analytics, Facebook, AppsFlyer, Iterable, and Embrace. Does not touch sign-in, " +
         "points, receipts, offers, or the app's fraud and integrity checks.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

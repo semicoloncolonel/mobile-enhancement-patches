@@ -22,7 +22,6 @@ val blockAnalyticsPatch = bytecodePatch(
     name = "Block BJ's analytics & tracking",
     description = "Stops LogRocket session replay, mParticle, AppsFlyer, New Relic, Adobe Analytics, " +
         "and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

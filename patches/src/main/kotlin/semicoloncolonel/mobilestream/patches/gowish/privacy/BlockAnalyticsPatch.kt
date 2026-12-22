@@ -11,7 +11,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GoWish 9.3.7 — Block analytics & tracking (OPT-IN, default OFF).
+// GoWish 9.3.7 — Block analytics & tracking.
 //
 // GoWish is a React Native (Expo) app that ships AppsFlyer, Adjust, Firebase
 // Analytics, Amplitude (events plus rrweb session replay), and Sentry (error,
@@ -39,7 +39,6 @@ private val requireNativeLibs = requireNativeLibsPatch("GoWish", "libreactnative
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
     name = "Block GoWish analytics & tracking",
     description = "Stops the app's analytics, session replay, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

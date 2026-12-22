@@ -18,7 +18,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Daily Wire analytics & tracking",
     description = "Stops Segment, comScore, Adjust, the Facebook SDK, and Firebase/Google Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

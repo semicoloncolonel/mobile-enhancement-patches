@@ -15,7 +15,6 @@ import semicoloncolonel.mobilestream.patches.truthsocial.shared.Constants
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Truth Social analytics & tracking",
     description = "Stops Mixpanel, Adjust, and Firebase/Google Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
