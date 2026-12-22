@@ -23,7 +23,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block NewsBreak analytics & tracking",
     description = "Stops the app's analytics, attribution, and audience-measurement services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

@@ -9,7 +9,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Krazy Coupon Lady 2026.36.0 is a native Jetpack Compose app that sends to
 // Segment (its event hub), Amplitude, Adjust (install attribution), Braze
@@ -32,7 +32,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
     name = "Block Krazy Coupon Lady analytics & tracking",
     description = "Stops Segment, Amplitude, Adjust, Braze, Datadog, the Meta SDK, and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

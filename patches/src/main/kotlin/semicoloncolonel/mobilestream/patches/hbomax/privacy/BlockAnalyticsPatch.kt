@@ -13,7 +13,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block HBO Max analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY, Constants.STREAM_COMPATIBILITY)

@@ -25,7 +25,6 @@ private object RegisterBugsnagFingerprint : Fingerprint(
 val disableBugsnagPatch = bytecodePatch(
     name = "Disable Bugsnag",
     description = "Stops Alexa's Bugsnag crash and error reports.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

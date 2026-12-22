@@ -5,7 +5,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.washingtonpost.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Third-party SDKs in the 7.18.1 phone build: AppsFlyer, Chartbeat, comScore,
 // Permutive (audience targeting), Iterable (marketing events), Airship's event
@@ -26,7 +26,6 @@ import semicoloncolonel.mobilestream.patches.washingtonpost.shared.Constants
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Washington Post analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

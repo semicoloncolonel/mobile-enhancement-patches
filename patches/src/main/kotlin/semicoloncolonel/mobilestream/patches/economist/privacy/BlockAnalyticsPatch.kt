@@ -25,7 +25,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Economist analytics & tracking",
     description = "Stops the app's analytics, audience targeting, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

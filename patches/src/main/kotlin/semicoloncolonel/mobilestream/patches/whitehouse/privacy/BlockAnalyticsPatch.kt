@@ -62,7 +62,6 @@ private val consentDefaultsPatch = resourcePatch {
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block White House analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

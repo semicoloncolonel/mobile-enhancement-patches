@@ -48,7 +48,6 @@ private val webAnalyticsPatch = resourcePatch {
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Watch Duty analytics & tracking",
     description = "Stops the app's PostHog, Sentry, and Firebase analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

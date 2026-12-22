@@ -9,7 +9,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Groupon 26.20.1 bundles Firebase Analytics, the Meta (Facebook) SDK, and
 // Bloomreach Engagement (the Exponea customer-data platform, which logs what
@@ -30,7 +30,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Groupon analytics & tracking",
     description = "Stops Firebase Analytics, the Meta (Facebook) SDK, and Bloomreach Engagement (Exponea) tracking.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

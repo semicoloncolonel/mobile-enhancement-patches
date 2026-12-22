@@ -17,7 +17,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Costco analytics & tracking",
     description = "Stops Adobe Analytics, comScore, Kochava, and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

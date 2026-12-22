@@ -6,7 +6,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.thescore.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// theScore 26.16.0 — Block analytics & tracking (OPT-IN, default OFF).
+// theScore 26.16.0 — Block analytics & tracking.
 //
 // theScore keeps OkHttp's public API, so both shared layers apply: the
 // blocking OkHttp interceptor and the host blocklist at every
@@ -26,7 +26,6 @@ import semicoloncolonel.mobilestream.patches.thescore.shared.Constants
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block theScore analytics & tracking",
     description = "Stops the app's analytics, attribution, and identity tracking services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

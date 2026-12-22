@@ -6,7 +6,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // eBay 6.244.0.1 bundles AppsFlyer, the Meta SDK, and Firebase Analytics. The
 // manifest kill switches turn off Firebase Analytics and Meta's auto-logged
@@ -24,7 +24,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block eBay analytics & tracking",
     description = "Stops AppsFlyer, the Meta SDK, and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

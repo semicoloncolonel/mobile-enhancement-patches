@@ -12,7 +12,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // From ajstrick81's 2026-09 privacy study of the Tubi Android TV build. The
 // phone build (10.43.1) ships the same SDKs. Besides crash reporting, Tubi
@@ -34,7 +34,6 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Tubi analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

@@ -23,7 +23,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Amazon Alexa analytics & tracking",
     description = "Stops Alexa's device metrics. Disable Bugsnag stops its crash reports.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

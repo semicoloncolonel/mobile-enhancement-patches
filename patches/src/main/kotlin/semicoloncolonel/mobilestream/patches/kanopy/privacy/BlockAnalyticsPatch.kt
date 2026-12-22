@@ -21,7 +21,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Kanopy analytics & tracking",
     description = "Stops Firebase Analytics, Mux Data, Sentry, and Mapbox telemetry.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

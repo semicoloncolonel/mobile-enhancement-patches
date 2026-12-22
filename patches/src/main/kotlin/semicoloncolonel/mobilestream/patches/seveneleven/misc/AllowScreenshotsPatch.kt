@@ -12,7 +12,7 @@ import semicoloncolonel.mobilestream.patches.seveneleven.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Allow screenshots (OPT-IN, default OFF).
+// Allow screenshots.
 //
 // 7-Eleven sets WindowManager FLAG_SECURE (0x2000) on the screens you most
 // want to capture: the rewards barcode (BarcodeHubFragment,
@@ -46,7 +46,6 @@ val allowScreenshotsPatch = bytecodePatch(
     name = "Allow screenshots (experimental)",
     description = "Experimental. Lets you screenshot and screen-record the rewards barcode, checkout QR, " +
         "Show & Go, and gift-card screens.",
-    default = false,
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

@@ -31,7 +31,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Bookclubs analytics & tracking",
     description = "Stops the app's analytics and ad-measurement services. Sign-in and push alerts still work.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

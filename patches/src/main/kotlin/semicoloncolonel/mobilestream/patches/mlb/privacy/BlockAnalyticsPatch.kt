@@ -6,7 +6,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitche
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MLB 26.21.0.49 — Block analytics & tracking (OPT-IN, default OFF).
+// MLB 26.21.0.49 — Block analytics & tracking.
 //
 // The app's SDKs send through URL.openConnection(), which is checked against
 // the shared blocklist, plus the SDKs' manifest kill switches. OkHttp is
@@ -22,7 +22,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block MLB analytics & tracking",
     description = "Stops the app's analytics and audience-measurement services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

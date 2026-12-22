@@ -18,7 +18,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block CNBC analytics & tracking",
     description = "Stops Adobe, Amplitude, AppsFlyer, CleverTap, comScore, Kochava, Nielsen, and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

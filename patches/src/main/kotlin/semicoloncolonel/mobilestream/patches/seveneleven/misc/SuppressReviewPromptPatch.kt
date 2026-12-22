@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.seveneleven.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Suppress the "rate this app" prompt (OPT-IN, default OFF).
+// Suppress the "rate this app" prompt.
 //
 // AppReviewPromptManager drives Google's in-app review flow. displayInAppReviewFlow()
 // shows it, and canShowReviewFlow() reports whether it is ready. The display
@@ -33,7 +33,6 @@ internal object CanShowReviewFlowFingerprint : Fingerprint(
 val suppressReviewPromptPatch = bytecodePatch(
     name = "Suppress rating prompt (experimental)",
     description = "Experimental. Stops the in-app \"rate this app\" prompt from appearing.",
-    default = false,
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

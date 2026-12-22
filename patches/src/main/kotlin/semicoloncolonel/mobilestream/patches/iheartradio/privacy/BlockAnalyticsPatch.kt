@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // iHeartRadio 10.68.0 is a native app that reports to comScore (audience
 // measurement, with libcomScore.so), Braze / Appboy (marketing events, content
@@ -35,7 +35,6 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block iHeartRadio analytics & tracking",
     description = "Stops comScore, Braze, Permutive, AppsFlyer, the Meta (Facebook) SDK, and Firebase Analytics.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

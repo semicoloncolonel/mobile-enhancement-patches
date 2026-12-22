@@ -73,7 +73,6 @@ val hideUpgradePromptsPatch = bytecodePatch(
     name = "Hide upgrade prompts (experimental)",
     description = "Hides the plan-upgrade pop-ups Paramount+ shows on the home screen at launch. " +
         "Experimental and not yet confirmed on a device.",
-    default = false,
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

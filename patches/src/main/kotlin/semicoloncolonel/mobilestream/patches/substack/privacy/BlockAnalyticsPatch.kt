@@ -29,7 +29,6 @@ private const val JOIN_CUSTOM_AUDIENCE = "joinCustomAudience"
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Substack analytics & tracking",
     description = "Stops Sentry, the Facebook SDK, AppsFlyer, and on-device ad retargeting.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

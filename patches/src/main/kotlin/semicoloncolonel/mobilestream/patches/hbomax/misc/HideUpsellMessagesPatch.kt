@@ -58,7 +58,6 @@ val hideUpsellMessagesPatch = bytecodePatch(
     name = "Hide upsell messages (experimental)",
     description = "Hides the HBO Max pop-up messages that advertise a plan upgrade or an add-on. " +
         "Experimental and not yet confirmed on a device.",
-    default = false,
 ) {
     category("Interface")
     compatibleWith(Constants.PHONE_COMPATIBILITY, Constants.STREAM_PHONE_COMPATIBILITY)

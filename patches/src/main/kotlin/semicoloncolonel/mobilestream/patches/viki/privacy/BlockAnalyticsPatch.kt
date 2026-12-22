@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 import semicoloncolonel.mobilestream.patches.viki.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block analytics & tracking (OPT-IN, default OFF).
+// Block analytics & tracking.
 //
 // Third-party SDKs in the 26.23.0 phone build and the hosts they send to:
 // Braze (marketing, braze.com / appboy.com), AppsFlyer (attribution,
@@ -28,7 +28,6 @@ import semicoloncolonel.mobilestream.patches.viki.shared.Constants
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block Viki analytics & tracking",
     description = "Stops the app's analytics, ad measurement, and marketing services.",
-    default = false,
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
