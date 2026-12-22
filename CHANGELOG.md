@@ -1,3 +1,10 @@
+# [1.4.0-dev.70](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.69...v1.4.0-dev.70) (2026-12-22)
+
+
+### Bug Fixes
+
+* testing Bookclubs 3.0.130 ([ac8a8cd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ac8a8cd9b5be3528c83d444c34c8dbbe7d625ff7))
+
 # [1.4.0-dev.69](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.68...v1.4.0-dev.69) (2026-12-22)
 
 

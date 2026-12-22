@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-22T07:46:52",
-  "description": "# [1.4.0-dev.69](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.68...v1.4.0-dev.69) (2026-12-22)\n\n\n### Bug Fixes\n\n* Let Branch open shared links when analytics are blocked ([a991b84](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a991b84278d85a0f23bf00e16bada183ba902a99))\n\n\n### Features\n\n* Add CARROT Weather patches (hide ads, block analytics) ([c71f3d0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c71f3d02a30bb0bf73f9d6d101f2d1aa6ead48f5))\n* Add Xbox analytics and tracking patch ([5f9be8b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5f9be8b100f5534261ed1852646439c199750cea))\n* Turn on low-risk privacy and interface patches by default ([4263b2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4263b2f599db045197add5426b63dfb9e2a1813f))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.69/patches-1.4.0-dev.69.mpp",
+  "created_at": "2026-12-22T09:44:23",
+  "description": "# [1.4.0-dev.70](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.69...v1.4.0-dev.70) (2026-12-22)\n\n\n### Bug Fixes\n\n* testing Bookclubs 3.0.130 ([ac8a8cd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ac8a8cd9b5be3528c83d444c34c8dbbe7d625ff7))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.70/patches-1.4.0-dev.70.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.69",
+  "version": "1.4.0-dev.70",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
