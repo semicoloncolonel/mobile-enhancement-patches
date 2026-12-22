@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-21T22:37:32",
-  "description": "# [1.4.0-dev.68](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.67...v1.4.0-dev.68) (2026-12-21)\n\n\n### Bug Fixes\n\n* testing DrawNames 1.81.37, PBS 5.28.0, Substack 3.19.1, The Home Depot 8.2.13 ([14f1a74](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/14f1a74dc0ec80d502e7c8d2b34a43f2c85e6b34))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.68/patches-1.4.0-dev.68.mpp",
+  "created_at": "2026-12-22T07:46:52",
+  "description": "# [1.4.0-dev.69](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.68...v1.4.0-dev.69) (2026-12-22)\n\n\n### Bug Fixes\n\n* Let Branch open shared links when analytics are blocked ([a991b84](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a991b84278d85a0f23bf00e16bada183ba902a99))\n\n\n### Features\n\n* Add CARROT Weather patches (hide ads, block analytics) ([c71f3d0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c71f3d02a30bb0bf73f9d6d101f2d1aa6ead48f5))\n* Add Xbox analytics and tracking patch ([5f9be8b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5f9be8b100f5534261ed1852646439c199750cea))\n* Turn on low-risk privacy and interface patches by default ([4263b2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4263b2f599db045197add5426b63dfb9e2a1813f))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.69/patches-1.4.0-dev.69.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.68",
+  "version": "1.4.0-dev.69",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

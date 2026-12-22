@@ -1,3 +1,17 @@
+# [1.4.0-dev.69](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.68...v1.4.0-dev.69) (2026-12-22)
+
+
+### Bug Fixes
+
+* Let Branch open shared links when analytics are blocked ([a991b84](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a991b84278d85a0f23bf00e16bada183ba902a99))
+
+
+### Features
+
+* Add CARROT Weather patches (hide ads, block analytics) ([c71f3d0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c71f3d02a30bb0bf73f9d6d101f2d1aa6ead48f5))
+* Add Xbox analytics and tracking patch ([5f9be8b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5f9be8b100f5534261ed1852646439c199750cea))
+* Turn on low-risk privacy and interface patches by default ([4263b2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4263b2f599db045197add5426b63dfb9e2a1813f))
+
 # [1.4.0-dev.68](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.67...v1.4.0-dev.68) (2026-12-21)
 
 
