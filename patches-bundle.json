@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-22T09:44:23",
-  "description": "# [1.4.0-dev.70](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.69...v1.4.0-dev.70) (2026-12-22)\n\n\n### Bug Fixes\n\n* testing Bookclubs 3.0.130 ([ac8a8cd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ac8a8cd9b5be3528c83d444c34c8dbbe7d625ff7))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.70/patches-1.4.0-dev.70.mpp",
+  "created_at": "2026-12-22T20:55:11",
+  "description": "# [1.4.0-dev.71](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.70...v1.4.0-dev.71) (2026-12-22)\n\n\n### Bug Fixes\n\n* testing CNA 4.5.3, DrawNames 1.81.38, SiriusXM 2612.3.0 ([75d7bef](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/75d7befee4dbf80a24034b76762819e07594a567))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.71/patches-1.4.0-dev.71.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.70",
+  "version": "1.4.0-dev.71",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

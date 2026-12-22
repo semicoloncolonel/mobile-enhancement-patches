@@ -1,3 +1,10 @@
+# [1.4.0-dev.71](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.70...v1.4.0-dev.71) (2026-12-22)
+
+
+### Bug Fixes
+
+* testing CNA 4.5.3, DrawNames 1.81.38, SiriusXM 2612.3.0 ([75d7bef](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/75d7befee4dbf80a24034b76762819e07594a567))
+
 # [1.4.0-dev.70](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.69...v1.4.0-dev.70) (2026-12-22)
 
 
