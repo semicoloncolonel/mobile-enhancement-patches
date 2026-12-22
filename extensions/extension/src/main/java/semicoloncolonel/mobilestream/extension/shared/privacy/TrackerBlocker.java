@@ -257,6 +257,13 @@ public final class TrackerBlocker {
             "p55abnw2pnsz0bo.icu",
             "1y69gy2mdzaltz1.icu",
             "gm38duxoihbmy5o.icu",
+            // Xbox (2612.1.1). Microsoft's own telemetry pipes. Xbox Live
+            // services (xboxlive.com), sign-in (login.live.com, XAL), and
+            // Sentry crash reporting are left alone.
+            "events.data.microsoft.com", // 1DS / OneCollector (mobile.events.data.microsoft.com, browser.events.data.microsoft.com)
+            "in.appcenter.ms", // App Center analytics ingest, not Distribute (install.appcenter.ms)
+            "dc.services.visualstudio.com", "dc-int.services.visualstudio.com", // Application Insights ingest
+            "applicationinsights.io", // Application Insights (breeze.aimon.applicationinsights.io)
     };
 
     /**
