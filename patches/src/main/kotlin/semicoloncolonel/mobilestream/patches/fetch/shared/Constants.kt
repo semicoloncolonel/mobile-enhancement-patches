@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.fetch.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -16,6 +15,6 @@ object Constants {
             "Install it from Google Play and patch it with \"Use installed app\".",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFFCB05,
-        targets = listOf(devTarget("4.73.0", versionCode = 158576)),
+        targets = listOf(AppTarget("4.73.0", versionCode = 158576)),
     )
 }
