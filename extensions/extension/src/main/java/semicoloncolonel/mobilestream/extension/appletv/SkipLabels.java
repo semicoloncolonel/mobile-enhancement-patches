@@ -9,7 +9,9 @@ import java.util.Locale;
  * that separates a recap from an intro, so the words have to be read. A label
  * that is only the word for "Skip" is a promo. A label with a word for skipping
  * and a word for a recap or an intro is that kind. Anything else, such as
- * "Skip Credits" or "Watch Recap", is left alone.
+ * "Skip Credits" or "Watch Recap", is left alone. French, Romanian, and
+ * Turkish use one word for opening and closing credits, so a label that also
+ * says it is the closing ones is not an intro.
  *
  * The promo and intro words come from Apple's own translations: the app's
  * ATVE.Player.SkipIntro, and TV.Button.Skip and SKIP_INTRO in the Apple TV app
@@ -60,6 +62,12 @@ final class SkipLabels {
             "ইন্ট্রো", "પરિચય", "ಪರಿಚಯ", "ഇൻട്രോ", "ଇଣ୍ଟ୍ରୋ", "ਜਾਣ-ਪਛਾਣ", "அறிமுக", "పరిచయ", "تعارف",
     };
 
+    /** Parts of a label that mean closing credits, which are not an intro. */
+    private static final String[] CLOSING = {
+            "de fin", "fin du", "finaux", "clôture", "credit", "crédit", "outro", "final", "sfârșit", "sfârşit",
+            "încheiere", "închidere", "kapanış", "bitiş", "son jeneri",
+    };
+
     private SkipLabels() {
     }
 
@@ -72,6 +80,7 @@ final class SkipLabels {
         }
         if (!containsAny(text, SKIPPING)) return NONE;
         if (containsAny(text, RECAPS)) return RECAP;
+        if (containsAny(text, CLOSING)) return NONE;
         return containsAny(text, INTROS) ? INTRO : NONE;
     }
 

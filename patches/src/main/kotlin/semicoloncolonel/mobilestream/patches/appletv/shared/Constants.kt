@@ -18,7 +18,9 @@ object Constants {
         targets = listOf(
             // No version code: predates the version code rule.
             AppTarget(version = "3.0.0"),
-            AppTarget("3.2.0", versionCode = 3020049),
+            // No version code: Apple ships 3.2.0 under more than one code, such
+            // as 3020049 and 3020050.
+            AppTarget(version = "3.2.0"),
         )
     )
 }
