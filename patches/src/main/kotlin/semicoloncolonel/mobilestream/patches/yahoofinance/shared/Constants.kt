@@ -12,6 +12,6 @@ object Constants {
         description = "The Yahoo Finance app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x6001D2,
-        targets = listOf(AppTarget("26.23.0", versionCode = 1360066084), AppTarget("26.24.0", versionCode = 1360086269), AppTarget("26.22.2", versionCode = 1360050404), devTarget("26.24.1", versionCode = 1360098594))
+        targets = listOf(AppTarget("26.23.0", versionCode = 1360066084), AppTarget("26.24.0", versionCode = 1360086269), AppTarget("26.22.2", versionCode = 1360050404), devTarget("26.24.1", versionCode = 1360098594), devTarget("26.25.1", versionCode = 1360107857))
     )
 }

@@ -18,6 +18,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.Constants
+import semicoloncolonel.mobilestream.patches.yahoofinance.shared.composablesByShape
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.methodByShape
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.offFlags
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFinished
@@ -97,7 +98,8 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // loads, v draws a large empty placeholder, and with the fetcher off the ad
 // never arrives. s with no ad view collapses the row to nothing, which is how
 // the app handles a missing ad. s now always runs with no ad view, and v calls
-// it instead of drawing the placeholder.
+// it instead of drawing the placeholder. They are w and x in 26.25.1, so both
+// are found by their signatures.
 //
 // With the ad gone, the 45dp spacer above "Your most actives" (the section
 // header after the ad, home/news/compose/j) left a wide empty band, so it is
@@ -118,6 +120,7 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // classes appear in the signatures below (any class directly in each).
 private const val FETCHER = "Lcom/oath/mobile/ads/sponsoredmoments/fetcher/"
 private const val AD_MODELS = "Lcom/oath/mobile/ads/sponsoredmoments/models/"
+private const val AD_UTILS = "Lcom/oath/mobile/ads/sponsoredmoments/utils/"
 private const val TABOOLA_ADAPTER = "Lcom/oath/mobile/ads/sponsoredmoments/adsServiceAdapter/taboola/"
 
 /** Whether [method]'s code has an instruction whose reference passes [test]. */
@@ -125,9 +128,12 @@ private fun Method.references(test: (Any) -> Boolean) = implementation?.instruct
     it is ReferenceInstruction && test(it.reference)
 } == true
 
-/** The Google Ad Manager request: it waits for AdRequestUtilsType.GAM_AD_REQUEST. */
+/**
+ * The Google Ad Manager request: it waits for AdRequestUtilsType.GAM_AD_REQUEST.
+ * R8 renames the enum in 26.25.1 (utils/d), so it is matched by its package.
+ */
 private fun Method.readsGamRequestType() = references {
-    it is FieldReference && it.name == "GAM_AD_REQUEST" && it.definingClass.endsWith("\$AdRequestUtilsType;")
+    it is FieldReference && it.name == "GAM_AD_REQUEST" && it.definingClass.startsWith(AD_UTILS)
 }
 
 /** The Taboola request: it calls the method that builds the Taboola ad request. */
@@ -195,7 +201,7 @@ private const val FUNCTION0 = "Lkotlin/jvm/functions/Function0;"
 private const val FUNCTION1 = "Lkotlin/jvm/functions/Function1;"
 
 private val STREAM_AD_ROW_PARAMETERS =
-    listOf(NEWS_MODEL, NEWS_MODEL, FUNCTION0, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER, "I")
+    listOf(NEWS_MODEL, NEWS_MODEL, FUNCTION0, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER)
 
 // The header's class is j in 26.24.0 and n in 26.24.1, so any class directly in
 // home/news/compose fits.
@@ -302,23 +308,19 @@ val skipAdsPatch = bytecodePatch(
             )
         }
 
-        listOf(
-            // The Home news list's stream ad row and card.
-            methodByShape(NEWS_COMPOSE, null, STREAM_AD_ROW_PARAMETERS, "V") { it.embedsAndroidView() },
-            methodByShape(NEWS_COMPOSE, null, STREAM_AD_ROW_PARAMETERS, "V") { !it.embedsAndroidView() },
-            // The Inception ad slots.
-            methodByShape(
-                INCEPTION_COMPOSE, "b",
-                listOf(INCEPTION_COMPOSE, INCEPTION, FUNCTION0, MODIFIER, COMPOSABLE_LAMBDA, COMPOSER, "I", "I"), "V",
-            ),
-            methodByShape(
-                INCEPTION_COMPOSE, null,
-                listOf(INCEPTION, FUNCTION1, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER, "I", "I"), "V",
-            ),
-            methodByShape(
-                INCEPTION_COMPOSE, null,
-                listOf(INCEPTION, FUNCTION1, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER, "I"), "V",
-            ),
+        // The Home news list's stream ad row and card. In 26.25.1 the small function
+        // between them takes a modifier too, so it matches as a third.
+        val streamAds = composablesByShape(NEWS_COMPOSE, STREAM_AD_ROW_PARAMETERS, 2..3)
+        if (streamAds.none { it.embedsAndroidView() }) throw PatchException("Stream ad card not found")
+
+        // The Inception ad slot, and its 300x250 and banner slots.
+        val inceptionAds = composablesByShape(
+            INCEPTION_COMPOSE, listOf(INCEPTION_COMPOSE, INCEPTION, FUNCTION0, MODIFIER, COMPOSABLE_LAMBDA, COMPOSER), 1..1,
+        ) + composablesByShape(
+            INCEPTION_COMPOSE, listOf(INCEPTION, FUNCTION1, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER), 2..2,
+        )
+
+        (streamAds + inceptionAds + listOf(
             // The Home pencil ad.
             methodByShape(PENCIL_AD, "a", listOf(FUNCTION1, FUNCTION0, FUNCTION0, HOME_AD, COMPOSER, "I"), "V"),
             methodByShape(
@@ -330,7 +332,7 @@ val skipAdsPatch = bytecodePatch(
                 listOf(NEWS_MODEL, FUNCTION0, FUNCTION0, FUNCTION0, MODIFIER, "Z", COMPOSER, "I", "I"), "V",
             ),
             methodByShape(NEWS_COMPOSE, null, listOf(COMPOSER, "I"), "V") { it.drawsAdPlaceholder() },
-        ).forEach { it.addInstructions(0, "return-void") }
+        )).forEach { it.addInstructions(0, "return-void") }
 
         // The quote page's ad modules: the top center ad module, and the pencil ad
         // module that SUMMARY_PENCIL_AD's class extends.
@@ -383,21 +385,21 @@ val skipAdsPatch = bytecodePatch(
         // The Sponsored Moments rows in the quote News tab collapse instead of
         // waiting for an ad.
         val placeholder = methodByShape(
-            "${FINANCE}stream/model/", "v",
+            "${FINANCE}stream/model/", null,
             listOf("Landroid/content/Context;", FRAME_LAYOUT, "Lkotlin/Pair;"), "V",
         )
         val showAd = mutableClassDefBy(placeholder.definingClass).methods.singleOrNull { method ->
-            method.name == "s" && method.returnType == "V" &&
+            method.returnType == "V" &&
                 method.parameterTypes.map { it.toString() }.let {
                     it.size == 2 && it[0] == FRAME_LAYOUT && SM_UI.fitsDirectly(it[1])
                 }
-        } ?: throw PatchException("Sponsored Moments stream row: s not found")
+        } ?: throw PatchException("Sponsored Moments stream row: ad view method not found")
         showAd.addInstructions(0, "const/4 p2, 0x0")
         placeholder.addInstructions(
             0,
             """
                 const/4 v0, 0x0
-                invoke-virtual { p0, p2, v0 }, ${showAd.definingClass}->s($FRAME_LAYOUT${showAd.parameterTypes[1]})V
+                invoke-virtual { p0, p2, v0 }, ${showAd.definingClass}->${showAd.name}($FRAME_LAYOUT${showAd.parameterTypes[1]})V
                 return-void
             """,
         )

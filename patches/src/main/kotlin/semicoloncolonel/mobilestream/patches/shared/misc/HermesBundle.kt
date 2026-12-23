@@ -30,7 +30,8 @@ internal class HermesBundle(private val bytes: ByteArray) {
 
     private class Function(val offset: Int, val size: Int, val frameSize: Int, val name: String)
 
-    private val version: Int
+    /** The bundle's bytecode version, for patches whose opcodes differ between app versions. */
+    val version: Int
     private var stringCountField = 0
     private var stringTableAt = 0
     private var overflowTableAt = 0
@@ -137,6 +138,12 @@ internal class HermesBundle(private val bytes: ByteArray) {
         }
         return matches.single()
     }
+
+    /** Whether the bundle's string table has [text]. */
+    fun hasString(text: String): Boolean = (0 until stringCountField).any { stringAt(it) == text }
+
+    /** Whether the bundle has a function named [name], for one that only some app versions have. */
+    fun hasFunction(name: String): Boolean = functions.any { it.name == name }
 
     /**
      * Like [returnAtStart], for a name several functions share: only the

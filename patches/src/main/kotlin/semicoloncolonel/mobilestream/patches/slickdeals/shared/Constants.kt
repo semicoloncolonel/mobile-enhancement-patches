@@ -12,6 +12,6 @@ object Constants {
         description = "The Slickdeals deals community app.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1A6EBF,
-        targets = listOf(AppTarget("6.36.0", versionCode = 1591), AppTarget("6.37.0", versionCode = 1592), AppTarget("6.37.1", versionCode = 1594), devTarget("6.38.0", versionCode = 1598))
+        targets = listOf(AppTarget("6.36.0", versionCode = 1591), AppTarget("6.37.0", versionCode = 1592), AppTarget("6.37.1", versionCode = 1594), devTarget("6.38.0", versionCode = 1598), devTarget("6.39.0", versionCode = 1599))
     )
 }
