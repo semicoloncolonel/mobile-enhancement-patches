@@ -1,3 +1,10 @@
+# [1.4.0-dev.74](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.73...v1.4.0-dev.74) (2026-12-23)
+
+
+### Bug Fixes
+
+* testing ABC News 8.103.0, Lowe's 26.12.4 ([a241278](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a241278ee5cb5101d509cdea833bacff6a808c15))
+
 # [1.4.0-dev.73](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.72...v1.4.0-dev.73) (2026-12-23)
 
 
