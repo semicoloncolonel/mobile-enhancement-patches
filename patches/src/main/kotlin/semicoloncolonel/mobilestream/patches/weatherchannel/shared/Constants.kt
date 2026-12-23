@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.weatherchannel.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -14,8 +13,8 @@ object Constants {
         appIconColor = 0x1D4ED8,
         targets = listOf(
             AppTarget("16.31.0", versionCode = 1080016320),
-            devTarget("16.32.0", versionCode = 1080016452),
-            devTarget("16.33.0", versionCode = 1080016506),
+            AppTarget("16.32.0", versionCode = 1080016452),
+            AppTarget("16.33.0", versionCode = 1080016506),
         )
     )
 }

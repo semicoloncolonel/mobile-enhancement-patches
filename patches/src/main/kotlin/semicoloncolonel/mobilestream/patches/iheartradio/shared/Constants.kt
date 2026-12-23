@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.iheartradio.shared
 
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -13,7 +13,7 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0xC6002B,
         targets = listOf(
-            devTarget("10.68.0", versionCode = 710680002),
+            AppTarget("10.68.0", versionCode = 710680002),
         )
     )
 }

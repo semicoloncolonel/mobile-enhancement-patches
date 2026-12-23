@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.siriusxm.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -17,7 +16,7 @@ object Constants {
         // phone build, since the Android TV build shares its version name.
         targets = listOf(
             AppTarget("2611.2.1", 1726111300),
-            devTarget("2612.3.0", versionCode = 1726121000),
+            AppTarget("2612.3.0", versionCode = 1726121000),
             // No version code: predates the version code rule.
             AppTarget("2610.4.0"),
         ),

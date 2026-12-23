@@ -525,17 +525,23 @@ public final class PriceHistory {
         return rows;
     }
 
-    /** Keeps at most 128 histories, removing the ones seen longest ago. Favorites stay. */
+    /** Keeps at most 128 histories that are not favorites, removing the ones seen longest ago. */
     private static void trim(Context c, String keep) {
-        List<String> keys = keys(c);
-        if (keys.size() <= MAX_HISTORIES) return;
         SharedPreferences meta = meta(c);
-        for (int i = keys.size() - 1; i >= 0 && keys.size() > MAX_HISTORIES; i--) {
-            String key = keys.get(i);
-            if (key.equals(keep) || meta.getBoolean(key + "_favorite", false)) continue;
-            remove(c, key);
-            keys.remove(i);
+        List<String> others = new ArrayList<>();
+        for (String key : keys(c)) {
+            if (!meta.getBoolean(key + "_favorite", false)) others.add(key);
         }
+        for (String key : excess(others, keep)) remove(c, key);
+    }
+
+    /** The histories over the limit, from a list sorted by most recently seen. Never the one to keep. */
+    static List<String> excess(List<String> others, String keep) {
+        List<String> excess = new ArrayList<>();
+        for (int i = others.size() - 1; i >= 0 && others.size() - excess.size() > MAX_HISTORIES; i--) {
+            if (!others.get(i).equals(keep)) excess.add(others.get(i));
+        }
+        return excess;
     }
 
     static void remove(Context c, String key) {

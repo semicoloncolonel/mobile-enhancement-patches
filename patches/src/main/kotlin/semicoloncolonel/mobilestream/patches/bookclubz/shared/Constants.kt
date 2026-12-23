@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.bookclubz.shared
 
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -14,8 +14,8 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x023C69,
         targets = listOf(
-            devTarget("3.0.129", versionCode = 314),
-            devTarget("3.0.130", versionCode = 315),
+            AppTarget("3.0.129", versionCode = 314),
+            AppTarget("3.0.130", versionCode = 315),
         ),
     )
 }

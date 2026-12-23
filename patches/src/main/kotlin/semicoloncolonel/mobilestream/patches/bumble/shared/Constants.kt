@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.bumble.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -21,7 +20,7 @@ object Constants {
             AppTarget("5.495.0"),
             // No version code: Bumble ships one version under more than one code,
             // such as 4158 and 4159 (Android 12L and later) for 5.495.0.
-            devTarget("5.496.0"),
+            AppTarget("5.496.0"),
         )
     )
 
