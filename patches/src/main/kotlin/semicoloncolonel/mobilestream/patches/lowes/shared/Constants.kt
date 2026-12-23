@@ -18,6 +18,7 @@ object Constants {
             AppTarget("26.10.7"),
             AppTarget("26.10.8", versionCode = 1438),
             devTarget("26.11.3", versionCode = 1456),
+            devTarget("26.12.4", versionCode = 1480),
         )
     )
 }
