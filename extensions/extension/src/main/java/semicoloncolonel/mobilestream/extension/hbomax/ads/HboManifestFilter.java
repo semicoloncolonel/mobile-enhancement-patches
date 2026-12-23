@@ -70,9 +70,6 @@ public final class HboManifestFilter implements Runnable {
     private static final int FILTER = 1;
     private static final int PASS_THROUGH = 2;
 
-    private static final Pattern PERIOD =
-            Pattern.compile("<Period\\b[^>]*>.*?</Period>", Pattern.DOTALL);
-    private static final Pattern PERIOD_OPEN = Pattern.compile("<Period\\b[^>]*>");
     private static final Pattern ISO_DURATION = Pattern.compile(
             "^P(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:([0-9.]+)S)?)?$");
     private static final Pattern UUID = Pattern.compile(
@@ -446,21 +443,21 @@ public final class HboManifestFilter implements Runnable {
         List<int[]> spans = new ArrayList<int[]>();
         List<Double> durations = new ArrayList<Double>();
         List<Integer> langCounts = new ArrayList<Integer>();
-        Matcher pm = PERIOD.matcher(xml);
-        while (pm.find()) {
-            spans.add(new int[] {pm.start(), pm.end()});
-            Matcher open = PERIOD_OPEN.matcher(pm.group());
-            if (!open.find()) {
+        for (int[] span = ManifestTags.period(xml, 0); span != null; span = ManifestTags.period(xml, span[1])) {
+            spans.add(span);
+            String period = xml.substring(span[0], span[1]);
+            int[] open = ManifestTags.open(period, "Period", 0);
+            if (open == null) {
                 why[0] = "unparsable period";
                 return null;
             }
-            double d = attrDuration(open.group(), "duration");
+            double d = attrDuration(period.substring(open[0], open[1]), "duration");
             if (d < 0) {
                 why[0] = "period without duration";
                 return null;
             }
             durations.add(d);
-            langCounts.add(langs(pm.group()).size());
+            langCounts.add(langs(period).size());
         }
         if (spans.isEmpty()) {
             why[0] = "no periods";
@@ -635,9 +632,13 @@ public final class HboManifestFilter implements Runnable {
 
     private static List<String> langs(String period) {
         List<String> out = new ArrayList<String>();
-        Matcher m = Pattern.compile("<AdaptationSet\\b[^>]*contentType=\"audio\"[^>]*>").matcher(period);
-        while (m.find() && out.size() < 24) {
-            Matcher l = Pattern.compile("\\slang=\"([^\"]*)\"").matcher(m.group());
+        for (int[] set = ManifestTags.open(period, "AdaptationSet", 0); set != null && out.size() < 24;
+                set = ManifestTags.open(period, "AdaptationSet", set[1])) {
+            String tag = period.substring(set[0], set[1]);
+            if (!tag.contains("contentType=\"audio\"")) {
+                continue;
+            }
+            Matcher l = Pattern.compile("\\slang=\"([^\"]*)\"").matcher(tag);
             out.add(l.find() ? l.group(1) : "?");
         }
         return out;
@@ -648,10 +649,10 @@ public final class HboManifestFilter implements Runnable {
         StringBuilder sb = new StringBuilder();
         int sets = 0;
         List<String> ids = new ArrayList<String>();
-        Matcher m = Pattern.compile("<AdaptationSet\\b[^>]*>").matcher(period);
-        while (m.find()) {
+        for (int[] set = ManifestTags.open(period, "AdaptationSet", 0); set != null;
+                set = ManifestTags.open(period, "AdaptationSet", set[1])) {
             sets++;
-            Matcher id = Pattern.compile("\\sid=\"([^\"]*)\"").matcher(m.group());
+            Matcher id = Pattern.compile("\\sid=\"([^\"]*)\"").matcher(period.substring(set[0], set[1]));
             if (id.find() && ids.size() < 8) {
                 ids.add(id.group(1));
             }
@@ -661,9 +662,9 @@ public final class HboManifestFilter implements Runnable {
         if (media.find()) {
             sb.append(" media=").append(mask(media.group(1)));
         }
-        Matcher base = Pattern.compile("<BaseURL[^>]*>([^<]*)</BaseURL>").matcher(period);
-        if (base.find()) {
-            sb.append(" base=").append(mask(base.group(1)));
+        String base = ManifestTags.baseUrl(period);
+        if (base != null) {
+            sb.append(" base=").append(mask(base));
         }
         return sb.toString();
     }
@@ -677,11 +678,11 @@ public final class HboManifestFilter implements Runnable {
     }
 
     private static String withStart(String period, double startSeconds) {
-        Matcher open = PERIOD_OPEN.matcher(period);
-        if (!open.find()) {
+        int[] open = ManifestTags.open(period, "Period", 0);
+        if (open == null) {
             return period;
         }
-        String tag = open.group();
+        String tag = period.substring(open[0], open[1]);
         String newTag;
         if (tag.matches("(?s).*\\sstart=\"[^\"]*\".*")) {
             newTag = tag.replaceFirst("(\\sstart=\")[^\"]*(\")",
@@ -715,11 +716,12 @@ public final class HboManifestFilter implements Runnable {
             return null;
         }
         List<Double> list = new ArrayList<Double>();
-        Matcher m = PERIOD_OPEN.matcher(xml);
-        while (m.find()) {
-            double d = attrDuration(m.group(), "duration");
+        for (int[] open = ManifestTags.open(xml, "Period", 0); open != null;
+                open = ManifestTags.open(xml, "Period", open[1])) {
+            String tag = xml.substring(open[0], open[1]);
+            double d = attrDuration(tag, "duration");
             if (d < 0) {
-                Log.i(TAG, "fallback period without duration: " + m.group());
+                Log.i(TAG, "fallback period without duration: " + tag);
                 return null;
             }
             list.add(d);
