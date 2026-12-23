@@ -13,7 +13,7 @@ object Constants {
         appIconColor = 0xCC0000,
         targets = listOf(
             // No version code: predates the version code rule.
-            AppTarget(version = "26.11.30", isExperimental = true),
+            AppTarget(version = "26.11.30"),
             AppTarget("26.11.31", versionCode = 2611311),
             AppTarget("26.11.50", versionCode = 2611503),
             AppTarget("26.12.20", versionCode = 2612201),

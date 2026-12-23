@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.instabridge.shared
 
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 // Instabridge (com.instabridge.android). Wi-Fi hotspot map and eSIM app.
 //
@@ -28,7 +28,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x00C853,
         targets = listOf(
-            AppTarget(version = "26.12.7", versionCode = 101910),
+            devTarget("26.12.7", versionCode = 101910),
         ),
     )
 }
