@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T23:24:14",
-  "description": "## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)\n\n\n### Bug Fixes\n\n* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([2c1a19a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c1a19af3d336d9904f931bde1f285a7665fb3a0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.2/patches-1.4.2.mpp",
+  "created_at": "2026-12-23T23:29:15",
+  "description": "# [1.5.0-dev.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.5.0-dev.1) (2026-12-23)\n\n\n### Bug Fixes\n\n* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([a36a520](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a36a520a5f5e8e1a5ca642875acc0870371b396e))\n\n\n### Features\n\n* Add Instabridge for root mounts, with ad and analytics patches ([4cba32c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4cba32c29fd7e80e5f037e8e515029f8f3649991))\n* **release:** Begin the 1.5.0 dev line ([e2f833c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e2f833c1c360a0c59f2f1f8c5d94edf491063caf))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.1/patches-1.5.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.4.2",
+  "version": "1.5.0-dev.1",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

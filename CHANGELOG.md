@@ -1,3 +1,16 @@
+# [1.5.0-dev.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.5.0-dev.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([a36a520](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a36a520a5f5e8e1a5ca642875acc0870371b396e))
+
+
+### Features
+
+* Add Instabridge for root mounts, with ad and analytics patches ([4cba32c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4cba32c29fd7e80e5f037e8e515029f8f3649991))
+* **release:** Begin the 1.5.0 dev line ([e2f833c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e2f833c1c360a0c59f2f1f8c5d94edf491063caf))
+
 ## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)
 
 
