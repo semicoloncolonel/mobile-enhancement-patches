@@ -1,3 +1,10 @@
+# [1.4.0-dev.73](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.72...v1.4.0-dev.73) (2026-12-23)
+
+
+### Bug Fixes
+
+* testing GoWish 9.3.12 ([7cec02e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7cec02ebf1f605a14b1a598ba69cc4217b74ec07))
+
 # [1.4.0-dev.72](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.71...v1.4.0-dev.72) (2026-12-23)
 
 

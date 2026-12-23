@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T01:06:40",
-  "description": "# [1.4.0-dev.72](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.71...v1.4.0-dev.72) (2026-12-23)\n\n\n### Bug Fixes\n\n* testing Prime Video 3.0.485.4147 ([ef209dc](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ef209dcadebda1423da8f91d031de000dc8d9a89))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.72/patches-1.4.0-dev.72.mpp",
+  "created_at": "2026-12-23T09:22:25",
+  "description": "# [1.4.0-dev.73](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.72...v1.4.0-dev.73) (2026-12-23)\n\n\n### Bug Fixes\n\n* testing GoWish 9.3.12 ([7cec02e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7cec02ebf1f605a14b1a598ba69cc4217b74ec07))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.73/patches-1.4.0-dev.73.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.72",
+  "version": "1.4.0-dev.73",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
