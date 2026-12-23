@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0...v1.4.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* Mark every app version in the stable release as stable ([4e17524](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4e175240647bca4895c789410f87332f05a25347))
+
 # [1.4.0](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.3.1...v1.4.0) (2026-12-23)
 
 This release adds 10 apps, for 125 in total. It also turns on the privacy patches by default in most apps, adds quality patches to four streaming apps, and updates 63 apps to newer versions.
