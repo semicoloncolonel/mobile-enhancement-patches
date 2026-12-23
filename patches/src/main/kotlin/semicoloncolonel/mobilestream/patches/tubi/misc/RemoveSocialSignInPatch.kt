@@ -13,17 +13,30 @@ import semicoloncolonel.mobilestream.patches.tubi.shared.Constants
 // test tag literal is stable. Tubi 10.49.1 added a button style enum (from
 // AuthPrimaryButton.kt) after the Boolean, so the parameter list is matched
 // by its stable start and end, with or without that one extra parameter.
+// Tubi 10.50.1 moved the button into its own composable, which that one and the
+// sign-up screen both call, and which takes (enabled, onClick, modifier,
+// loading, style, onShown). Either shape matches, so the one with the test tag
+// is always the one that is removed.
+private val BUTTON_START = listOf(
+    "Landroidx/compose/ui/Modifier;",
+    "Lkotlin/jvm/functions/Function1;",
+    "Z",
+)
+private val SPLIT_BUTTON_START = listOf(
+    "Z",
+    "Lkotlin/jvm/functions/Function0;",
+    "Landroidx/compose/ui/Modifier;",
+    "Z",
+)
+
 internal object GoogleSignInButtonFingerprint : Fingerprint(
     returnType = "V",
     strings = listOf("google_sign_in_button"),
     custom = { method, _ ->
         val types = method.parameterTypes.map { it.toString() }
-        (types.size == 7 || types.size == 8) &&
-            types.take(3) == listOf(
-                "Landroidx/compose/ui/Modifier;",
-                "Lkotlin/jvm/functions/Function1;",
-                "Z",
-            ) &&
+        val start = ((types.size == 7 || types.size == 8) && types.take(3) == BUTTON_START) ||
+            (types.size == 9 && types.take(4) == SPLIT_BUTTON_START)
+        start &&
             types.takeLast(4) == listOf(
                 "Lkotlin/jvm/functions/Function0;",
                 "Landroidx/compose/runtime/Composer;",

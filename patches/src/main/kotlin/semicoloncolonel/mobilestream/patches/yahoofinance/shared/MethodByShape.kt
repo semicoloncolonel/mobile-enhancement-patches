@@ -52,3 +52,35 @@ internal fun BytecodePatchContext.methodByShape(
         method.name == found && method.returnType == returns && method.parameterTypes.map { it.toString() } == types
     }
 }
+
+/**
+ * Every method in a class directly in [packageName] whose parameters fit [parameters], followed by
+ * any number of ints. A composable ends with one int per 10 parameters and one more when it has
+ * default values, so that count changes between releases while the rest of its signature stays.
+ */
+internal fun BytecodePatchContext.composablesByShape(
+    packageName: String,
+    parameters: List<String>,
+    count: IntRange,
+): List<MutableMethod> {
+    val matches = mutableListOf<Pair<String, Method>>()
+    classDefForEach { classDef ->
+        if (!packageName.fits(classDef.type)) return@classDefForEach
+        classDef.methods.forEach { method ->
+            val types = method.parameterTypes.map { it.toString() }
+            if (method.returnType == "V" && types.size > parameters.size &&
+                parameters.zip(types).all { (expected, type) -> expected.fits(type) } &&
+                types.drop(parameters.size).all { it == "I" }
+            ) {
+                matches += classDef.type to method
+            }
+        }
+    }
+    if (matches.size !in count) throw PatchException("$packageName: expected $count composables, found ${matches.size}")
+    return matches.map { (type, match) ->
+        val types = match.parameterTypes.map { it.toString() }
+        mutableClassDefBy(type).methods.first { method ->
+            method.name == match.name && method.returnType == "V" && method.parameterTypes.map { it.toString() } == types
+        }
+    }
+}
