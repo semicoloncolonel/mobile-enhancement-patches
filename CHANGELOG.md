@@ -1,3 +1,10 @@
+# [1.4.0-dev.75](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.74...v1.4.0-dev.75) (2026-12-23)
+
+
+### Bug Fixes
+
+* Support the current versions of 16 apps, and skip Apple TV intros in more languages ([3a87648](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/3a8764895d9b49c2ef84a9d974224b72933c049f))
+
 # [1.4.0-dev.74](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.73...v1.4.0-dev.74) (2026-12-23)
 
 
