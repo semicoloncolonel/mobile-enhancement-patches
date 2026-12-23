@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([2c1a19a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c1a19af3d336d9904f931bde1f285a7665fb3a0))
+
 ## [1.4.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0...v1.4.1) (2026-12-23)
 
 

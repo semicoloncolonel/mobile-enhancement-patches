@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T23:20:27",
-  "description": "## [1.4.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0...v1.4.1) (2026-12-23)\n\n\n### Bug Fixes\n\n* Mark every app version in the stable release as stable ([4e17524](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4e175240647bca4895c789410f87332f05a25347))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.1/patches-1.4.1.mpp",
+  "created_at": "2026-12-23T23:24:14",
+  "description": "## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)\n\n\n### Bug Fixes\n\n* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([2c1a19a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c1a19af3d336d9904f931bde1f285a7665fb3a0))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.2/patches-1.4.2.mpp",
   "signature_download_url": "",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
