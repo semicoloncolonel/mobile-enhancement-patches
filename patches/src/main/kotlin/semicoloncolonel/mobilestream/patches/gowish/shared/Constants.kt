@@ -19,12 +19,12 @@ object Constants {
         // install.
         targets = listOf(
             // No version code: predates the version code rule.
-            AppTarget("9.3.8", isExperimental = true),
+            AppTarget("9.3.8"),
             devTarget("9.3.9", versionCode = 1796656646),
             devTarget("9.3.10", versionCode = 1796737955),
             devTarget("9.3.11", versionCode = 1796908658),
             // No version code: predates the version code rule.
-            AppTarget("9.3.7", isExperimental = true),
+            AppTarget("9.3.7"),
         ),
     )
 }

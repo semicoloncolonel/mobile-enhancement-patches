@@ -14,6 +14,6 @@ object Constants {
             "\"Use installed app\", or the full .apkm, not a single .apk.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x00AC4C,
-        targets = listOf(AppTarget("5.25.0-1326", versionCode = 52501326, isExperimental = true), devTarget("5.26.0-1348", versionCode = 52601348)),
+        targets = listOf(AppTarget("5.25.0-1326", versionCode = 52501326), devTarget("5.26.0-1348", versionCode = 52601348)),
     )
 }
