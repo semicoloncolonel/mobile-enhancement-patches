@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.bookclubz.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -16,6 +17,7 @@ object Constants {
         targets = listOf(
             AppTarget("3.0.129", versionCode = 314),
             AppTarget("3.0.130", versionCode = 315),
+            devTarget("3.0.131", versionCode = 317),
         ),
     )
 }
