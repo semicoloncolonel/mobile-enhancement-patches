@@ -1,3 +1,10 @@
+# [1.5.0-dev.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* testing ESPN 8.32.2 ([36aeb9b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/36aeb9b57d9c443ad522d5256c588663f02929d2))
+
 # [1.5.0-dev.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-24)
 
 
