@@ -1,3 +1,10 @@
+# [1.5.0-dev.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* testing Bookclubs 3.0.131, CVS 26.12.23, DrawNames 1.81.39, NewsBreak 26.52.0, Walmart 26.49.1 ([bbc9fda](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/bbc9fda5669b492683e68ac5cd471ea6fa7b22b6))
+
 # [1.5.0-dev.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-24)
 
 
