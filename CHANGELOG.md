@@ -1,3 +1,10 @@
+# [1.5.0-dev.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* testing The Athletic 13.164.0 ([c64c67f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c64c67fc8828b7aaf9b305d6c7adeefba17508b5))
+
 # [1.5.0-dev.1](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.5.0-dev.1) (2026-12-23)
 
 
