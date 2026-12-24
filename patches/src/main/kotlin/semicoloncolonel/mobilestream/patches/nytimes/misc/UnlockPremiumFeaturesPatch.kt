@@ -15,6 +15,11 @@ import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 // No return-type or parameter constraints. Matches any method whose name is
 // isEntitledForNews or isSubscribedForNews, or that references either string.
 // UNLOCK_COMPATIBILITY has no version targets.
+//
+// 12.5.0 (12475761): the entitlement methods are R8-renamed. The strings
+// isEntitledForNews / isSubscribedForNews appear only in a toString inside a
+// dev-settings class, not in the decision method. This fingerprint does not
+// match that build. The paywall remains server- and meter-gated.
 
 internal object IsEntitledForNewsFingerprint : Fingerprint(
     custom = { method, _ ->
