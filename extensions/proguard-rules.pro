@@ -565,3 +565,12 @@
 # Disney+ — "Force highest quality". reshape is called only from injected
 # smali in the GlobalNav constructor via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.disney.misc.DisneyPhoneNav { public static *; }
+
+# Disney+ — "Choose launch video". Called only from injected smali via invoke-static. fileName is
+# overwritten by the patch, so R8 must not fold its constant answer.
+-keep class semicoloncolonel.mobilestream.extension.disney.misc.DisneyLaunchVideo {
+    public static java.lang.String fileName();
+    public static java.util.List schedule(java.util.List);
+    public static java.util.List addresses(java.lang.Enum);
+    public static boolean isReady();
+}
