@@ -1,3 +1,10 @@
+# [1.5.0-dev.5](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.4...v1.5.0-dev.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* testing NYTimes 12.5.0 ([76b5afd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/76b5afd101d9d4dcad94f5db90457a5e2805865e))
+
 # [1.5.0-dev.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-24)
 
 

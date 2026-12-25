@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-24T20:36:53",
-  "description": "# [1.5.0-dev.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.3...v1.5.0-dev.4) (2026-12-24)\n\n\n### Bug Fixes\n\n* testing Bookclubs 3.0.131, CVS 26.12.23, DrawNames 1.81.39, NewsBreak 26.52.0, Walmart 26.49.1 ([bbc9fda](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/bbc9fda5669b492683e68ac5cd471ea6fa7b22b6))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.4/patches-1.5.0-dev.4.mpp",
+  "created_at": "2026-12-25T00:24:15",
+  "description": "# [1.5.0-dev.5](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.4...v1.5.0-dev.5) (2026-12-25)\n\n\n### Bug Fixes\n\n* testing NYTimes 12.5.0 ([76b5afd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/76b5afd101d9d4dcad94f5db90457a5e2805865e))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.5/patches-1.5.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.4",
+  "version": "1.5.0-dev.5",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
