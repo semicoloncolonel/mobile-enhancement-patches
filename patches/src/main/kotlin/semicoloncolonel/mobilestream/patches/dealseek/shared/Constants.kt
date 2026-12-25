@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.dealseek.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.AppTarget
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -18,6 +19,7 @@ object Constants {
             AppTarget("1.67.0", versionCode = 523),
             AppTarget("1.68.6", versionCode = 525),
             AppTarget("1.69.1", versionCode = 527),
+            devTarget("1.70.13", versionCode = 531),
             // No version code: predates the version code rule.
             AppTarget("1.64.0"),
         )
