@@ -21,7 +21,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 // is the decision the renamed callers use. Forcing it true unlocks every
 // entitlement check (news, cooking, games, athletic).
 //
-// Meter backup: MeterServiceResponse.getGranted / getHitPaywall are forced so
+// Meter backup (living): MeterServiceResponse.getGranted / getHitPaywall are forced so
 // the client treats the meter response as allowed even if the entitlement
 // force misses. The server still counts the view; this only changes the
 // client decision.
