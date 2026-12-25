@@ -405,6 +405,8 @@ These patches are off by default. Hide device identifiers works on any app, so i
 
 **Remove bottom tabs** (Netflix) removes the Clips tab, the Games tab, or both from the bar at the bottom of the screen. Its options choose which.
 
+**Change theme (experimental)** (Disney+, off by default) changes the app's colors to another of the themes built into Disney+. Its option chooses **Navy**, **Bright blue**, **Black and teal**, or **Near black**, which needs version 26.22.0 or later. Kids profiles, and profiles that Disney+ gives a theme of its own, keep their colors. The Live page and some buttons and pop-ups keep the original colors. Confirmed on a phone with 26.22.0 only.
+
 **Dark mode** (Checkout 51, CNBC, DealSeek, RetailMeNot) lets Android darken the app while the phone is in dark mode. These apps have only a light theme, so Android picks the dark colors itself, and photos and videos keep their own colors.
 
 **Save content for offline use** (FEMA) keeps the Prepare guides, disaster declarations, FAQ, and the images you have viewed readable without a connection. Long-press the app icon for **Save all**, which downloads every guide in English and Spanish (about 150 MB), or **Refresh**, which updates the saved pages. Saved content is replaced only after the new copy downloads completely.
