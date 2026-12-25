@@ -1,3 +1,10 @@
+# [1.5.0-dev.7](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.6...v1.5.0-dev.7) (2026-12-25)
+
+
+### Bug Fixes
+
+* testing Medscape 13.6.0.17734323, Substack 3.19.2 ([0fbca08](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0fbca0890cb3bc15d551242b118241acf5a3f931))
+
 # [1.5.0-dev.6](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.5...v1.5.0-dev.6) (2026-12-25)
 
 
