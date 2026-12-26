@@ -1,3 +1,10 @@
+# [1.5.0-dev.12](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.11...v1.5.0-dev.12) (2026-12-26)
+
+
+### Bug Fixes
+
+* testing Al Jazeera 12.5.1 ([e3eb51d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e3eb51db35021a739b725a6b70c947d1f9a8c066))
+
 # [1.5.0-dev.11](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.10...v1.5.0-dev.11) (2026-12-26)
 
 
