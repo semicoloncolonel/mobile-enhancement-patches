@@ -1,9 +1,15 @@
 ## [1.4.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.3...v1.4.4) (2026-12-26)
 
+### MicroG 8 support
 
-### Bug Fixes
+MicroG 8 has a new package name, so apps patched with GmsCore support reported that it was not installed and closed. This release fixes that in every app with GmsCore support, including YouTube TV, Moviebase, and The Athletic.
 
-* Support MicroG 8 in every app that signs in through GmsCore ([c93ed6d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c93ed6deabc24c870c66929f88e90c3ea9a05552))
+**Before you patch again:**
+
+- GmsCore support now uses MicroG 8 or newer. Install [MicroG 8](https://github.com/MorpheApp/MicroG-RE/releases/latest) first.
+- To keep using MicroG 7 or ReVanced GmsCore, change the **MicroG version** option of GmsCore support when you patch.
+- Patch each of your apps that uses GmsCore support again. Keep MicroG 7 installed until you have patched all of them.
+- Some apps may ask you to sign in again.
 
 ## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)
 
