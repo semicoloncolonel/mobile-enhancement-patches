@@ -19,7 +19,8 @@ import semicoloncolonel.mobilestream.patches.shared.misc.HermesBundle
 //   USHomeTopBar   the home screen's top row is [search box, points pill]
 //                  in r4. The pill's store, PutOwnByIndex (0x44) r4 r5 1,
 //                  becomes two LoadConstUndefined (0x76) of r5, so only the
-//                  search box is drawn.
+//                  search box is drawn. 3.1.11 draws the pill in its own
+//                  component, HomePoints, which now renders nothing.
 //   EarnedPoints   the points card on the Me screen ("100 more pts to unlock
 //                  next reward", View points), which now renders nothing.
 //
@@ -37,13 +38,17 @@ private val hideRewardsInBundlePatch = rawResourcePatch {
     execute {
         val file = get(HERMES_BUNDLE)
         val bundle = HermesBundle(file.readBytes())
-        bundle.replaceInstructions(
-            "USHomeTopBar",
-            listOf("pointsButtonContainer", "Earn"),
-            forVersion = 96,
-            find = byteArrayOf(PUT_OWN_BY_INDEX.toByte(), 4, 5, 1),
-            replace = byteArrayOf(LOAD_CONST_UNDEFINED.toByte(), 5, LOAD_CONST_UNDEFINED.toByte(), 5),
-        )
+        if (bundle.hasFunction("USHomeTopBar")) {
+            bundle.replaceInstructions(
+                "USHomeTopBar",
+                listOf("pointsButtonContainer", "Earn"),
+                forVersion = 96,
+                find = byteArrayOf(PUT_OWN_BY_INDEX.toByte(), 4, 5, 1),
+                replace = byteArrayOf(LOAD_CONST_UNDEFINED.toByte(), 5, LOAD_CONST_UNDEFINED.toByte(), 5),
+            )
+        } else {
+            bundle.returnAtStart("HomePoints", HermesBundle.Value.NULL)
+        }
         bundle.returnAtStart("EarnedPoints", HermesBundle.Value.NULL)
         file.writeBytes(bundle.toByteArray())
     }

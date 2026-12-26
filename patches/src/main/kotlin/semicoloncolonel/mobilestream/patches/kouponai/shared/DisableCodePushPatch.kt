@@ -1,10 +1,15 @@
 package semicoloncolonel.mobilestream.patches.kouponai.shared
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -31,6 +36,15 @@ internal object CurrentPackageBundlePathFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
 )
 
+// 3.1.11 renames the CodePush classes, and the method above is part of the one
+// that chooses the bundle file. That method asks for the downloaded package's
+// folder first, and uses the APK's bundle when there is none.
+internal object BundleFileFingerprint : Fingerprint(
+    parameters = listOf("Ljava/lang/String;"),
+    returnType = "Ljava/lang/String;",
+    strings = listOf("assets://", "bundlePath"),
+)
+
 private val codePushServerPatch = resourcePatch {
     execute {
         var changed = 0
@@ -52,12 +66,31 @@ internal val disableCodePushPatch = bytecodePatch {
     dependsOn(codePushServerPatch)
 
     execute {
-        CurrentPackageBundlePathFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return-object v0
-            """.trimIndent(),
-        )
+        val currentPackage = CurrentPackageBundlePathFingerprint.methodOrNull
+        if (currentPackage != null) {
+            currentPackage.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return-object v0
+                """.trimIndent(),
+            )
+            return@execute
+        }
+
+        BundleFileFingerprint.method.apply {
+            val instructions = implementation!!.instructions.toList()
+            val folder = instructions.indexOfFirst {
+                it.opcode == Opcode.INVOKE_VIRTUAL &&
+                    ((it as ReferenceInstruction).reference as MethodReference).let { call ->
+                        call.parameterTypes.isEmpty() && call.returnType == "Ljava/lang/String;"
+                    }
+            }
+            val result = instructions.getOrNull(folder + 1)
+            if (folder < 0 || result?.opcode != Opcode.MOVE_RESULT_OBJECT) {
+                throw PatchException("Koupon: downloaded bundle folder not found")
+            }
+            addInstruction(folder + 2, "const/16 v${(result as OneRegisterInstruction).registerA}, 0x0")
+        }
     }
 }
