@@ -88,6 +88,19 @@
 * Add Instabridge for root mounts, with ad and analytics patches ([4cba32c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4cba32c29fd7e80e5f037e8e515029f8f3649991))
 * **release:** Begin the 1.5.0 dev line ([e2f833c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e2f833c1c360a0c59f2f1f8c5d94edf491063caf))
 
+## [1.4.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.3...v1.4.4) (2026-12-26)
+
+### MicroG 8 support
+
+MicroG 8 has a new package name, so apps patched with GmsCore support reported that it was not installed and closed. This release fixes that in every app with GmsCore support, including YouTube TV, Moviebase, and The Athletic.
+
+**Before you patch again:**
+
+- GmsCore support now uses MicroG 8 or newer. Install [MicroG 8](https://github.com/MorpheApp/MicroG-RE/releases/latest) first.
+- To keep using MicroG 7 or ReVanced GmsCore, change the **MicroG version** option of GmsCore support when you patch.
+- Patch each of your apps that uses GmsCore support again. Keep MicroG 7 installed until you have patched all of them.
+- Some apps may ask you to sign in again.
+
 ## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)
 
 ### The Athletic
