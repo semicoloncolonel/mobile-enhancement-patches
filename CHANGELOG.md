@@ -1,12 +1,16 @@
 ## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)
 
+### The Athletic
 
-### Bug Fixes
+- **Skip ads** now removes the ads in articles and live blogs, on 13.160.0 through 13.163.0.
+- **Skip ads** removes the ads in the feeds on 13.163.0 again, and no longer leaves empty boxes where the ads were.
 
-* **The Athletic:** Collapse the empty ad slots in feeds and live blogs ([14d2ff2](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/14d2ff23de79adc22f0e9ccbe46ba77a75e222a0))
-* **The Athletic:** Remove the ads in articles, live blogs, and feeds ([de50177](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/de501779fc7356f6a87461b8ce29ca33d238d16a))
-* **The New York Times:** Remove the ads in the Home feed and articles ([1b0d994](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1b0d9944480ec02359284ad0a7dad4d42137c11c))
-* **The New York Times:** Remove the offer link next to the free trial's day count ([54afbf0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/54afbf0d30731227508cf276468ca9e3289775d9))
+### The New York Times
+
+- **Skip ads** now removes the ads in the Home feed and in articles.
+- **Hide upsell pop-ups** now also removes the offer link next to the days left in a free trial.
+
+To get these changes, patch the app again with 1.4.3.
 
 ## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)
 
