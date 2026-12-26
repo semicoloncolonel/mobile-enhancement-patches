@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T23:24:14",
-  "description": "## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)\n\n\n### Bug Fixes\n\n* Support both Apple TV 3.2.0 builds, and leave its closing credits alone ([2c1a19a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/2c1a19af3d336d9904f931bde1f285a7665fb3a0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.2/patches-1.4.2.mpp",
+  "created_at": "2026-12-26T01:30:25",
+  "description": "## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)\n\n\n### Bug Fixes\n\n* **The Athletic:** Collapse the empty ad slots in feeds and live blogs ([14d2ff2](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/14d2ff23de79adc22f0e9ccbe46ba77a75e222a0))\n* **The Athletic:** Remove the ads in articles, live blogs, and feeds ([de50177](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/de501779fc7356f6a87461b8ce29ca33d238d16a))\n* **The New York Times:** Remove the ads in the Home feed and articles ([1b0d994](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1b0d9944480ec02359284ad0a7dad4d42137c11c))\n* **The New York Times:** Remove the offer link next to the free trial's day count ([54afbf0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/54afbf0d30731227508cf276468ca9e3289775d9))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.3/patches-1.4.3.mpp",
   "signature_download_url": "",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
