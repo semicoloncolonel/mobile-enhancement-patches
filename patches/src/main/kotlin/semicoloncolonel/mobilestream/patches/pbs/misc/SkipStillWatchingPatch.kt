@@ -37,9 +37,9 @@ private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction.wideLi
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Starts the next video without asking whether you are still watching. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

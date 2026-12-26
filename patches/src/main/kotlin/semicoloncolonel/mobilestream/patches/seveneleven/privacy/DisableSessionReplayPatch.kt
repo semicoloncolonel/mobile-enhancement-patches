@@ -40,7 +40,7 @@ internal object SessionReplaySetupFingerprint : Fingerprint(
 @Suppress("unused")
 val disableSessionReplayPatch = bytecodePatch(
     name = "Disable session replay (experimental)",
-    description = "Experimental. Stops Mixpanel Session Replay from recording what you do in the app.",
+    description = "Stops Mixpanel Session Replay from recording what you do in the app.",
     default = false,
 ) {
     category("Privacy")

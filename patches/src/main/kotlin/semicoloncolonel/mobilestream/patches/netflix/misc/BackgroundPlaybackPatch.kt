@@ -47,9 +47,9 @@ private fun flagFieldOf(toString: Method): FieldReference? {
 
 @Suppress("unused")
 val backgroundPlaybackPatch = bytecodePatch(
-    name = "Keep playing in the background (experimental)",
+    name = "Background playback (experimental)",
     description = "Keeps Netflix playing when you leave the app or turn off the screen. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

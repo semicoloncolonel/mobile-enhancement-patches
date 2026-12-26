@@ -8,7 +8,7 @@ import semicoloncolonel.mobilestream.patches.seveneleven.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Disable tracking SDKs (OPT-IN, default OFF).
+// Block analytics & tracking (OPT-IN, default OFF).
 //
 // 7-Eleven starts Kochava (attribution/install tracking) and New Relic (app
 // telemetry) through module initializers. Each extends IModuleInitializer and
@@ -49,7 +49,7 @@ internal object NewRelicInitFingerprint : Fingerprint(
 
 @Suppress("unused")
 val disableTrackingPatch = bytecodePatch(
-    name = "Disable tracking (experimental)",
+    name = "Block 7-Eleven analytics & tracking (experimental)",
     description = "Experimental. Stops the Kochava and New Relic tracking SDKs from starting.",
     default = false,
 ) {

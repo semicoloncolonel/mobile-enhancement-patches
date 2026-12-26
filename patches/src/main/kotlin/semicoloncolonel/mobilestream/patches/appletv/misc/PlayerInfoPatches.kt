@@ -105,8 +105,8 @@ private val playerInfoHookPatch = bytecodePatch {
 @Suppress("unused")
 val hidePlayerOverlaysPatch = bytecodePatch(
     name = "Hide player overlays",
-    description = "Hides the overlays you choose: the rating card when a title starts, product placement notices, " +
-        "and photosensitivity and high-motion warnings.",
+    description = "Hides the overlays you choose: the rating card, product placement notices, and photosensitivity " +
+        "and high-motion warnings.",
     default = false,
 ) {
     category("Interface")

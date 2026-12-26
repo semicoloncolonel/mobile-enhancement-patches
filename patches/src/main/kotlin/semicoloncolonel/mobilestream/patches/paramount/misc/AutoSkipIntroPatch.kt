@@ -36,8 +36,8 @@ internal object SkipSkinSetupFingerprint : Fingerprint(
 
 @Suppress("unused")
 val autoSkipIntroPatch = bytecodePatch(
-    name = "Auto-skip intro (experimental)",
-    description = "Automatically presses Skip Intro. Experimental and not yet confirmed on a device.",
+    name = "Auto-skip (experimental)",
+    description = "Automatically presses Skip Intro. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

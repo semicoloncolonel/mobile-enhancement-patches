@@ -79,7 +79,7 @@ private val declareAudioServicePatch = resourcePatch {
 val backgroundAudioPatch = bytecodePatch(
     name = "Background audio (experimental)",
     description = "Keeps a stream's audio playing, with a playback notification, after you leave the app. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

@@ -22,8 +22,7 @@ internal object SplashOneTrustReadyFingerprint : Fingerprint(
 @Suppress("unused")
 val fixLaunchWithDnsBlockersPatch = bytecodePatch(
     name = "Fix launch with DNS blockers",
-    description = "Opens the app when a DNS blocker stops OneTrust, the app's privacy consent service. " +
-        "Without it, the app stays on its splash screen.",
+    description = "Opens the app when a DNS blocker stops OneTrust. Without it, the app stays on its splash screen.",
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)

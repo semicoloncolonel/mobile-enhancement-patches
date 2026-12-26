@@ -9,6 +9,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import semicoloncolonel.mobilestream.patches.shared.misc.blockPlayReviewSheetPatch
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 import semicoloncolonel.mobilestream.patches.shared.misc.returnUnitSmali
 import semicoloncolonel.mobilestream.patches.slickdeals.shared.Constants
@@ -36,10 +37,13 @@ private const val ADS_FILTER = "Lsemicoloncolonel/mobilestream/extension/shared/
 @Suppress("unused")
 val hideSignUpPromptsPatch = bytecodePatch(
     name = "Hide sign-up prompts",
-    description = "Skips the first-run sign-up flow, the notification prompt, the log-in nudges, and the rating prompt.",
+    description = "Hides the first-run sign-up flow, the notification prompt, the log-in nudges, and the rating " +
+        "prompt.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(blockPlayReviewSheetPatch)
 
     extendWith("extensions/extension.mpe")
 

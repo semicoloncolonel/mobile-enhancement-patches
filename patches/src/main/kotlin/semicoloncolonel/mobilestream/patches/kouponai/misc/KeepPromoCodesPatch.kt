@@ -31,8 +31,8 @@ internal object AsyncStorageMultiGetFingerprint : Fingerprint(
 @Suppress("unused")
 val keepPromoCodesPatch = bytecodePatch(
     name = "Keep new-user promo codes",
-    description = "Keeps the \"Best Promo Codes, New users only\" card on the home screen instead of " +
-        "removing it seven days after you first open the app or create an account.",
+    description = "Keeps the new-user promo codes card on the home screen, which the app otherwise removes after " +
+        "seven days.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

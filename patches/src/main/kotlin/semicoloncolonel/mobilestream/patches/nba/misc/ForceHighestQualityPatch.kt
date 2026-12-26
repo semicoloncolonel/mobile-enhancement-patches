@@ -39,8 +39,8 @@ internal object SetMaxSelectableVideoBitrateFingerprint : Fingerprint(
 @Suppress("unused")
 val forceHighestQualityPatch = bytecodePatch(
     name = "Force highest quality",
-    description = "Plays the highest quality your device and plan allow, instead of lowering it to match " +
-        "the Video Quality setting or the measured connection speed. Turn it off if videos buffer.",
+    description = "Plays the highest quality your device and plan allow, whatever the Video Quality setting or " +
+        "connection speed. Turn it off if videos buffer.",
     default = false,
 ) {
     category("Playback")

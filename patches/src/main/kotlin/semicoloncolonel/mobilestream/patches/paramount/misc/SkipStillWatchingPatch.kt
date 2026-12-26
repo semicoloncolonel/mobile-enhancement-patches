@@ -40,9 +40,9 @@ internal object LiveTimeoutTimerFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Are you still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Stops Paramount+ from asking whether you are still watching. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

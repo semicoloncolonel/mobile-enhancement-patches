@@ -20,7 +20,7 @@ private const val ADPRISM = "Lcom/costco/app/core/model/network/AdPrismRequest;"
 
 @Suppress("unused")
 val hideSponsoredProductsPatch = bytecodePatch(
-    name = "Hide sponsored products",
+    name = "Hide sponsored listings",
     description = "Removes the sponsored products and ads from the home page, search results, and category pages.",
 ) {
     category("Ads")

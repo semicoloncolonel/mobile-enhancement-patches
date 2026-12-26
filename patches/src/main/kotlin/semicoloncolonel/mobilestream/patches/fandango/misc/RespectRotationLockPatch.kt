@@ -13,5 +13,5 @@ import semicoloncolonel.mobilestream.patches.shared.misc.fixedRotationLockPatch
 val respectRotationLockPatch = fixedRotationLockPatch(
     Constants.COMPATIBILITY,
     description = "Stops the player from flipping upside down when you turn the phone with auto-rotate " +
-        "off. Experimental and not yet confirmed on a device.",
+        "off. Not yet confirmed on a device.",
 )

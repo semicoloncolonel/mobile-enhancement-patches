@@ -111,10 +111,8 @@ internal object WidevineIsTvFingerprint : Fingerprint(
 @Suppress("unused")
 val forceHighestQualityPatch = bytecodePatch(
     name = "Force highest quality",
-    description = "Plays up to the highest quality your plan allows. Disney+ limits phones to 720p, so the app " +
-        "signs in to Disney+ as an Android TV. The app keeps its phone layout and downloads. If you add this " +
-        "patch to an app that is already signed in, clear the app's storage and sign in again. Your account " +
-        "may list this phone as a TV, and the Verts tab is not shown.",
+    description = "Plays above Disney+'s 720p phone limit by signing in as an Android TV. If you are already " +
+        "signed in, clear the app's storage and sign in again. The Verts tab is not shown.",
     default = false,
 ) {
     category("Playback")

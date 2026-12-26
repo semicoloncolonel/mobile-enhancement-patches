@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.prependGate
 import semicoloncolonel.mobilestream.patches.walgreens.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Hide sponsored products.
+// Hide sponsored listings.
 //
 // Walgreens 118.0 switches every ad placement with a feature flag from its
 // getconfig service: the Criteo sponsored carousels and display banners
@@ -36,7 +36,7 @@ internal object FeatureFlagReaderFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideSponsoredProductsPatch = bytecodePatch(
-    name = "Hide sponsored products",
+    name = "Hide sponsored listings",
     description = "Turns off the sponsored product carousels, ad banners, and partner offers " +
         "after checkout.",
 ) {

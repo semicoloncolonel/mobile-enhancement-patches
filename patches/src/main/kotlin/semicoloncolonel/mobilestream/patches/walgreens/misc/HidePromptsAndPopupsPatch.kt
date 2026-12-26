@@ -29,7 +29,7 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
     booleanOption(
         key = "surveys",
         default = true,
-        title = "Surveys and rating prompt",
+        title = "Surveys",
         description = "Stops Medallia survey invitations and the \"rate the app\" dialog on the home screen.",
     )
 

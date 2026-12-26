@@ -75,7 +75,7 @@ internal object LogEventRequestFingerprint : Fingerprint(
 
 @Suppress("unused")
 val blockTelemetryPatch = bytecodePatch(
-    name = "Block telemetry",
+    name = "Block YouTube TV analytics & tracking",
     description = "Stops quality reports, interaction logging, view tracking, ad measurement, and Firebase Analytics.",
     default = false,
 ) {

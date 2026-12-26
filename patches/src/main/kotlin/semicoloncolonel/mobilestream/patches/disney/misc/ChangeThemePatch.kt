@@ -143,8 +143,8 @@ private fun Method.themeReads(theme: String, name: String) =
 @Suppress("unused")
 val changeThemePatch: BytecodePatch = bytecodePatch(
     name = "Change theme (experimental)",
-    description = "Changes the app's colors to another of the themes built into Disney+. Kids profiles keep their own. " +
-        "Experimental. Confirmed on a phone with 26.22.0 only.",
+    description = "Changes the app's colors to another theme built into Disney+. Kids profiles keep their own. " +
+        "Confirmed on a phone with 26.22.0 only.",
     default = false,
 ) {
     category("Interface")

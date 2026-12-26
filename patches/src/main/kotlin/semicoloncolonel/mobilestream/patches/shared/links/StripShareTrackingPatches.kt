@@ -29,7 +29,7 @@ import semicoloncolonel.mobilestream.patches.yttv.shared.Constants as YouTubeTv
 // own host only (HOST_PARAMS in the cleaner).
 // ─────────────────────────────────────────────────────────────────────────────
 
-private const val DESCRIPTION_SUFFIX = " Experimental and not yet confirmed on a device."
+private const val DESCRIPTION_SUFFIX = " Not yet confirmed on a device."
 
 @Suppress("unused")
 val fandangoStripShareTrackingPatch = stripShareTrackingPatch(

@@ -48,8 +48,8 @@ internal object OkhttpLoggingGateFingerprint : Fingerprint(
 @Suppress("unused")
 val enableApiLoggingPatch = bytecodePatch(
     name = "Enable API debug logging (experimental)",
-    description = "Experimental. FOR DEBUGGING: writes full HTTP request and response bodies, including tokens " +
-        "and personal data, to logcat. Leave off for normal use.",
+    description = "For debugging only. Writes full HTTP requests and responses, including tokens and personal " +
+        "data, to logcat.",
     default = false,
 ) {
     category("Interface")

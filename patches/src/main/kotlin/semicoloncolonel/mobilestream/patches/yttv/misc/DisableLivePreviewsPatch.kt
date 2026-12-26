@@ -33,7 +33,8 @@ internal object StartFastZapFingerprint : Fingerprint(
 @Suppress("unused")
 val disableLivePreviewsPatch = bytecodePatch(
     name = "Disable live previews",
-    description = "Stops the live channel tiles in the guide and on the home screen from playing a preview, so scores are not spoiled. Tiles show their still image.",
+    description = "Shows still images instead of live previews in the guide and on the home screen, so scores are " +
+        "not spoiled.",
     default = false,
 ) {
     category("Playback")

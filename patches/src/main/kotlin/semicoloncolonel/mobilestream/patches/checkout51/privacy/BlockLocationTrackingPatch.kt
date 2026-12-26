@@ -62,8 +62,7 @@ private val removeFoursquareComponentsPatch = resourcePatch {
 @Suppress("unused")
 val blockLocationTrackingPatch = bytecodePatch(
     name = "Block location tracking",
-    description = "Stops Foursquare's Movement SDK, which records the places you visit in the background " +
-        "and reports them with your user ID, gender, and birthday.",
+    description = "Stops Foursquare's Movement SDK, which records and reports the places you visit in the background.",
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

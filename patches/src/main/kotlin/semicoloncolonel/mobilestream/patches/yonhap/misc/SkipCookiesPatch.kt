@@ -55,10 +55,8 @@ internal object ShowConsentFingerprint : Fingerprint(
 @Suppress("unused")
 val skipCookiesPatch = bytecodePatch(
     name = "Skip cookies",
-    description = "Declines the first-launch screen that asks to collect your device ID for push " +
-        "notifications, without showing it, so no device-ID consent is given and the screen never appears. " +
-        "Breaking-news push notifications stay off, as they would after tapping Disagree; every other part " +
-        "of the app is unaffected.",
+    description = "Declines the first-launch screen that asks to collect your device ID, without showing it. " +
+        "Breaking-news push notifications stay off.",
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)

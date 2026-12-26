@@ -67,8 +67,8 @@ internal object CrashHelperFingerprint : Fingerprint(
 @Suppress("unused")
 val disableMobileProtectPatch = bytecodePatch(
     name = "Disable Mobile Protect (experimental)",
-    description = "Experimental. Lets a re-signed 7-Eleven start by turning off Data Theorem Mobile Protect's " +
-        "tamper, root, and app-verification checks. Does not affect Play Integrity.",
+    description = "Lets a patched 7-Eleven start by turning off Mobile Protect's tamper, root, and " +
+        "app-verification checks. Does not affect Play Integrity.",
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
