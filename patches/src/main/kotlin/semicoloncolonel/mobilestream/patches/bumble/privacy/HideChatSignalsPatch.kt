@@ -229,8 +229,7 @@ private fun BytecodePatchContext.holdBackStreamSignals() {
 val hideChatSignalsPatch = bytecodePatch(
     name = "Hide typing and read status",
     description = "Stops Bumble from telling your matches when you are typing and when you have read their " +
-        "messages. A chat you have read may show as unread again. It does not show you whether they read yours. " +
-        "Not yet confirmed on a device.",
+        "messages. A chat you have read may show as unread again. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Privacy")

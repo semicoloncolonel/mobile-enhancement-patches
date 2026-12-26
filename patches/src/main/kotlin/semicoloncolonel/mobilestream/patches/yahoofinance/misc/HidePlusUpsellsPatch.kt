@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.methodByShape
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.offFlags
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFinished
 
-// Yahoo Finance 26.22.2 and 26.23.0 — Hide Plus upsells. The flags behind the Yahoo
+// Yahoo Finance 26.22.2 and 26.23.0 — Hide premium upsells. The flags behind the Yahoo
 // Finance Plus (AlphaSpace) banners and sheets, Stock Picks, the sidebar,
 // Smart Asset and Portfolio Analytics upsells, the Insights Edge card, and the
 // Coinbase "Trade Now" referral button read as off. Paid features stay locked.
@@ -26,8 +26,9 @@ private const val ACCOUNT_COMPOSE = "Lcom/yahoo/mobile/client/android/finance/ac
 
 @Suppress("unused")
 val hidePlusUpsellsPatch = bytecodePatch(
-    name = "Hide Plus upsells",
-    description = "Removes the Yahoo Finance Plus banners, sheets, and cards, and the Coinbase referral button. Locked features still show the paywall when tapped.",
+    name = "Hide premium upsells",
+    description = "Removes the Yahoo Finance Plus promotions and the Coinbase referral button. Locked features " +
+        "stay locked.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

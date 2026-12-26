@@ -12,8 +12,8 @@ import semicoloncolonel.mobilestream.patches.shared.misc.hideAirshipInAppMessage
 @Suppress("unused")
 val hideMarketingPopupsPatch = bytecodePatch(
     name = "Hide marketing pop-ups",
-    description = "Hides the marketing pop-ups that apps show through Braze or Airship. Push notifications " +
-        "still arrive. Apps without them are left unchanged.",
+    description = "Hides the marketing pop-ups that apps show through Braze or Airship. Push notifications still " +
+        "arrive.",
     default = false,
 ) {
     category("Universal")

@@ -41,9 +41,9 @@ private fun Method.hasString(value: String) = implementation?.instructions?.any 
 
 @Suppress("unused")
 val skipCookieSettingsPatch = bytecodePatch(
-    name = "Skip cookie settings",
+    name = "Skip cookies",
     description = "Rejects analytics cookies without showing the cookie screen, and keeps your language and " +
-        "caption settings, which the app otherwise forgets each time it closes.",
+        "caption settings.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

@@ -17,7 +17,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.routeOrientationCalls
 val respectRotationLockPatch = bytecodePatch(
     name = "Respect rotation lock (experimental)",
     description = "Stops the player from flipping upside down when you rotate the phone with " +
-        "auto-rotate off. Experimental and not yet confirmed on a device.",
+        "auto-rotate off. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

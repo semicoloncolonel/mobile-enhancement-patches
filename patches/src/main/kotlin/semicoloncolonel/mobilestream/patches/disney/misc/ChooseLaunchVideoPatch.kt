@@ -71,10 +71,8 @@ private fun Instruction.readsMode(name: String) = opcode == Opcode.SGET_OBJECT &
 @Suppress("unused")
 val chooseLaunchVideoPatch = bytecodePatch(
     name = "Choose launch video (experimental)",
-    description = "Plays one of the themed Disney+ launch videos every time the app opens, all year. The app downloads " +
-        "the video from Disney the first time it opens, and plays it from the next time on. " +
-        "The videos are widescreen, so an upright phone shows them as a band across the middle. " +
-        "Replaces Skip launch video. Experimental. Confirmed on a phone with 26.22.0 only.",
+    description = "Plays the themed Disney+ launch video you choose every time the app opens. Replaces Skip launch " +
+        "video. Confirmed on a phone with 26.22.0 only.",
     default = false,
 ) {
     category("Interface")

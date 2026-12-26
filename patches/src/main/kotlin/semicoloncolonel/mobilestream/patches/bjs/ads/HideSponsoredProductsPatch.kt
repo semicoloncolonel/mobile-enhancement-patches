@@ -25,7 +25,7 @@ private const val ROKT_INTERNAL = "Lcom/rokt/roktsdk/RoktInternalImplementation;
 
 @Suppress("unused")
 val hideSponsoredProductsPatch = bytecodePatch(
-    name = "Hide sponsored products",
+    name = "Hide sponsored listings",
     description = "Removes the sponsored products and banners from search, category, and product pages, " +
         "and the partner offers after checkout.",
 ) {

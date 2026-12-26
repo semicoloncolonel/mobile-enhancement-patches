@@ -19,7 +19,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * NewsNation (phone app) — "Skip ads (phone)".
+ * NewsNation (phone app) — "Skip ads".
  *
  * The app builds its screens and articles from NewsNation's WordPress API
  * (newsnationnow.com/wp-json/nxd_app/...). Every screen carries the

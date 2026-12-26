@@ -61,7 +61,7 @@ private val userOrientationManifestPatch = resourcePatch {
 val respectRotationLockPatch = bytecodePatch(
     name = "Respect rotation lock (experimental)",
     description = "Stops the player from flipping upside down when you turn the phone with " +
-        "auto-rotate off. Experimental and not yet confirmed on a device.",
+        "auto-rotate off. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

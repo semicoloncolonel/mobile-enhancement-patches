@@ -15,5 +15,5 @@ import semicoloncolonel.mobilestream.patches.shared.misc.fixedRotationLockPatch
 val respectRotationLockPatch = fixedRotationLockPatch(
     Constants.COMPATIBILITY,
     description = "Keeps the player in the orientation you chose when auto-rotate is off. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
 )

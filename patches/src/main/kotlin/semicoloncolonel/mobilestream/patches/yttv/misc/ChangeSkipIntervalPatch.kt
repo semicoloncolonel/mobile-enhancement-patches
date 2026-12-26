@@ -77,8 +77,7 @@ internal object DoubleTapSkipDurationFingerprint : Fingerprint(
 @Suppress("unused")
 val changeSkipIntervalPatch: BytecodePatch = bytecodePatch(
     name = "Change skip interval",
-    description = "Changes how far the skip buttons and double-tap move in the player. The skip button icons keep showing 15, " +
-        "and the button labels read by TalkBack follow the new interval.",
+    description = "Changes how far the skip buttons and double tap move. The button icons still show 15.",
     default = false,
 ) {
     category("Playback")

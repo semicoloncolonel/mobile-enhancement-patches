@@ -34,9 +34,9 @@ private object PauseTimeoutRunnableFingerprint : Fingerprint(
 
 @Suppress("unused")
 val disablePauseTimeoutPatch = bytecodePatch(
-    name = "Do not exit the player when paused (experimental)",
-    description = "Stops Netflix from closing the video player after a few minutes paused, so a " +
-        "paused title stays open until you resume it. Experimental and not yet confirmed on a device.",
+    name = "Disable pause timeout (experimental)",
+    description = "Keeps a paused title open, instead of closing the player after a few minutes. Not yet confirmed " +
+        "on a device.",
     default = false,
 ) {
     category("Playback")

@@ -38,8 +38,8 @@ internal object AgeCheckResultFingerprint : Fingerprint(
 @Suppress("unused")
 val skipAgeCheckErrorsPatch = bytecodePatch(
     name = "Skip age check errors",
-    description = "Opens the app without the \"Error on Google Services\" dialog when Google Play cannot " +
-        "check your age, such as on a phone without the Play Store. An age result from Google Play still applies.",
+    description = "Skips the \"Error on Google Services\" dialog that closes the app when Google Play cannot check " +
+        "your age. An age result from Google Play still applies.",
 ) {
     category("Interface")
     compatibleWith(Constants.V7_19_COMPATIBILITY)

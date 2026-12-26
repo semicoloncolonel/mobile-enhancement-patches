@@ -9,7 +9,7 @@ import semicoloncolonel.mobilestream.patches.yahoonews.shared.Constants
 import semicoloncolonel.mobilestream.patches.yahoonews.shared.videoOptOutPatch
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Yahoo News 100.1.1 — Disable video autoplay.
+// Yahoo News 100.1.1 — Disable autoplay.
 //
 // The Spotlight and Trending video rails play muted on their own and move to
 // the next video when one ends. Yahoo's own autoplay setting (Always, Wi-Fi
@@ -33,7 +33,7 @@ private val disableVideoAutoplayInBundlePatch = rawResourcePatch {
 
 @Suppress("unused")
 val disableVideoAutoplayPatch = resourcePatch(
-    name = "Disable video autoplay",
+    name = "Disable autoplay",
     description = "Videos play only when you tap them, and video rails and image carousels do not move on their own.",
 ) {
     category("Playback")

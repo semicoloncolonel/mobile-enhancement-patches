@@ -69,9 +69,8 @@ private fun handledByAppPatch(sdk: String, handled: Boolean): Boolean {
 @Suppress("unused")
 val rejectCookieConsentPatch = bytecodePatch(
     name = "Reject cookie consent",
-    description = "Answers the cookie and privacy banner with \"Reject all\" before it is shown, in apps that " +
-        "use OneTrust or Sourcepoint. Choices made later in the app's privacy settings are kept. " +
-        "Apps without them are left unchanged.",
+    description = "Answers the OneTrust or Sourcepoint cookie banner with \"Reject all\" before it is shown. Later " +
+        "choices in the privacy settings are kept.",
     default = false,
 ) {
     category("Universal")

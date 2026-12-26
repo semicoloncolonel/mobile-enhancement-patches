@@ -25,7 +25,7 @@ object Constants {
         )
     )
 
-    // Skip Are you still watching, Auto-skip, and Respect rotation lock were
+    // Hide "Are you still watching?", Auto-skip, and Respect rotation lock were
     // built against 6.12.3 and checked on it only.
     val PLAYER_FEATURES_COMPATIBILITY = Compatibility(
         name = "Starz",

@@ -85,9 +85,8 @@ internal fun libraryPassReminderPatch(
     gatewayShown: Fingerprint? = null,
 ): BytecodePatch = bytecodePatch(
     name = "Library pass reminder",
-    description = "Experimental. When you are signed in but your access has lapsed, shows a dialog whose button " +
-        "opens your library's redeem link so you can renew your pass. Set the link in the Library auth URL option. " +
-        "It does not change the paywall.",
+    description = "Shows a button to renew your library pass when your access has lapsed. Set the link in the " +
+        "Library auth URL option. It does not change the paywall. Experimental.",
     default = false,
 ) {
     category("Interface")

@@ -88,7 +88,7 @@ private object NavigationTabsInitFingerprint : Fingerprint(
 @Suppress("unused")
 val hidePremiumUpsellsPatch = bytecodePatch(
     name = "Hide premium upsells",
-    description = "Hides the Upgrade tab and the Premium promotions in the forecast feed, the hourly forecast, and the Account page. Premium content stays locked.",
+    description = "Hides the Upgrade tab and the Premium promotions. Premium content stays locked.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

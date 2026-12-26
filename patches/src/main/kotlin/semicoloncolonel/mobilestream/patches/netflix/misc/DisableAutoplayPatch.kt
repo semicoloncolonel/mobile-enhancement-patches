@@ -96,8 +96,8 @@ private fun BytecodePatchContext.forceSerializedGetter(jsonKey: String, smali: S
 @Suppress("unused")
 val disableAutoplayPatch = bytecodePatch(
     name = "Disable autoplay",
-    description = "Stops Netflix from auto-playing preview trailers while you browse, and from " +
-        "auto-advancing to the next episode. Each can be turned off on its own.",
+    description = "Stops preview trailers from playing while you browse, and the next episode from starting on its " +
+        "own. Each can be turned off on its own.",
     default = false,
 ) {
     category("Playback")

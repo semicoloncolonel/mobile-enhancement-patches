@@ -21,8 +21,8 @@ import semicoloncolonel.mobilestream.patches.yttv.shared.Constants
 @Suppress("unused")
 val pressAndHoldSpeedPatch = bytecodePatch(
     name = "Press and hold to speed up",
-    description = "Hold your finger on the player to speed up playback, and let go to return to normal speed. " +
-        "Choose the hold speed in the patch options.",
+    description = "Speeds up playback while you hold your finger on the player. Choose the speed in the patch " +
+        "options.",
     default = false,
 ) {
     category("Playback")

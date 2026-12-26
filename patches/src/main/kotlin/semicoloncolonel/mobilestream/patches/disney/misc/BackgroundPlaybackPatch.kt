@@ -29,9 +29,9 @@ private fun ClassDef.savesExitState() = methods.any { method ->
 
 @Suppress("unused")
 val backgroundPlaybackPatch = bytecodePatch(
-    name = "Keep playing in the background (experimental)",
+    name = "Background playback (experimental)",
     description = "Keeps Disney+ from closing the player when you leave the app or turn off the screen. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

@@ -117,7 +117,7 @@ internal object VideoAdTagFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipAdsPatch = bytecodePatch(
-    name = "Skip ads (phone)",
+    name = "Skip ads",
     description = "Removes the banner, native, sponsored, and video ads in the phone app.",
 ) {
     category("Ads")

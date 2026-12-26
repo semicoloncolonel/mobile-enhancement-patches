@@ -15,7 +15,7 @@ import semicoloncolonel.mobilestream.patches.viki.shared.Constants
 @Suppress("unused")
 val skipAdsPatch = bytecodePatch(
     name = "Skip ads",
-    description = "Removes the preroll and midroll ads in free videos.",
+    description = "Removes the pre-roll and mid-roll ads in free videos.",
 ) {
     category("Ads")
     compatibleWith(Constants.COMPATIBILITY)

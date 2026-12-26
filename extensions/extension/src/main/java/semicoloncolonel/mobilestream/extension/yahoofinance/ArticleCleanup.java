@@ -26,7 +26,7 @@ public final class ArticleCleanup {
             + "(document.head||document.documentElement).appendChild(s);})();";
 
     /**
-     * "Hide Plus upsells": hides the "Trade on Coinbase" referral link and the
+     * "Hide premium upsells": hides the "Trade on Coinbase" referral link and the
      * trading disclosure next to it.
      */
     private static final String HIDE_REFERRALS = "(function(){if(window.__mspRef)return;window.__mspRef=1;"

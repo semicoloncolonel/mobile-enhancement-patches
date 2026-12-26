@@ -29,7 +29,7 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
     booleanOption(
         key = "surveys",
         default = true,
-        title = "Surveys and rating prompt",
+        title = "Surveys",
         description = "Stops the Iterate surveys and the prompt to rate the app.",
     )
 

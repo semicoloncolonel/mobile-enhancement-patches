@@ -43,7 +43,7 @@ private fun Method.opensPaywallScreen() = parameterTypes.getOrNull(1)?.toString(
 
 @Suppress("unused")
 val hideUpsellPatch = bytecodePatch(
-    name = "Hide Premium upsell",
+    name = "Hide premium upsells",
     description = "Stops the Premium screen that opens on its own at launch and after sign-in.",
 ) {
     category("Interface")

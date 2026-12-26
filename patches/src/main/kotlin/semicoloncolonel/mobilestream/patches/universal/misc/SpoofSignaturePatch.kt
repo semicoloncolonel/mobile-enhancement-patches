@@ -153,9 +153,8 @@ private val spoofSignatureSetupPatch = resourcePatch {
 @Suppress("unused")
 val spoofSignaturePatch = bytecodePatch(
     name = "Spoof signature",
-    description = "Reports the app's original signing certificate to its own signature checks, so a self " +
-        "tamper check that expects the stock certificate still passes. It does not change the app's identity " +
-        "to Google or any server, so on its own it does not restore push on a de-Googled phone.",
+    description = "Shows the app its original signature when it checks its own, so a self-check that closes a " +
+        "patched app passes. Servers still see the new signature.",
     default = false,
 ) {
     category("Universal")

@@ -111,9 +111,8 @@ private val hiddenNamesShortcutPatch = resourcePatch {
 @Suppress("unused")
 val hideContentPatch = bytecodePatch(
     name = "Hide content",
-    description = "Hides the channels, shows, podcasts, and episodes of the people and shows you list, " +
-        "and the episodes that list them as a host or guest. " +
-        "Long-press the app icon and choose Hidden names to edit the list.",
+    description = "Hides the people, shows, podcasts, and channels you list. Long-press the app icon and choose " +
+        "Hidden names to edit the list.",
     default = false,
 ) {
     category("Interface")

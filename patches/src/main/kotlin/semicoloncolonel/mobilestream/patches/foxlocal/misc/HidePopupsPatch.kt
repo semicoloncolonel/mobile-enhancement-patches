@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.foxlocal.misc
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.foxlocal.shared.Constants
+import semicoloncolonel.mobilestream.patches.shared.misc.blockPlayReviewSheetPatch
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
 // FOX LOCAL 7.22.0 asks for a Play Store review from MainActivity, shows a
@@ -30,11 +31,13 @@ internal object BrazeInAppMessageFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hidePopupsPatch = bytecodePatch(
-    name = "Hide pop-ups and rating prompts",
+    name = "Hide prompts and pop-ups",
     description = "Stops the rating prompt, the rating card in the feeds, and marketing pop-ups.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(blockPlayReviewSheetPatch)
 
     execute {
         InAppReviewFingerprint.method.returnEarly("return-void")

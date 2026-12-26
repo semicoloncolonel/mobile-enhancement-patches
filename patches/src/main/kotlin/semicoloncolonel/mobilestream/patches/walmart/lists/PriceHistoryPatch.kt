@@ -54,8 +54,7 @@ private val LargeListTileBindFingerprint = ProductTileBindFingerprint("LargeList
 @Suppress("unused")
 val priceHistoryPatch: BytecodePatch = bytecodePatch(
     name = "Price history",
-    description = "Saves the prices you see in the app, on your phone only, and shows how they changed. " +
-        "Nothing is uploaded. History starts when you install the patch.",
+    description = "Saves the prices you see in the app, on your phone only, and shows how they changed.",
     default = false,
 ) {
     category("Interface")

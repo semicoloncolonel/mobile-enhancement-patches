@@ -1,6 +1,7 @@
 package semicoloncolonel.mobilestream.patches.truthsocial.misc
 
 import app.morphe.patcher.patch.bytecodePatch
+import semicoloncolonel.mobilestream.patches.shared.misc.blockPlayReviewSheetPatch
 import semicoloncolonel.mobilestream.patches.truthsocial.shared.Constants
 import semicoloncolonel.mobilestream.patches.truthsocial.shared.turnOffTruthFeatures
 
@@ -9,11 +10,13 @@ import semicoloncolonel.mobilestream.patches.truthsocial.shared.turnOffTruthFeat
 // cannot be updated from the Play Store, so the update prompt has no use.
 @Suppress("unused")
 val disableUpdatePromptsPatch = bytecodePatch(
-    name = "Disable update and review prompts",
+    name = "Hide update and rating prompts",
     description = "Stops the Play Store update and rating prompts.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(blockPlayReviewSheetPatch)
 
     execute {
         turnOffTruthFeatures("in_app_update", "in_app_review")

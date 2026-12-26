@@ -74,8 +74,7 @@ internal object PlusTrialBarFingerprint : Fingerprint(
 @Suppress("unused")
 val hideSubscriptionPromptsPatch = bytecodePatch(
     name = "Hide subscription prompts",
-    description = "Removes the free-trial page from the first-run walkthrough, the Subscribe button and " +
-        "the subscribe card in articles, and the free-trial bar on SCMP Plus.",
+    description = "Removes the free-trial page and bar, and the Subscribe button and card in articles.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

@@ -14,10 +14,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import semicoloncolonel.mobilestream.patches.shared.misc.blockPlayReviewSheetPatch
 import semicoloncolonel.mobilestream.patches.yttv.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Hide prompts and promos.
+// Hide prompts and pop-ups.
 //
 // The server sends popups with page responses as a oneof, and each page
 // handler compares its case number with the popup types it knows. Two of
@@ -53,11 +54,13 @@ internal object LocalPreferencesFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hidePromptsPatch = bytecodePatch(
-    name = "Hide prompts and promos",
+    name = "Hide prompts and pop-ups",
     description = "Hides the rating dialog, promo banners, the app tour, and the \"Watch on YouTube\" dialog.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(blockPlayReviewSheetPatch)
 
     execute {
         // Popup case comparisons. Collect first, mutate after: mutableClassDefBy

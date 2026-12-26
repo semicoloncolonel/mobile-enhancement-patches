@@ -40,9 +40,9 @@ internal object AutoplayPromptFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Are you still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Stops the prompt that pauses autoplay after a long time without touching the player. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

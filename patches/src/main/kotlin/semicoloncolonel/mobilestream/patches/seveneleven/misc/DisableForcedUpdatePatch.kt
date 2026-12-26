@@ -7,7 +7,7 @@ import semicoloncolonel.mobilestream.patches.seveneleven.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Disable forced update (OPT-IN, default OFF).
+// Disable forced updates (OPT-IN, default OFF).
 //
 // When 7-Eleven's app config names a minimum version newer than the installed
 // one, the app shows a blocking "A new version of the 7-Eleven App is ready"
@@ -34,9 +34,8 @@ internal object NotifyForceUpdateFingerprint : Fingerprint(
 
 @Suppress("unused")
 val disableForcedUpdatePatch = bytecodePatch(
-    name = "Disable forced update (experimental)",
-    description = "Experimental. Stops the blocking \"please update\" screen so the app keeps working on the " +
-        "installed version.",
+    name = "Disable forced updates (experimental)",
+    description = "Stops the blocking \"please update\" screen so the app keeps working on the installed version.",
     default = false,
 ) {
     category("Interface")

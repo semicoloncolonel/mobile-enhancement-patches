@@ -32,7 +32,7 @@ private const val LIST = "Ljava/util/List;"
 val skipAdsPatch = bytecodePatch(
     name = "Skip ads (experimental)",
     description = "Clears the ad breaks scheduled in on-demand videos on ad-supported plans, so a " +
-        "title plays without them. Experimental and not yet confirmed on a device.",
+        "title plays without them. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Ads")

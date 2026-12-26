@@ -37,9 +37,9 @@ internal object TrySetPendingFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Are you still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Stops Prime Video from pausing autoplay to ask whether you are still watching. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

@@ -34,7 +34,7 @@ internal object SkipIntroRefreshFingerprint : Fingerprint(
 val autoSkipPatch = bytecodePatch(
     name = "Auto-skip (experimental)",
     description = "Presses the player's Skip Intro button when it appears. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

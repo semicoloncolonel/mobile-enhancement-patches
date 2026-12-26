@@ -41,9 +41,9 @@ private val supportsPictureInPicturePatch = resourcePatch {
 
 @Suppress("unused")
 val pictureInPicturePatch = bytecodePatch(
-    name = "Picture-in-picture (experimental)",
+    name = "Enable picture-in-picture (experimental)",
     description = "Keeps the video playing in a small window when you leave the player. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

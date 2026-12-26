@@ -36,9 +36,9 @@ private fun stub(name: String) = Fingerprint(definingClass = AUTO_SKIP, name = n
 
 @Suppress("unused")
 val autoSkipPatch = bytecodePatch(
-    name = "Auto-skip intro and recap (experimental)",
+    name = "Auto-skip (experimental)",
     description = "Automatically presses Skip Intro and Skip Recap. Each can be turned off on its " +
-        "own. Experimental and not yet confirmed on a device.",
+        "own. Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

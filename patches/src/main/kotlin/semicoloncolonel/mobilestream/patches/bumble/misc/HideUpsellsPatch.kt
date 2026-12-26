@@ -32,9 +32,8 @@ private object PromoBlockTypeFingerprint : Fingerprint(
 @Suppress("unused")
 val hideUpsellsPatch = bytecodePatch(
     name = "Hide upsells",
-    description = "Hides offers for Premium, Boost, Spotlight, SuperSwipe and credits, including flash sales, " +
-        "discounts and the scratch card game. Safety, verification and account notices are kept. Offers you open " +
-        "yourself, such as a paywall, may not show while this is on.",
+    description = "Hides offers for Premium, Boost, Spotlight, SuperSwipe, and credits. Safety, verification, and " +
+        "account notices stay. A paywall you open yourself may not show while this is on.",
     default = false,
 ) {
     category("Interface")

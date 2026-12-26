@@ -29,7 +29,7 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
     booleanOption(
         key = "surveys",
         default = true,
-        title = "Surveys and rating prompt",
+        title = "Surveys",
         description = "Stops the Qualtrics surveys and the Play Store rating pop-up.",
     )
 

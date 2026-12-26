@@ -34,7 +34,7 @@ private const val PIP_FIELD = "shouldDisablePip"
 
 @Suppress("unused")
 val enablePictureInPicturePatch = bytecodePatch(
-    name = "Picture-in-Picture always on",
+    name = "Enable picture-in-picture",
     description = "Keeps picture-in-picture available even when Netflix turns it off for your device.",
     default = false,
 ) {

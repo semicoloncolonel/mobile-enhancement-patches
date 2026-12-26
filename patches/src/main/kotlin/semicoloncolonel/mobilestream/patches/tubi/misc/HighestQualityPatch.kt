@@ -43,7 +43,7 @@ private val VIDEO_RESOURCE_MODELS = listOf(
 
 @Suppress("unused")
 val highestQualityPatch = bytecodePatch(
-    name = "Highest quality",
+    name = "Force highest quality",
     description = "Plays the highest-resolution version of each title and live channel, at its highest bitrate. " +
         "Turn it off if videos buffer.",
 ) {

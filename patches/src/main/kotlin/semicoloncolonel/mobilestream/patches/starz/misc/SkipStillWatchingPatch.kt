@@ -28,9 +28,9 @@ private fun com.android.tools.smali.dexlib2.iface.instruction.Instruction.isLimi
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Are you still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Stops the prompt that pauses autoplay after a few episodes in a row. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

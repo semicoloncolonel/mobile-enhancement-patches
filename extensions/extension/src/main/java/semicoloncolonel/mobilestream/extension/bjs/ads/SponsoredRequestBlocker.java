@@ -5,7 +5,7 @@ import android.util.Log;
 import java.net.URL;
 
 /**
- * BJ's Wholesale Club: "Hide sponsored products".
+ * BJ's Wholesale Club: "Hide sponsored listings".
  *
  * The app's JavaScript asks two ad servers for its sponsored placements: Criteo's retail
  * media API for the sponsored products in search, category, and product pages, and Microsoft

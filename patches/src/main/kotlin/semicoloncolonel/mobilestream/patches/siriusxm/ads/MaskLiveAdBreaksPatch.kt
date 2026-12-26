@@ -51,8 +51,7 @@ private fun Instruction.isSetMetadata(): Boolean =
 @Suppress("unused")
 val maskLiveAdBreaksPatch = bytecodePatch(
     name = "Mask live ad breaks",
-    description = "Mutes live channels while SiriusXM shows an ad, and turns the sound back on when the show returns. " +
-        "The player shows \"Commercial break\" instead of the advertiser's name.",
+    description = "Mutes live channels during ads, and shows \"Commercial break\" instead of the advertiser's name.",
     default = false,
 ) {
     category("Ads")

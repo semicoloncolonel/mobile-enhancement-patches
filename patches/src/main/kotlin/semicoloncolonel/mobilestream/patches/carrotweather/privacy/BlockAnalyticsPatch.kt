@@ -43,7 +43,7 @@ private const val RETURN_EMPTY_TASK =
 
 @Suppress("unused")
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
-    name = "Block analytics & tracking",
+    name = "Block CARROT Weather analytics & tracking",
     description = "Stops the app's Parse usage analytics, which reports your app opens and in-app events.",
     default = false,
 ) {
