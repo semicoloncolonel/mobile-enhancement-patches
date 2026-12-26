@@ -99,10 +99,10 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide rating prompt | Every app except Netflix, Settings Home, and the apps whose own prompt patch below also stops it | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. In apps that bundle the Apptentive feedback service, such as HBO Max, it also stops the "Enjoying the app?" prompt and the survey that follows it. |
 | Hide donate buttons | AP News | The Donate link on Top Stories and the "Donate now" card on the account screen. Your account is not changed. |
 | Hide prompts and pop-ups | Apple TV | **Rating prompt**: The "Enjoying Apple TV?" prompt that asks for a review. It also stops Google Play's rate-this-app sheet. |
-| Hide prompts and pop-ups | CBS News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Qualtrics surveys and the rate-the-app prompt they can lead to. |
+| Hide prompts and pop-ups | CBS News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: Qualtrics surveys and the rate-the-app prompt they can lead to. |
 | Hide prompts and pop-ups | RetailMeNot | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: The in-app survey card. |
 | Hide newsletter pop-ups | CNBC | The newsletter sign-up bars that slide in over articles and ask for your email address. |
-| Hide premium promotions | CNBC | The "Premium Content" subscription card and its "Latest Episodes" heading on show pages, so a show's page starts with its free clips. The card to sign in with a TV provider stays. |
+| Hide premium upsells | CNBC | The "Premium Content" subscription card and its "Latest Episodes" heading on show pages, so a show's page starts with its free clips. The card to sign in with a TV provider stays. |
 | Hide prompts and pop-ups | CNBC | **Rating prompt**: The Play Store rating request. It also stops Google Play's rate-this-app sheet. |
 | Hide prompts and pop-ups | Kanopy | **Rating prompt**: The "Enjoying Kanopy?" dialog and the Play Store rating request, which appear after three plays and again every 120 days. It also stops Google Play's rate-this-app sheet. |
 | Hide prompts and pop-ups | Movies Anywhere | **Rating prompt**: The Google Play rating request, which Movies Anywhere opens from an in-app message. **Marketing pop-ups**: In-app marketing messages. The prompt to re-link a retailer account still shows. |
@@ -122,12 +122,12 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide prompts and pop-ups | Fox Local | The rate-the-app prompt, the rating card in the feeds, and marketing pop-ups. |
 | Hide betting | ESPN | Betting odds, My Bets, the ESPN BET section of the More tab, sportsbook promotions, and DraftKings account linking. |
 | Hide betting odds | MLB | The betting-odds section on the scores sheet, its toggle, and its legal disclaimer. |
-| Hide prompts and pop-ups | MLB | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: The Qualtrics surveys and the Play Store rating pop-up they lead to. |
+| Hide prompts and pop-ups | MLB | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: The Qualtrics surveys and the Play Store rating pop-up they lead to. |
 | Hide premium upsells | Moviebase | The Premium screen that opens on its own at launch and after sign-in. Premium still opens from Settings and the app's buttons. |
 | Hide upgrade prompts | Paramount+ | The plan-upgrade pop-ups Paramount+ shows on the home screen at launch. Other notices, such as the payment, price-change, and stream-limit messages, still show. Premium content stays locked. Not yet confirmed on a device. |
 | Hide upsell messages | HBO Max | The pop-up messages that advertise a plan upgrade or an add-on. Messages about billing, price changes, consent, and notifications still show, and so do the upgrade prompts on titles your plan does not include. Not yet confirmed on a device. |
-| Hide prompts and pop-ups | NBC News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Iterate surveys and the rate-the-app prompt. |
-| Hide prompts and pop-ups | Walgreens | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Medallia surveys and the rate-the-app dialog on the home screen. |
+| Hide prompts and pop-ups | NBC News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: Iterate surveys and the rate-the-app prompt. |
+| Hide prompts and pop-ups | Walgreens | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: Medallia surveys and the rate-the-app dialog on the home screen. |
 | Hide creator videos | Walmart | The "Featured in videos" sections from content creators on item pages and the video carousels on the home and membership pages. |
 | Hide live listings | eBay | The eBay Live carousels and tiles of live-stream listings, and their auto-playing video previews, wherever they appear: on the Home tab, in recommendations and search, on vertical landing and item pages, and in promoted ads. Ordinary product videos still play. The Live Hub and links that open a stream directly are not changed. |
 | Hide games | CNA | The "CNA Games" card of mini games that CNA places in the middle of a news article. The card is removed, so no empty space is left behind. |

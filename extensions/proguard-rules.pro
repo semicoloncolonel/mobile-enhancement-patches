@@ -184,7 +184,7 @@
     public static java.lang.Object request(java.lang.Object, java.lang.String, java.lang.Object);
 }
 
-# YouTube TV — "Block telemetry". shouldBlock() is called only from injected
+# YouTube TV — "Block YouTube TV analytics & tracking". shouldBlock() is called only from injected
 # smali in the app's HTTP ping service.
 -keep class semicoloncolonel.mobilestream.extension.yttv.privacy.PingFilter {
     public static boolean shouldBlock(android.net.Uri);
@@ -352,7 +352,7 @@
     private static boolean mutePromos();
 }
 
-# CNBC — "Skip ads", "Hide premium promotions", and "Hide newsletter
+# CNBC — "Skip ads", "Hide premium upsells", and "Hide newsletter
 # pop-ups". Called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.cnbc.AdHider {
     public static void hide(android.view.View);

@@ -3,7 +3,7 @@ package semicoloncolonel.mobilestream.extension.cnbc;
 import java.util.List;
 
 /**
- * CNBC "Hide premium promotions": a show's video page lists a "Latest
+ * CNBC "Hide premium upsells": a show's video page lists a "Latest
  * Episodes" heading and, for a viewer without a subscription, a "Premium
  * Content" card that asks them to subscribe. The patch passes each item the
  * page adds through {@link #add}, which drops that card and the heading
