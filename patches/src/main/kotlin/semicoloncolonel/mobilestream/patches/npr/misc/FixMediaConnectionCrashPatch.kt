@@ -26,6 +26,13 @@ internal object KnownCallerFingerprint : Fingerprint(
     parameters = listOf("I", "Ljava/lang/String;"),
 )
 
+// 7.12.0 renames the class and the method, but not the messages it throws.
+internal object RenamedKnownCallerFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("I", "Ljava/lang/String;"),
+    strings = listOf("Caller wasn't found in the system?"),
+)
+
 @Suppress("unused")
 val fixMediaConnectionCrashPatch = bytecodePatch(
     name = "Fix media connection crash",
@@ -35,7 +42,7 @@ val fixMediaConnectionCrashPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        KnownCallerFingerprint.method.apply {
+        (KnownCallerFingerprint.methodOrNull ?: RenamedKnownCallerFingerprint.method).apply {
             val instructions = implementation!!.instructions.toList()
             val newException = instructions.indexOfFirst {
                 it.opcode == Opcode.NEW_INSTANCE &&

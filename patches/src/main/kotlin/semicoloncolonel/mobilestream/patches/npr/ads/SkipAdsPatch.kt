@@ -12,7 +12,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import semicoloncolonel.mobilestream.patches.npr.shared.Constants
 import semicoloncolonel.mobilestream.patches.npr.shared.NPR_WEB_CLEANUP
-import semicoloncolonel.mobilestream.patches.npr.shared.WebViewPageFingerprint
+import semicoloncolonel.mobilestream.patches.npr.shared.callsMethod
+import semicoloncolonel.mobilestream.patches.npr.shared.webViewPageMethod
 
 // NPR 7.10.0. The app's org.npr classes keep their names.
 //
@@ -53,6 +54,19 @@ internal object VideoMediaItemFingerprint : Fingerprint(
     returnType = "Landroidx/media3/common/MediaItem;",
 )
 
+// 7.12.0 renames these classes, methods, and fields. The bid request keeps its
+// log message, the bind method is the one in the same class that sets the ad
+// unit, and the media item keeps its null-check message.
+internal object RenamedSponsorshipBidFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("calling initiateBidRequests "),
+)
+
+internal object RenamedVideoMediaItemFingerprint : Fingerprint(
+    strings = listOf("rec", "setMediaId(...)"),
+    custom = { method, _ -> method.parameterTypes.size == 1 },
+)
+
 @Suppress("unused")
 val skipAdsPatch = bytecodePatch(
     name = "Skip ads",
@@ -64,27 +78,44 @@ val skipAdsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        WebViewPageFingerprint.method.addInstruction(
+        webViewPageMethod().addInstruction(
             0,
             "invoke-static { p0 }, $NPR_WEB_CLEANUP->hideAds(Landroid/webkit/WebView;)V",
         )
 
-        SponsorshipBindFingerprint.method.addInstructions(
+        val bid = SponsorshipBidFingerprint.methodOrNull ?: RenamedSponsorshipBidFingerprint.method
+        val bind = SponsorshipBindFingerprint.methodOrNull
+            ?: mutableClassDefBy(bid.definingClass).methods.singleOrNull {
+                it.returnType == "V" && it.parameterTypes.size == 1 && it.callsMethod("setAdUnitId")
+            } ?: throw PatchException("Sponsorship bind method not found")
+        // The slot's root is the only ViewGroup the bind method reads.
+        val rootView = bind.implementation!!.instructions.firstNotNullOfOrNull {
+            ((it as? ReferenceInstruction)?.reference as? FieldReference)
+                ?.takeIf { field -> field.definingClass == bid.definingClass && field.type == "Landroid/view/ViewGroup;" }
+        } ?: throw PatchException("Sponsorship root view not found")
+        bind.addInstructions(
             0,
             """
-                iget-object v0, p0, $VIEW_HOLDER->rootView:Landroid/view/ViewGroup;
+                iget-object v0, p0, $rootView
                 invoke-static { v0 }, Lsemicoloncolonel/mobilestream/extension/npr/AdRowCollapser;->collapse(Landroid/view/View;)V
                 return-void
             """,
         )
-        SponsorshipBidFingerprint.method.addInstructions(0, "return-void")
+        bid.addInstructions(0, "return-void")
 
-        VideoMediaItemFingerprint.method.apply {
+        (VideoMediaItemFingerprint.methodOrNull ?: RenamedVideoMediaItemFingerprint.method).apply {
             val instructions = implementation!!.instructions.toList()
-            val index = instructions.indexOfFirst {
+            val named = instructions.indexOfFirst {
                 it.opcode == Opcode.IGET_OBJECT &&
                     ((it as ReferenceInstruction).reference as FieldReference).name == "sponsorshipRelatedUrl"
             }
+            // Renamed: the ad tag is the one value that is read, checked for null,
+            // and only then turned into a new object.
+            val index = if (named != -1) named else instructions.indices.firstOrNull { i ->
+                instructions[i].opcode == Opcode.IGET_OBJECT &&
+                    instructions.getOrNull(i + 1)?.opcode == Opcode.IF_EQZ &&
+                    instructions.getOrNull(i + 2)?.opcode == Opcode.NEW_INSTANCE
+            } ?: -1
             if (index == -1) throw PatchException("sponsorshipRelatedUrl read not found in recToMediaItem")
             val register = (instructions[index] as TwoRegisterInstruction).registerA
             replaceInstruction(index, "const/4 v$register, 0x0")
