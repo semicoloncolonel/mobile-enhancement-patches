@@ -71,6 +71,20 @@
 * Add Instabridge for root mounts, with ad and analytics patches ([4cba32c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4cba32c29fd7e80e5f037e8e515029f8f3649991))
 * **release:** Begin the 1.5.0 dev line ([e2f833c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e2f833c1c360a0c59f2f1f8c5d94edf491063caf))
 
+## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)
+
+### The Athletic
+
+- **Skip ads** now removes the ads in articles and live blogs, on 13.160.0 through 13.163.0.
+- **Skip ads** removes the ads in the feeds on 13.163.0 again, and no longer leaves empty boxes where the ads were.
+
+### The New York Times
+
+- **Skip ads** now removes the ads in the Home feed and in articles.
+- **Hide upsell pop-ups** now also removes the offer link next to the days left in a free trial.
+
+To get these changes, patch the app again with 1.4.3.
+
 ## [1.4.2](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.1...v1.4.2) (2026-12-23)
 
 
