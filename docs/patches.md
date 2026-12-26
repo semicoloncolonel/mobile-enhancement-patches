@@ -50,6 +50,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - The Athletic: the banner and native ads in feeds and articles, which collapse their slots, and the video ads before videos. Not yet confirmed by someone who sees ads.
 - The Business Times: the ad banners in articles, the promotional boxes between paragraphs, such as "The Business Times Insights," the Taboola "Recommendations" grid at the end of an article, and the full-screen ad shown on launch.
 - The Daily Wire: the banner ads and their "Advertisement" slots, including the one pinned to the top of articles, and the pre-roll before videos. Members-only content stays locked.
+- The New York Times: the ads in the Home feed, articles, sections, and slideshows, with no empty box left in their place.
 - The Washington Post: the ads and their "Advertisement" slots in the section fronts and in articles. The ad rows are left out of the feed, so no blank space remains where they were. Subscriber articles stay locked.
 - Truth Social: sponsored Truths, boosted posts (paid promotions marked "Boosted"), the other ads placed in the feeds, Google ads, the top banner ad, and the ad on a post's detail page.
 - USA TODAY: the ads in the section fronts, articles, galleries, and videos, Taboola recommendations, and the ad-free upsells. It turns on the app's own ad-free mode, so premium articles stay locked and Settings may show you as ad-free.
