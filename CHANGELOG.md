@@ -1,3 +1,10 @@
+# [1.5.0-dev.10](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.9...v1.5.0-dev.10) (2026-12-26)
+
+
+### Bug Fixes
+
+* Support MicroG 8 in every app that signs in through GmsCore ([51cbdfd](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/51cbdfd58cdd1c7d415fa2835e0db7a5c387ca90))
+
 # [1.5.0-dev.9](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.8...v1.5.0-dev.9) (2026-12-26)
 
 
