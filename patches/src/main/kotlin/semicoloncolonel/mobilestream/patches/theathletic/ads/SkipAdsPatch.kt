@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.theathletic.ads
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
@@ -12,8 +11,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 
@@ -26,17 +23,14 @@ import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 // - A live blog loads from its address, so its ad slots are hidden once the
 //   page has loaded. The patch adds that to the style the app puts on the page.
 //
-// The app also has a switch for ads in each place: ADS_ON_ARTICLE,
-// ADS_ON_LIVE_BLOG, and one for each kind of feed. Every switch is read through
-// one shared method, which is found from the article request. The patch makes it
-// answer false for the ADS_ON_ switches. Other switches are read as before. The
-// web pages do not follow these switches, so they need the changes above.
-//
-// Banner and native ads in feeds also load through one method, which the patch
-// stops as well. It is found by the consent preferences it sets before an ad
+// Banner and native ads in feeds load through one method, which the patch
+// stops. It is found by the consent preferences it sets before an ad
 // request, and by the AdManagerAdView for the request. The app checks the
 // request there and, when data is missing, reports that the ad failed and
-// requests nothing. The check differs between versions:
+// requests nothing. The feed collapses a slot only after that report. Do not
+// turn off the app's own ADS_ON_ switches instead: the feed then never gets the
+// report, and it keeps an empty "Advertisement" box. The check differs between
+// versions:
 // - Up to 13.162.0, the first flag the method reads says whether the request
 //   has its privacy data.
 // - From 13.163.0, the method checks that the targeting has all the required
@@ -54,14 +48,6 @@ internal object LoadAdFingerprint : Fingerprint(
             } == true
     },
 )
-
-internal object ArticleRequestFingerprint : Fingerprint(
-    definingClass = "Lcom/theathletic/article/component/data/ArticleRepository;",
-    custom = { method, _ -> method.implementation?.instructions?.any { it.readsArticleAdSwitch() } == true },
-)
-
-private fun Instruction.readsArticleAdSwitch() = opcode == Opcode.SGET_OBJECT &&
-    ((this as ReferenceInstruction).reference as FieldReference).name == "ADS_ON_ARTICLE"
 
 internal object LoadArticlePageFingerprint : Fingerprint(
     definingClass = "Lcom/theathletic/article/ui/webview/ArticleWebView;",
@@ -94,31 +80,6 @@ val skipAdsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
-        // The call that follows the article switch is the shared method that reads every switch.
-        val articleRequest = ArticleRequestFingerprint.method.implementation!!.instructions.toList()
-        val switchRead = articleRequest[articleRequest.indexOfFirst { it.readsArticleAdSwitch() } + 1]
-        val reader = (switchRead as? ReferenceInstruction)?.reference as? MethodReference
-        if (reader == null || reader.returnType != "Z" || reader.parameterTypes.size != 1) {
-            throw PatchException("Ad switch read not found")
-        }
-        mutableClassDefBy(reader.definingClass).methods.single {
-            it.name == reader.name && it.returnType == "Z" && it.parameterTypes.map(Any::toString) == reader.parameterTypes.map(Any::toString)
-        }.addInstructionsWithLabels(
-            0,
-            """
-                invoke-virtual { p1 }, Ljava/lang/Object;->toString()Ljava/lang/String;
-                move-result-object v0
-                const-string v1, "ADS_ON_"
-                invoke-virtual { v0, v1 }, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-                move-result v0
-                if-eqz v0, :other_switch
-                const/4 v0, 0x0
-                return v0
-                :other_switch
-                nop
-            """,
-        )
-
         LoadArticlePageFingerprint.method.apply {
             val result = implementation!!.instructions.indexOfFirst { it.readsArticlePage() } + 1
             val page = (implementation!!.instructions.elementAt(result) as OneRegisterInstruction).registerA
@@ -145,7 +106,7 @@ val skipAdsPatch = bytecodePatch(
                 val register = (implementation!!.instructions.elementAt(index) as OneRegisterInstruction).registerA
                 replaceInstruction(
                     index,
-                    "const-string v$register, \"px; } .ad-container, .ad-wrapper { display: none !important; }';" +
+                    "const-string v$register, \"px; } div[data-live-blog-ad-slot], .ad-wrapper { display: none !important; }';" +
                         "document.head.appendChild(style);\"",
                 )
             }
