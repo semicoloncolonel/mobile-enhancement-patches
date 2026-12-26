@@ -153,7 +153,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide Waze bar | NPR | Turns off the "Drive with Waze" bar by default. You can turn it back on in the app's settings. |
 | Hide prompts and pop-ups | Recreation.gov | **Rating prompt**: The rate-the-app prompt after checkout. It also stops Google Play's rate-this-app sheet. |
 | Hide follow upsell | Substack | The "Follow" upsell card shown under notes in the Notes feed. |
-| Hide upsell pop-ups | The New York Times | The full-screen subscription takeover and the promo banner at the top. |
+| Hide upsell pop-ups | The New York Times | The full-screen subscription takeover, the promo banner at the top, and the offer link next to the free trial's day count. |
 | Hide upsells | Bumble, Bumble For Friends | Off by default. The cards and pop-ups that sell Premium, Premium+, Boost, Spotlight, SuperSwipe and credits, including flash sales, discounts, win-back offers, the scratch card game, and the premium nudges in chat. Safety, verification, moderation, block and report, photo blur, quota, purchase and subscription notices are kept. Paid features stay locked, and a paywall you open yourself may not show while this is on. Untested on a device. |
 | Hide prompts and pop-ups | The Economist | **Update prompt**: The sheet that asks you to update the app. **Marketing pop-ups**: In-app marketing messages. Push notifications and the paywall are not affected. |
 | Hide prompts and pop-ups | The Washington Post | **Rating prompt**: Google Play's rate-this-app sheet. **Marketing pop-ups**: In-app marketing messages, such as subscription offers, and the subscribe banner on the home page. |
