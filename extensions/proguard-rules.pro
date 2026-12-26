@@ -221,6 +221,10 @@
 # article WebViewClient's onPageFinished.
 -keep class semicoloncolonel.mobilestream.extension.cbsnews.ArticleAdHider { public static *; }
 
+# The Athletic — "Skip ads". withoutAds() is called only from injected smali
+# where the article page is passed to its WebView.
+-keep class semicoloncolonel.mobilestream.extension.theathletic.ArticlePage { public static *; }
+
 # ABC News — "Mask live ad breaks". Called only from injected smali in
 # BreakEventProcessor and ComponentActivity.onCreate.
 -keep class semicoloncolonel.mobilestream.extension.abcnews.LiveBreakMask { public static *; }
