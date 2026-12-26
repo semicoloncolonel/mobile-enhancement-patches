@@ -3,10 +3,13 @@ package semicoloncolonel.mobilestream.patches.npr.misc
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -14,7 +17,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import semicoloncolonel.mobilestream.patches.npr.shared.Constants
+import semicoloncolonel.mobilestream.patches.npr.shared.callsMethod
 
 // NPR 7.10.0.
 //
@@ -28,12 +34,20 @@ import semicoloncolonel.mobilestream.patches.npr.shared.Constants
 // story links to donate elsewhere in the app are not changed.
 
 private const val WAZE_PREF = "Lorg/npr/one/waze/data/repo/WazePrefLiveData;"
+private const val MATERIAL_BUTTON = "Lcom/google/android/material/button/MaterialButton;"
 private const val DONATE_HIDER = "Lsemicoloncolonel/mobilestream/extension/npr/DonateButtonHider;"
 
 internal object WazePrefFingerprint : Fingerprint(
     definingClass = WAZE_PREF,
     name = "<init>",
     strings = listOf("org.npr.one.waze.enable_bar"),
+)
+
+// 7.12.0 renames NPR's own classes, but not its strings or resource names.
+internal object RenamedWazePrefFingerprint : Fingerprint(
+    name = "<init>",
+    strings = listOf("org.npr.one.waze.enable_bar"),
+    custom = { method, _ -> method.callsMethod("getBoolean") },
 )
 
 internal object StationModuleDonateFingerprint : Fingerprint(
@@ -49,6 +63,25 @@ internal object StationPageViewCreatedFingerprint : Fingerprint(
                 ((it as ReferenceInstruction).reference as FieldReference).name == "bDonate"
         } == true && method.name == "onViewCreated"
     },
+)
+
+// 7.12.0. Home's live-station module looks up its Donate button when it is made.
+internal object RenamedStationModuleFingerprint : Fingerprint(
+    name = "<init>",
+    parameters = listOf("Landroid/content/Context;"),
+    custom = { method, _ -> method.donateButtonField() != null },
+)
+
+internal object RenamedStationPageFingerprint : Fingerprint(
+    definingClass = "Lorg/npr/one/station/detail/view/StationDetailFragment;",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+    custom = { method, _ -> method.donateButtonField() != null },
+)
+
+// 7.12.0. The entity that holds your station's donation link.
+internal object UserOrgEntityFingerprint : Fingerprint(
+    name = "toString",
+    strings = listOf("UserOrgEntity(orgId=", ", donationUrl="),
 )
 
 // The Home top bar's Donate button is shown when your station has a donation
@@ -70,16 +103,42 @@ internal object TopBarDonateFingerprint : Fingerprint(
     },
 )
 
+// 7.12.0. The name is short, so it is matched as the whole string.
+internal object RenamedStreamDonateStateFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    custom = { method, _ -> method.donateStateIndex() != -1 },
+)
+
 internal object StreamDonateStateFingerprint : Fingerprint(
     strings = listOf("DONATE"),
     custom = { method, _ -> method.readsField("donationUrl") },
 )
 
-private fun com.android.tools.smali.dexlib2.iface.Method.readsField(name: String) =
+private fun Method.readsField(name: String) =
     implementation?.instructions?.any {
         it.opcode == Opcode.IGET_OBJECT &&
             ((it as ReferenceInstruction).reference as FieldReference).name == name
     } == true
+
+/** The index of the store that follows the lookup of the donateButton view, or -1. */
+private fun Method.donateButtonStore(): Int {
+    val instructions = implementation?.instructions?.toList() ?: return -1
+    val lookup = instructions.indexOfFirst {
+        it.opcode == Opcode.SGET && ((it as ReferenceInstruction).reference as FieldReference).name == "donateButton"
+    }
+    if (lookup == -1) return -1
+    return (lookup + 1..minOf(lookup + 8, instructions.lastIndex))
+        .firstOrNull { instructions[it].opcode == Opcode.IPUT_OBJECT } ?: -1
+}
+
+private fun Method.donateButtonField() = donateButtonStore().takeIf { it != -1 }?.let {
+    (implementation!!.instructions.elementAt(it) as ReferenceInstruction).reference as FieldReference
+}
+
+private fun Method.donateStateIndex() = implementation?.instructions?.indexOfFirst {
+    it.opcode == Opcode.CONST_STRING &&
+        ((it as ReferenceInstruction).reference as StringReference).string == "DONATE"
+} ?: -1
 
 /** Replaces the first read of [field] with null. */
 private fun MutableMethod.nullFieldRead(field: String) {
@@ -102,7 +161,7 @@ val hideWazeBarPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        WazePrefFingerprint.method.apply {
+        (WazePrefFingerprint.methodOrNull ?: RenamedWazePrefFingerprint.method).apply {
             val instructions = implementation!!.instructions.toList()
             val getBoolean = instructions.indexOfFirst {
                 it.opcode == Opcode.INVOKE_INTERFACE &&
@@ -133,6 +192,11 @@ val hideDonateButtonsPatch = bytecodePatch(
     extendWith("extensions/extension.mpe")
 
     execute {
+        if (StationModuleDonateFingerprint.methodOrNull == null) {
+            hideRenamedDonateButtons()
+            return@execute
+        }
+
         // Home's live-station module hides its button when there is no handler.
         StationModuleDonateFingerprint.method.nullFieldRead("donateClickHandler")
 
@@ -153,5 +217,81 @@ val hideDonateButtonsPatch = bytecodePatch(
 
         // Home top bar.
         TopBarDonateFingerprint.method.nullFieldRead("donationUrl")
+    }
+}
+
+/** 7.12.0: the same four buttons, found without NPR's own names. */
+private fun BytecodePatchContext.hideRenamedDonateButtons() {
+    // Home's live-station module hides its button when there is no handler:
+    // the handler is read, then the button, and then the handler is checked.
+    val module = RenamedStationModuleFingerprint.method
+    val button = module.donateButtonField()!!
+    var hidden = 0
+    mutableClassDefBy(module.definingClass).methods.filter { it.name != "<init>" }.forEach { method ->
+        val instructions = method.implementation?.instructions?.toList() ?: return@forEach
+        val read = instructions.indices.firstOrNull { i ->
+            instructions[i].opcode == Opcode.IGET_OBJECT &&
+                ((instructions[i] as ReferenceInstruction).reference as FieldReference).let {
+                    it.name == button.name && it.definingClass == button.definingClass
+                } && instructions.getOrNull(i + 1)?.opcode == Opcode.IF_NEZ
+        } ?: return@forEach
+        val handler = (instructions[read + 1] as OneRegisterInstruction).registerA
+        method.addInstruction(read + 1, "const/16 v$handler, 0x0")
+        hidden++
+    }
+    if (hidden != 1) throw PatchException("Station module's donate handler check: expected 1, found $hidden")
+
+    // Station page.
+    RenamedStationPageFingerprint.method.apply {
+        val store = donateButtonStore()
+        val register = (implementation!!.instructions.elementAt(store) as TwoRegisterInstruction).registerA
+        addInstruction(store + 1, "invoke-static/range { v$register .. v$register }, $DONATE_HIDER->hide(Landroid/view/View;)V")
+    }
+
+    // Live stream detail sheet: the donation link is the last value read from
+    // the stream before the button's state is made.
+    RenamedStreamDonateStateFingerprint.method.apply {
+        val instructions = implementation!!.instructions.toList()
+        val index = (donateStateIndex() downTo 0).firstOrNull { i ->
+            instructions[i].opcode == Opcode.IGET_OBJECT &&
+                ((instructions[i] as ReferenceInstruction).reference as FieldReference).type == "Ljava/lang/String;" &&
+                instructions[i + 1].opcode == Opcode.IF_EQZ
+        } ?: throw PatchException("Stream donation link not found")
+        val register = (instructions[index] as TwoRegisterInstruction).registerA
+        replaceInstruction(index, "const/4 v$register, 0x0")
+    }
+
+    // Home top bar: the one place that reads a link from your station and then
+    // shows or hides a button.
+    val station = UserOrgEntityFingerprint.method.definingClass
+    val isLinkRead = { instruction: Instruction ->
+        instruction.opcode == Opcode.IGET_OBJECT &&
+            ((instruction as ReferenceInstruction).reference as FieldReference).let {
+                it.definingClass == station && it.type == "Ljava/lang/String;"
+            }
+    }
+    val topBar = mutableListOf<Pair<String, Method>>()
+    classDefForEach { classDef ->
+        classDef.methods.forEach { method ->
+            if (method.callsMethod("setVisibility") && method.callsMethod("setOnClickListener") &&
+                method.implementation!!.instructions.any(isLinkRead) &&
+                method.implementation!!.instructions.any {
+                    it.opcode == Opcode.CHECK_CAST &&
+                        ((it as ReferenceInstruction).reference as TypeReference).type == MATERIAL_BUTTON
+                }
+            ) {
+                topBar += classDef.type to method
+            }
+        }
+    }
+    val (type, found) = topBar.singleOrNull()
+        ?: throw PatchException("Top bar donate button: expected 1, found ${topBar.size}")
+    mutableClassDefBy(type).methods.single {
+        it.name == found.name && it.returnType == found.returnType &&
+            it.parameterTypes.map { p -> p.toString() } == found.parameterTypes.map { p -> p.toString() }
+    }.apply {
+        val reads = implementation!!.instructions.toList().withIndex().filter { isLinkRead(it.value) }
+        val read = reads.singleOrNull() ?: throw PatchException("Top bar donation link: expected 1, found ${reads.size}")
+        replaceInstruction(read.index, "const/4 v${(read.value as TwoRegisterInstruction).registerA}, 0x0")
     }
 }

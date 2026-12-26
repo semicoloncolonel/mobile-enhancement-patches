@@ -1,10 +1,10 @@
 package semicoloncolonel.mobilestream.patches.npr.privacy
 
-import semicoloncolonel.mobilestream.patches.shared.misc.isOptionOn
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.npr.shared.NPR_WEB_CLEANUP
-import semicoloncolonel.mobilestream.patches.npr.shared.WebViewPageFingerprint
+import semicoloncolonel.mobilestream.patches.npr.shared.webViewPageMethod
+import semicoloncolonel.mobilestream.patches.shared.misc.isOptionOn
 
 // NPR 7.10.0 opens stories and some modules as npr.org pages inside the app.
 // Those pages show OneTrust's cookie banner. The banner is hidden, and once
@@ -19,7 +19,7 @@ internal val optOutOfDataSalePatch = bytecodePatch {
 
     execute {
         if (!isOptionOn(blockAnalyticsPatch, "dataSale")) return@execute
-        WebViewPageFingerprint.method.addInstruction(
+        webViewPageMethod().addInstruction(
             0,
             "invoke-static { p0 }, $NPR_WEB_CLEANUP->rejectCookies(Landroid/webkit/WebView;)V",
         )
