@@ -69,5 +69,5 @@ Moved over one app at a time, during each app's next update test:
 |-----|-------|-------|
 | WSJ | Hide marketing pop-ups (Braze part) | Same result, from the manager instead of the app's listener |
 | Reuters | Hide promotions (Braze part) | Same result |
-| Fox Local | Hide pop-ups and rating prompts (Braze part) | Fox Local blocks the display request, so its listener never runs; the shared hook keeps the listener |
+| Fox Local | Hide prompts and pop-ups (Braze part) | Fox Local blocks the display request, so its listener never runs; the shared hook keeps the listener |
 | Movies Anywhere | Hide prompts and pop-ups | No: the app's listener needs to show some command messages. Keep the app patch |
