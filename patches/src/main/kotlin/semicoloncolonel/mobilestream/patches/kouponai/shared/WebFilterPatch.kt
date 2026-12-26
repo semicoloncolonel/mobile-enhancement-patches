@@ -27,13 +27,23 @@ private const val WEB_VIEW_CLIENT = "Landroid/webkit/WebViewClient;"
 private val INTERCEPT_PARAMETERS = listOf("Landroid/webkit/WebView;", "Landroid/webkit/WebResourceRequest;")
 private val PAGE_PARAMETERS = listOf("Landroid/webkit/WebView;", "Ljava/lang/String;")
 
+internal object RenamedWebViewClientFingerprint : Fingerprint(
+    name = "onRenderProcessGone",
+    strings = listOf("RNCWebViewClient"),
+    custom = { _, classDef -> classDef.superclass == WEB_VIEW_CLIENT },
+)
+
 internal val kouponWebFilterPatch = bytecodePatch {
     extendWith("extensions/extension.mpe")
 
     execute {
+        // 3.1.11 renames React Native's web view clients and moves them to another
+        // package. The main client still logs under its old name.
+        val webViewPackage = RenamedWebViewClientFingerprint.methodOrNull?.definingClass
+            ?.substringBeforeLast('/')?.plus("/") ?: "Lcom/reactnativecommunity/webview/"
         val clients = mutableListOf<String>()
         classDefForEach { classDef ->
-            if (classDef.type.startsWith("Lcom/reactnativecommunity/webview/") &&
+            if (classDef.type.startsWith(webViewPackage) &&
                 classDef.superclass == WEB_VIEW_CLIENT &&
                 classDef.methods.none { it.name == "shouldInterceptRequest" }
             ) {
