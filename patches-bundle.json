@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-26T01:30:25",
-  "description": "## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)\n\n### The Athletic\n\n- **Skip ads** now removes the ads in articles and live blogs, on 13.160.0 through 13.163.0.\n- **Skip ads** removes the ads in the feeds on 13.163.0 again, and no longer leaves empty boxes where the ads were.\n\n### The New York Times\n\n- **Skip ads** now removes the ads in the Home feed and in articles.\n- **Hide upsell pop-ups** now also removes the offer link next to the days left in a free trial.\n\nTo get these changes, patch the app again with 1.4.3.",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.3/patches-1.4.3.mpp",
+  "created_at": "2026-12-26T09:10:43",
+  "description": "## [1.4.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.3...v1.4.4) (2026-12-26)\n\n\n### Bug Fixes\n\n* Support MicroG 8 in every app that signs in through GmsCore ([c93ed6d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c93ed6deabc24c870c66929f88e90c3ea9a05552))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.4/patches-1.4.4.mpp",
   "signature_download_url": "",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

@@ -1,3 +1,10 @@
+## [1.4.4](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.3...v1.4.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* Support MicroG 8 in every app that signs in through GmsCore ([c93ed6d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c93ed6deabc24c870c66929f88e90c3ea9a05552))
+
 ## [1.4.3](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.2...v1.4.3) (2026-12-26)
 
 ### The Athletic
