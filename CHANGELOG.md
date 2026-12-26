@@ -1,3 +1,21 @@
+# [1.5.0-dev.8](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.7...v1.5.0-dev.8) (2026-12-26)
+
+
+### Bug Fixes
+
+* **Koupon:** Support 3.1.11 ([fc9ca4d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/fc9ca4dde39bfbf21caaaac3c3389b15a99e0cb2))
+* **NPR:** Support 7.12.0 ([d53dcf8](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d53dcf8b6fc85b71a2531f9e254c185fd6ccb068))
+* **The Athletic:** Collapse the empty ad slots in feeds and live blogs ([8743c2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8743c2f930612d28e009d5191e48403694833d4e))
+* **The Athletic:** Remove the ads in articles, live blogs, and feeds ([6643451](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/66434513734e4ce17753692a07506b66049e1a79))
+* **The New York Times:** Remove the ads in the Home feed and articles ([9e5d41d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e5d41d8568ee8907f9e8c664e6dc98909279a03))
+* **The New York Times:** Remove the offer link next to the free trial's day count ([d738f7a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d738f7a02830339e7c52455ffc220b6afdf2b06c))
+
+
+### Features
+
+* **Disney+:** Add Change theme (experimental) ([a553735](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a553735271d48838a28542ce0eb90213364393c4))
+* **Disney+:** Add Choose launch video (experimental) ([153d421](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/153d421e67816eff9fd14051a8e14fa284fdd9cd))
+
 # [1.5.0-dev.7](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.6...v1.5.0-dev.7) (2026-12-25)
 
 

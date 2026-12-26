@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-25T20:20:42",
-  "description": "# [1.5.0-dev.7](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.6...v1.5.0-dev.7) (2026-12-25)\n\n\n### Bug Fixes\n\n* testing Medscape 13.6.0.17734323, Substack 3.19.2 ([0fbca08](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0fbca0890cb3bc15d551242b118241acf5a3f931))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.7/patches-1.5.0-dev.7.mpp",
+  "created_at": "2026-12-26T01:30:20",
+  "description": "# [1.5.0-dev.8](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.7...v1.5.0-dev.8) (2026-12-26)\n\n\n### Bug Fixes\n\n* **Koupon:** Support 3.1.11 ([fc9ca4d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/fc9ca4dde39bfbf21caaaac3c3389b15a99e0cb2))\n* **NPR:** Support 7.12.0 ([d53dcf8](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d53dcf8b6fc85b71a2531f9e254c185fd6ccb068))\n* **The Athletic:** Collapse the empty ad slots in feeds and live blogs ([8743c2f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8743c2f930612d28e009d5191e48403694833d4e))\n* **The Athletic:** Remove the ads in articles, live blogs, and feeds ([6643451](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/66434513734e4ce17753692a07506b66049e1a79))\n* **The New York Times:** Remove the ads in the Home feed and articles ([9e5d41d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e5d41d8568ee8907f9e8c664e6dc98909279a03))\n* **The New York Times:** Remove the offer link next to the free trial's day count ([d738f7a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d738f7a02830339e7c52455ffc220b6afdf2b06c))\n\n\n### Features\n\n* **Disney+:** Add Change theme (experimental) ([a553735](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a553735271d48838a28542ce0eb90213364393c4))\n* **Disney+:** Add Choose launch video (experimental) ([153d421](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/153d421e67816eff9fd14051a8e14fa284fdd9cd))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.8/patches-1.5.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.7",
+  "version": "1.5.0-dev.8",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
