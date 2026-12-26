@@ -126,7 +126,7 @@ paywall, and the patch does not touch any of those paths.
 | C-SPAN Now "Skip cookies" | Yes | Its call-site rewrite becomes unnecessary. |
 | MS NOW "Block analytics" `dataSale` option | Yes | The app saves "Allow All" only when `shouldShowBanner()` is true; the hook answers first and returns false. |
 | NBC News "Block analytics" `dataSale` option | Probably | The once-per-install reject covers the same gap. NBC's own `optOutOfSaleOfData` may set NBC-side flags too; confirm on a device first. |
-| Al Jazeera "Skip cookie settings" | No, not as is | It keeps Functional on for embedded posts. With both enabled, the shared hook rejects first, the banner is no longer due, and Al Jazeera's patch then skips turning Functional back on. The shared patch needs a "keep functional" option (the Al Jazeera code finds the group by name) before it can replace this. |
+| Al Jazeera "Skip cookies" | No, not as is | It keeps Functional on for embedded posts. With both enabled, the shared hook rejects first, the banner is no longer due, and Al Jazeera's patch then skips turning Functional back on. The shared patch needs a "keep functional" option (the Al Jazeera code finds the group by name) before it can replace this. |
 | AP News "Skip ad personalization" | No | The welcome gate is AP's own fragment. The shared patch would only make the OneTrust save underneath it a rejection. |
 | CNN `dataSale` option | No | No OneTrust SDK in the app. |
 | CNBC "Fix launch with DNS blockers" | No | Unrelated: it handles a failed download. |
