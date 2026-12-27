@@ -160,6 +160,8 @@ public final class TrackerBlocker {
             // Hinge (10.15.0). Split's flag hosts (sdk, auth, streaming) are left alone.
             "events.split.io", // Split impressions and tracked events
             "telemetry.split.io", // Split SDK telemetry
+            // Taimi (5.1.437). track.taimi.com is left alone: it also registers the install and push token.
+            "metrics.taimi.com", // Taimi's performance metrics
             // Fandango at Home (10.24)
             "kochava.kvaedit.site", "kochava.dewrain.life", // Kochava fallback hosts
             "kvaedit.site", "dewrain.life", "dewrain.site", "dewrain.world", // Kochava rotating failover domains
