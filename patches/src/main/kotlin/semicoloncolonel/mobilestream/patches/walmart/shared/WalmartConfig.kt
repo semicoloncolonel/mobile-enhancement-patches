@@ -12,13 +12,37 @@ internal const val WALMART_FILTER = "Lsemicoloncolonel/mobilestream/extension/sh
 
 private const val CONFIG_PACKAGE = "Lglass/platform/config/"
 
+private const val WALMART_SWITCHES = "Lsemicoloncolonel/mobilestream/extension/walmart/WalmartSwitches;"
+
 /**
  * Makes Walmart's config API answer false for every key that [filterMethod]
- * (a static `(Ljava/lang/String;)Z` on ShoppingAdsFilter) accepts. Each
- * implementation of the config API's getBoolean(String, Z) is gated, so the
- * key reads as off wherever the app asks for it.
+ * (a static `(Ljava/lang/String;)Z` on ShoppingAdsFilter) accepts.
  */
-internal fun BytecodePatchContext.forceWalmartFlagsOff(filterMethod: String) {
+internal fun BytecodePatchContext.forceWalmartFlagsOff(filterMethod: String) = gateWalmartFlags(
+    """
+        invoke-static/range { p1 .. p1 }, $WALMART_FILTER->$filterMethod(Ljava/lang/String;)Z
+        move-result v0
+        if-eqz v0, :msp_orig
+        const/4 v0, 0x0
+        return v0
+    """.trimIndent(),
+)
+
+/** Makes Walmart's config API answer for the keys that WalmartSwitches.value has an answer for. */
+internal fun BytecodePatchContext.setWalmartSwitches() = gateWalmartFlags(
+    """
+        invoke-static/range { p1 .. p1 }, $WALMART_SWITCHES->value(Ljava/lang/String;)I
+        move-result v0
+        if-ltz v0, :msp_orig
+        return v0
+    """.trimIndent(),
+)
+
+/**
+ * Puts [gate] in front of each implementation of the config API's
+ * getBoolean(String, Z), so its answer holds wherever the app asks for a key.
+ */
+private fun BytecodePatchContext.gateWalmartFlags(gate: String) {
     // The config API interface: the one in glass.platform.config.api with getBoolean(String, Z).
     val interfaces = mutableSetOf<String>()
     classDefForEach { classDef ->
@@ -38,17 +62,7 @@ internal fun BytecodePatchContext.forceWalmartFlagsOff(filterMethod: String) {
                 classDef.interfaces.any { it in interfaces }
         },
         { it.name == "getBoolean" && it.hasSignature("Z", "Ljava/lang/String;", "Z") },
-    ) { method ->
-        method.prependGate(
-            """
-                invoke-static/range { p1 .. p1 }, $WALMART_FILTER->$filterMethod(Ljava/lang/String;)Z
-                move-result v0
-                if-eqz v0, :msp_orig
-                const/4 v0, 0x0
-                return v0
-            """.trimIndent(),
-        )
-    }
+    ) { method -> method.prependGate(gate) }
     if (gated == 0) throw PatchException("Walmart config getBoolean not found")
 }
 
