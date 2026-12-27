@@ -149,7 +149,7 @@
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.ShoppingAdsFilter {
     public static *;
 }
-# Walmart — Shopping list tools, In-store tools, and Price history. Their entry
+# Walmart — Shopping list tools, In-store tools, Price history, and Price check. Their entry
 # points are called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.walmart.** {
     public static *;
