@@ -272,6 +272,8 @@ class FakeGitHub:
         self.issues = {i["number"]: {"state": "OPEN", "body": "", **i} for i in issues}
         self.created = []
         self.fail_closed_list = False
+        self.fail_open_list = False
+        self.fail_details = False
 
     def close(self, number, closer):
         self.issues[number].update(state="CLOSED", closer=closer)
@@ -282,9 +284,11 @@ class FakeGitHub:
     def gh(self, *args, stdin=None):
         options = dict(zip(args, args[1:]))
         if args[0] == "api":
+            if self.fail_details:
+                return ""
             return self.issues[int(args[1].rsplit("/", 1)[-1])]["closer"] + "\n"
         if args[:2] == ("issue", "list"):
-            if options["--state"] == "closed" and self.fail_closed_list:
+            if self.fail_closed_list if options["--state"] == "closed" else self.fail_open_list:
                 return ""
             return json.dumps([i for i in self.issues.values() if i["state"] == options["--state"].upper()])
         if args[:2] == ("issue", "create"):
@@ -337,6 +341,22 @@ class RepeatIssueTest(unittest.TestCase):
         released = {**self.INTERNATIONAL, "pinned": "17.6.0", "status": "up to date"}
         github.sync([self.US, released], {**self.STABLE, "com.cbs.ca": "17.6.0"})
         self.assertEqual(github.open_titles(), [])
+
+    def test_nothing_is_opened_when_who_closed_an_issue_cannot_be_read(self):
+        github = FakeGitHub({"number": 704, "title": self.TITLE, "body": "- Package: `com.cbs.ca`\n"})
+        github.close(704, "User")
+        github.fail_details = True
+        github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.created, [])
+
+    def test_nothing_is_opened_when_the_open_issues_cannot_be_read(self):
+        github = FakeGitHub({"number": 706, "title": self.TITLE, "body": "- Package: `com.cbs.ca`\n"})
+        github.fail_open_list = True
+        github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.created, [])
+        github.fail_open_list = False
+        github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.open_titles(), [self.TITLE])
 
     def test_version_a_person_closed_is_not_reported_again(self):
         for title in ("App update: Paramount+ 17.6.0", self.TITLE):

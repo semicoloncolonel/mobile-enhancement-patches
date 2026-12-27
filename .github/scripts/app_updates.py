@@ -815,15 +815,19 @@ def issue_version(issue, r):
 
 
 def closed_by_person(r, closed):
-    """The number of an issue for this app and version that a person closed, or None.
+    """Why a closed issue stops a new one for this app and version, or None: a
+    person closed it, or GitHub did not say who did.
     An issue the check closed itself does not count: it closes one for an Android
     TV build, and the phone build can follow with the same version."""
     for issue in closed:
         if issue_version(issue, r) != r["latest"]:
             continue
         closer = gh("api", f"repos/{{owner}}/{{repo}}/issues/{issue['number']}", "--jq", ".closed_by.type").strip()
+        if not closer:
+            # The next run tries again. Opening an issue now could repeat this one.
+            return f"who closed issue {issue['number']} could not be read"
         if closer == "User":
-            return issue["number"]
+            return f"issue {issue['number']} for it was closed by a person"
     return None
 
 
@@ -836,8 +840,13 @@ def sync_issues(results, owner, stable=None):
     # Colors and descriptions come from .github/labels.json; this only fills in a missing label.
     for label in (ISSUE_LABEL, REVIEW_LABEL, READY_LABEL, TESTING_LABEL, RELEASED_LABEL):
         subprocess.run(["gh", "label", "create", label], capture_output=True, text=True)
-    issues = json.loads(gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--limit", "500",
-                           "--json", "number,title,body") or "[]")
+    listing = gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--limit", "500",
+                 "--json", "number,title,body")
+    if not listing:
+        # An empty list prints "[]", so no output means the request failed.
+        print("The open issues could not be read, so no issue is changed in this run.", flush=True)
+        return
+    issues = json.loads(listing)
     closed = None
     for r in results:
         mine = [(i, version) for i in issues if (version := issue_version(i, r)) is not None]
@@ -893,9 +902,8 @@ def sync_issues(results, owner, stable=None):
                 closed = json.loads(listing) if listing else False
             if closed is False:
                 continue
-            if number := closed_by_person(r, closed):
-                print(f"{r['name']}: not opening an issue for {r['latest']}, issue {number} for it was closed "
-                      "by a person", flush=True)
+            if reason := closed_by_person(r, closed):
+                print(f"{r['name']}: not opening an issue for {r['latest']}, {reason}", flush=True)
                 continue
             url = gh("issue", "create", "--title", title, "--label", ISSUE_LABEL, "--body-file", "-",
                      stdin=issue_body(r)).strip()
