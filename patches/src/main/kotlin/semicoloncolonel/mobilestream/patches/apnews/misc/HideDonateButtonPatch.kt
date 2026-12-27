@@ -46,7 +46,7 @@ internal object ZephrProfileToStringFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hideDonateButtonPatch = bytecodePatch(
-    name = "Hide donate button",
+    name = "Hide donate buttons",
     description = "Removes the Donate link from Top Stories and the Donate card from the account screen.",
 ) {
     category("Interface")

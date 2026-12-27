@@ -10,8 +10,8 @@ import semicoloncolonel.mobilestream.patches.walmart.shared.hideWalmartSponsored
 @Suppress("unused")
 val hideSponsoredListingsPatch = bytecodePatch(
     name = "Hide sponsored listings",
-    description = "Removes sponsored products from Sam's Club's search results and category pages, " +
-        "and turns off sponsored carousels, banners, and video.",
+    description = "Removes sponsored products from search and category pages, and sponsored carousels, banners, " +
+        "and videos.",
 ) {
     category("Ads")
     compatibleWith(Constants.COMPATIBILITY)

@@ -22,7 +22,7 @@ object Constants {
         )
     )
 
-    // Skip "Are you still watching?" and Auto-skip were built against 10.48.0
+    // Hide "Are you still watching?" and Auto-skip were built against 10.48.0
     // and checked on it only.
     val PLAYER_FEATURES_COMPATIBILITY = Compatibility(
         name = "Tubi",

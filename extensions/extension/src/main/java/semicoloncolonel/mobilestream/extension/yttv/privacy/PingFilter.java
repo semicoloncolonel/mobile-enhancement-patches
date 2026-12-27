@@ -5,7 +5,7 @@ import android.util.Log;
 
 /**
  * Decides which of YouTube TV's HTTP pings to drop. Every ping goes through
- * one method of the app's ping service, which "Block telemetry" hooks.
+ * one method of the app's ping service, which "Block YouTube TV analytics & tracking" hooks.
  *
  * Dropped: quality-of-experience reports (device model, chip, battery,
  * network, and buffer health), attestation and timing reports, reliability

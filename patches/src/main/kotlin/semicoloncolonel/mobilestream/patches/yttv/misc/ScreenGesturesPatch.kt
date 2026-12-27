@@ -20,8 +20,7 @@ import semicoloncolonel.mobilestream.patches.yttv.shared.Constants
 @Suppress("unused")
 val screenGesturesPatch = bytecodePatch(
     name = "Volume and brightness sliders",
-    description = "While the player is fullscreen, slide up and down to change the volume on the right side and the " +
-        "screen brightness on the left. All the way down is mute for volume and automatic for brightness. " +
+    description = "In fullscreen, slide up and down on the right side for volume and on the left for brightness. " +
         "The brightness change applies only inside YouTube TV.",
     default = false,
 ) {

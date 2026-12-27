@@ -18,7 +18,7 @@ internal const val AUTO_SKIP = "Lsemicoloncolonel/mobilestream/extension/shared/
 internal const val AUTO_SKIP_TITLE = "Auto-skip (experimental)"
 
 internal const val AUTO_SKIP_DESCRIPTION = "Presses the player's Skip Intro and Skip Recap buttons when they " +
-    "appear. Each can be turned off on its own. Experimental and not yet confirmed on a device."
+    "appear. Each can be turned off on its own. Not yet confirmed on a device."
 
 private fun autoSkipStub(name: String) = Fingerprint(definingClass = AUTO_SKIP, name = name, returnType = "Z")
 

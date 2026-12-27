@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.shared.misc
 import semicoloncolonel.mobilestream.patches.walmart.shared.Constants as Walmart
 import semicoloncolonel.mobilestream.patches.walgreens.shared.Constants as Walgreens
 import semicoloncolonel.mobilestream.patches.retailmenot.shared.Constants as RetailMeNot
+import semicoloncolonel.mobilestream.patches.slickdeals.shared.Constants as Slickdeals
 import semicoloncolonel.mobilestream.patches.kouponai.shared.Constants as Koupon
 import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants as DealSeek
 import semicoloncolonel.mobilestream.patches.dealnews.shared.Constants as DealNews
@@ -30,7 +31,6 @@ import semicoloncolonel.mobilestream.patches.costco.shared.Constants as Costco
 import semicoloncolonel.mobilestream.patches.disney.shared.Constants as Disney
 import semicoloncolonel.mobilestream.patches.espn.shared.Constants as Espn
 import semicoloncolonel.mobilestream.patches.fandango.shared.Constants as Fandango
-import semicoloncolonel.mobilestream.patches.foxlocal.shared.Constants as FoxLocal
 import semicoloncolonel.mobilestream.patches.foxnews.shared.Constants as FoxNews
 import semicoloncolonel.mobilestream.patches.foxone.shared.Constants as FoxOne
 import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants as HboMax
@@ -59,14 +59,12 @@ import semicoloncolonel.mobilestream.patches.sundancenow.shared.Constants as Sun
 import semicoloncolonel.mobilestream.patches.thescore.shared.Constants as TheScore
 import semicoloncolonel.mobilestream.patches.tlife.shared.Constants as TLife
 import semicoloncolonel.mobilestream.patches.tmobileplay.shared.Constants as TMobilePlay
-import semicoloncolonel.mobilestream.patches.truthsocial.shared.Constants as TruthSocial
 import semicoloncolonel.mobilestream.patches.tubi.shared.Constants as Tubi
 import semicoloncolonel.mobilestream.patches.verizon.shared.Constants as Verizon
 import semicoloncolonel.mobilestream.patches.visible.shared.Constants as Visible
 import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as WhiteHouse
 import semicoloncolonel.mobilestream.patches.xfinity.shared.Constants as Xfinity
 import semicoloncolonel.mobilestream.patches.xumo.shared.Constants as Xumo
-import semicoloncolonel.mobilestream.patches.yttv.shared.Constants as YtTv
 import semicoloncolonel.mobilestream.patches.bbcnews.shared.Constants as BbcNews
 import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants as WeatherChannel
 
@@ -87,8 +85,8 @@ import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants as 
 // Apps that rename Google's review classes (myAT&T 2026.10.2, Recreation.gov
 // 2.2.67.1, and the Apple TV phone app 3.0.0) or its Task class (Tubi 10.44.2)
 // have no call to match, so the patch applies and does nothing there.
-// App-specific "Hide rating prompt" patches, for apps that also decide on
-// their own when to ask for a rating, depend on this one, and those apps are
+// App-specific prompt patches, for apps that also decide on their own when
+// to ask for a rating, depend on this one, and those apps are
 // left out of the list below so no app lists the name twice.
 
 private const val APPTENTIVE = "Lapptentive/com/android/feedback/Apptentive;"
@@ -194,7 +192,7 @@ private fun BytecodePatchContext.blockApptentive(): Int {
     return changed
 }
 
-// The shopping apps whose Hide prompts and pop-ups has a Rating prompt option.
+// The shopping apps whose own prompt patch also stops the rating sheet.
 private val OWN_PROMPTS_PATCH = setOf(
     Checkout51.COMPATIBILITY,
     DealNews.COMPATIBILITY,
@@ -202,6 +200,7 @@ private val OWN_PROMPTS_PATCH = setOf(
     Groupon.COMPATIBILITY,
     Koupon.COMPATIBILITY,
     RetailMeNot.COMPATIBILITY,
+    Slickdeals.COMPATIBILITY,
     Walgreens.COMPATIBILITY,
     Walmart.COMPATIBILITY,
 )
@@ -213,8 +212,7 @@ val hideRatingPromptPatch = bytecodePatch(
         "and surveys of the Apptentive feedback service.",
 ) {
     category("Interface")
-    // Apps with their own Hide prompts and pop-ups are not listed: its Rating
-    // prompt option runs the same code.
+    // Apps whose own prompt patch runs the same code are not listed.
     compatibleWith(
         Tubi.COMPATIBILITY,
         WeatherChannel.COMPATIBILITY,
@@ -238,7 +236,6 @@ val hideRatingPromptPatch = bytecodePatch(
         Fandango.COMPATIBILITY,
         Moviebase.COMPATIBILITY,
         JustWatch.COMPATIBILITY,
-        YtTv.COMPATIBILITY,
         Espn.COMPATIBILITY,
         Nfl.COMPATIBILITY,
         Nba.COMPATIBILITY,
@@ -247,17 +244,13 @@ val hideRatingPromptPatch = bytecodePatch(
         FoxNews.COMPATIBILITY,
         MsNow.COMPATIBILITY,
         Cnn.COMPATIBILITY,
-        FoxLocal.COMPATIBILITY,
         AbcNews.COMPATIBILITY,
         Npr.COMPATIBILITY,
         ApNews.COMPATIBILITY,
         Substack.COMPATIBILITY,
         NewsNation.COMPATIBILITY,
-        TruthSocial.COMPATIBILITY,
         WhiteHouse.COMPATIBILITY,
         *GOV_APPS,
-        // Shopping apps with their own Hide prompts and pop-ups, which has a rating
-        // prompt option, are left out.
         *SHOPPING_APPS.filterNot { it in OWN_PROMPTS_PATCH }.toTypedArray(),
         ConsumerReports.COMPATIBILITY,
         Costco.COMPATIBILITY,

@@ -31,8 +31,8 @@ internal object CanShowReviewFlowFingerprint : Fingerprint(
 
 @Suppress("unused")
 val suppressReviewPromptPatch = bytecodePatch(
-    name = "Suppress rating prompt (experimental)",
-    description = "Experimental. Stops the in-app \"rate this app\" prompt from appearing.",
+    name = "Hide rating prompt (experimental)",
+    description = "Stops the \"rate this app\" prompt.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

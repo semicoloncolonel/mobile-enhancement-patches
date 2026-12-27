@@ -45,8 +45,8 @@ private fun BytecodePatchContext.installWatchlistFilter(install: String) {
 @Suppress("unused")
 val streamingTitlesOnlyPatch = bytecodePatch(
     name = "Streaming titles only",
-    description = "Shows only titles you can stream on a subscription or for free on the Watchlist. " +
-        "Titles you can only rent or buy are hidden. Picking a Types filter in the app overrides this.",
+    description = "Shows only Watchlist titles you can stream on a subscription or for free. A Types filter in the " +
+        "app overrides it.",
     default = false,
 ) {
     category("Interface")
@@ -62,8 +62,8 @@ val streamingTitlesOnlyPatch = bytecodePatch(
 @Suppress("unused")
 val hideUnavailableTitlesPatch = bytecodePatch(
     name = "Hide unavailable titles",
-    description = "Hides Watchlist titles that are not on the services you picked. " +
-        "With All picked, hides titles that no service offers, except unreleased titles.",
+    description = "Hides Watchlist titles that are not on the services you picked. With All picked, hides released " +
+        "titles that no service offers.",
     default = false,
 ) {
     category("Interface")

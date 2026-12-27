@@ -29,7 +29,7 @@ internal object SetBackgroundAudioConfigFingerprint : Fingerprint(
 val backgroundAudioPatch = bytecodePatch(
     name = "Background audio (experimental)",
     description = "Keeps a game's audio playing after you leave the app. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

@@ -24,7 +24,7 @@ public final class FinanceFlags {
             "reactSurfaceScoutTranscript", "qspNewsHeadlinesInsight", "inceptionHomeWatchlistMoversInsights",
             "companyInsights", "homeYourBrief");
 
-    /** Hide Plus upsells: Yahoo Finance Plus banners and sheets, and the Coinbase referral button. */
+    /** Hide premium upsells: Yahoo Finance Plus banners and sheets, and the Coinbase referral button. */
     private static final Set<String> UPSELLS = set(
             "enableAlphaspaceBanner", "alphaspaceBottomSheet", "alphaspaceMobileAppCreative",
             "inceptionAlphaspaceEntry", "inceptionAlphaspaceBannerQsp", "stockPicksPromoBanner",

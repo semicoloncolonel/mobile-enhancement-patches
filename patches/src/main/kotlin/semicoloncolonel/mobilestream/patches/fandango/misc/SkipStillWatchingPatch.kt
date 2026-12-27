@@ -33,9 +33,9 @@ internal object BingeWatchLogFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Keeps playing the next episode instead of asking whether you are still watching. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

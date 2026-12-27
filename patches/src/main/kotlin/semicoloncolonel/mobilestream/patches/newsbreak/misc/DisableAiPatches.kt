@@ -12,7 +12,7 @@ import semicoloncolonel.mobilestream.patches.newsbreak.shared.Constants
 
 // NewsBreak 26.44.1 — AI features.
 //
-// "Disable NewsBreak AI" turns off the two AI assistants:
+// "Disable AI" turns off the two AI assistants:
 // - Nia, the AI chat behind the toolbar button, the home channel, the
 //   profile entry, and AI answers in search. The app's on/off check now
 //   says off, so its entry points are not shown and its SDK is not started.
@@ -68,7 +68,7 @@ internal object AiSummaryNoteBindFingerprint : Fingerprint(
 
 @Suppress("unused")
 val disableNewsBreakAiPatch = bytecodePatch(
-    name = "Disable NewsBreak AI",
+    name = "Disable AI",
     description = "Turns off the Nia AI chat and the Scout reading assistant.",
 ) {
     category("Interface")

@@ -51,7 +51,7 @@ internal object ShowBannerUiFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipCookieSettingsPatch = bytecodePatch(
-    name = "Skip cookie settings",
+    name = "Skip cookies",
     description = "Rejects the optional cookies without showing the cookie banner, and keeps functional " +
         "cookies on so embedded posts still load.",
 ) {

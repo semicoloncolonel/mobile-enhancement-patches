@@ -30,7 +30,7 @@ private const val AD_BANNER = "Lcom/grailr/carrotweather/ads/AdBannerKt;"
 
 @Suppress("unused")
 val hideAdsPatch = bytecodePatch(
-    name = "Hide ads",
+    name = "Block ads",
     description = "Hides the banner ad that the app shows to free users.",
 ) {
     category("Ads")

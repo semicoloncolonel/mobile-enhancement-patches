@@ -37,7 +37,7 @@ internal object CanPromotePremiumFingerprint : Fingerprint(
 
 @Suppress("unused")
 val hidePremiumUpsellsPatch = bytecodePatch(
-    name = "Hide Premium upsells",
+    name = "Hide premium upsells",
     description = "Removes the \"Ad-free Reading\" banners, Upgrade buttons, and Premium offers. Leave it off if you pay for Premium.",
 ) {
     category("Interface")

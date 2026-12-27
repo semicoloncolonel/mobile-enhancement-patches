@@ -91,7 +91,7 @@
     public static void inject(android.webkit.WebView, java.lang.String);
 }
 
-# NBA — "Disable Ask NBA AI". filterMenu() is called only from injected smali
+# NBA — "Disable AI". filterMenu() is called only from injected smali
 # in MenuItem's constructor.
 -keep class semicoloncolonel.mobilestream.extension.nba.misc.NbaAskFilter {
     public static java.util.List filterMenu(java.util.List);
@@ -124,7 +124,7 @@
     public static java.net.URL filterJsRequestUrl(java.net.URL);
 }
 
-# BJ's Wholesale Club: "Hide sponsored products". filterJsRequestUrl is called only from
+# BJ's Wholesale Club: "Hide sponsored listings". filterJsRequestUrl is called only from
 # injected smali via invoke-static, so R8 must keep both overloads as they are.
 -keep class semicoloncolonel.mobilestream.extension.bjs.ads.SponsoredRequestBlocker {
     public static java.lang.String filterJsRequestUrl(java.lang.String);
@@ -184,7 +184,7 @@
     public static java.lang.Object request(java.lang.Object, java.lang.String, java.lang.Object);
 }
 
-# YouTube TV — "Block telemetry". shouldBlock() is called only from injected
+# YouTube TV — "Block YouTube TV analytics & tracking". shouldBlock() is called only from injected
 # smali in the app's HTTP ping service.
 -keep class semicoloncolonel.mobilestream.extension.yttv.privacy.PingFilter {
     public static boolean shouldBlock(android.net.Uri);
@@ -233,7 +233,7 @@
 # BoltUIVideoOverlay.setState and UIVideoOverlay.setState.
 -keep class semicoloncolonel.mobilestream.extension.cnn.BoltAdMask { public static *; }
 
-# Moviebase — "Hide Premium upsell". isAutomatic() is called only from injected
+# Moviebase — "Hide premium upsells". isAutomatic() is called only from injected
 # smali in the Premium screen opener.
 -keep class semicoloncolonel.mobilestream.extension.moviebase.UpsellFilter {
     public static boolean isAutomatic(java.lang.Object);
@@ -328,7 +328,7 @@
 # NFL — "Skip ads" web view layer. Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.nfl.NflWebAds { public static *; }
 
-# Tubi — "Highest quality". Called only from injected smali.
+# Tubi — "Force highest quality". Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.tubi.TubiQuality { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.hbomax.HboQuality { public static *; }
 
@@ -352,7 +352,7 @@
     private static boolean mutePromos();
 }
 
-# CNBC — "Skip ads", "Hide premium promotions", and "Hide newsletter
+# CNBC — "Skip ads", "Hide premium upsells", and "Hide newsletter
 # pop-ups". Called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.cnbc.AdHider {
     public static void hide(android.view.View);
@@ -461,7 +461,7 @@
 # only from injected smali in the app's Sourcepoint client (onUIReady).
 -keep class semicoloncolonel.mobilestream.extension.wsj.CookieConsent { public static *; }
 
-# Al Jazeera — "Skip cookie settings". Called only from injected smali in
+# Al Jazeera — "Skip cookies". Called only from injected smali in
 # OneTrust's React Native module.
 -keep class semicoloncolonel.mobilestream.extension.aljazeera.OneTrustConsent { public static *; }
 

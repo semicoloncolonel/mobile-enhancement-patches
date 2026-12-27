@@ -46,4 +46,4 @@ Test each source that the docs tell people to use. A source that does not work m
 - [ ] The app has a row in [Supported apps](../docs/apps.md) with its patches, the tested version, and the date. Patches not checked on a phone are marked experimental.
 - [ ] If the app needs a particular source, or cannot use one, the row or [Known issues](../docs/known-issues.md) says so.
 - [ ] The app is in the three issue forms, and the README counts are updated.
-- [ ] `python3 .github/scripts/check_issue_forms.py` and `python3 .github/scripts/build_tv_repo.py --check` pass.
+- [ ] `python3 .github/scripts/check_issue_forms.py` passes.

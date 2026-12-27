@@ -58,8 +58,7 @@ private val hidePromoCountdownInBundlePatch = rawResourcePatch {
 @Suppress("unused")
 val hidePromoCountdownPatch = resourcePatch(
     name = "Hide promo code countdown",
-    description = "Removes the \"New users only\" label and the days-and-hours countdown from the " +
-        "promo codes on the home screen and the promo code page.",
+    description = "Removes the \"New users only\" label and the countdown from promo codes.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

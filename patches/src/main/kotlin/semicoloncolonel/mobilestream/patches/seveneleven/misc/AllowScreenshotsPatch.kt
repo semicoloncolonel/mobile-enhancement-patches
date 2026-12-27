@@ -44,8 +44,8 @@ private fun isWindowFlagCall(instruction: com.android.tools.smali.dexlib2.iface.
 @Suppress("unused")
 val allowScreenshotsPatch = bytecodePatch(
     name = "Allow screenshots (experimental)",
-    description = "Experimental. Lets you screenshot and screen-record the rewards barcode, checkout QR, " +
-        "Show & Go, and gift-card screens.",
+    description = "Lets you screenshot and screen-record the rewards barcode, checkout QR, Show & Go, and " +
+        "gift-card screens.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

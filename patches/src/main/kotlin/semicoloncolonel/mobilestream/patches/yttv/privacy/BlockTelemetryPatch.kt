@@ -15,7 +15,7 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.yttv.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Block telemetry (OPT-IN, default OFF).
+// Block YouTube TV analytics & tracking (OPT-IN, default OFF).
 //
 // YouTube TV 10.44 sends its own telemetry two ways:
 //
@@ -75,7 +75,7 @@ internal object LogEventRequestFingerprint : Fingerprint(
 
 @Suppress("unused")
 val blockTelemetryPatch = bytecodePatch(
-    name = "Block telemetry",
+    name = "Block YouTube TV analytics & tracking",
     description = "Stops quality reports, interaction logging, view tracking, ad measurement, and Firebase Analytics.",
     default = false,
 ) {

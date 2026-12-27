@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.bumble.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Remove ads (OPT-IN, default OFF).
+// Block ads (OPT-IN, default OFF).
 //
 // Bumble's free tier serves Google Ad Manager display ads — native cards in the
 // encounters feed, banners, and full-screen interstitials — loaded through the
@@ -28,7 +28,7 @@ import semicoloncolonel.mobilestream.patches.bumble.shared.Constants
 
 @Suppress("unused")
 val removeAdsPatch = bytecodePatch(
-    name = "Remove ads",
+    name = "Block ads",
     description = "Removes banner, native, and interstitial display ads.",
     default = false,
 ) {

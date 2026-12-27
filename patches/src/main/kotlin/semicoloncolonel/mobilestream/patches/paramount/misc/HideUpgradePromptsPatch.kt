@@ -72,7 +72,7 @@ private fun promptLookupCall(method: Method): MethodReference? {
 val hideUpgradePromptsPatch = bytecodePatch(
     name = "Hide upgrade prompts (experimental)",
     description = "Hides the plan-upgrade pop-ups Paramount+ shows on the home screen at launch. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

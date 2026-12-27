@@ -42,8 +42,7 @@ internal object GupDetailsViewCreatedFingerprint : Fingerprint(
 @Suppress("unused")
 val listGasOffersPatch = bytecodePatch(
     name = "Show gas offers on OpenStreetMap",
-    description = "Replaces the gas maps, which are blank in a patched app because Google Maps rejects its key, " +
-        "with OpenStreetMap maps and a list of the offers. The details screen gets a Directions button.",
+    description = "Shows the gas offers on OpenStreetMap maps, because the Google maps are blank in a patched app.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)

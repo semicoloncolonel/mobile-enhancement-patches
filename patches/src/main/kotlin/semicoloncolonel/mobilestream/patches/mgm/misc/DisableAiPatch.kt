@@ -38,7 +38,7 @@ internal object SettingsConstructorFingerprint : Fingerprint(
 
 @Suppress("unused")
 val disableAiPatch = bytecodePatch(
-    name = "Disable MGM+ AI",
+    name = "Disable AI",
     description = "Turns off the MGM+ AI chat assistant, its prompts, and the AI-picks rows.",
     default = false,
 ) {
@@ -60,7 +60,7 @@ val disableAiPatch = bytecodePatch(
             patched++
         }
         check(patched == AI_FLAG_FIELDS.size) {
-            "Disable MGM+ AI: expected ${AI_FLAG_FIELDS.size} flag stores, patched $patched"
+            "Disable AI: expected ${AI_FLAG_FIELDS.size} flag stores, patched $patched"
         }
     }
 }

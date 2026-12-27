@@ -29,9 +29,9 @@ internal object InactivityConfigSettingsToStringFingerprint : Fingerprint(
 
 @Suppress("unused")
 val skipStillWatchingPatch = bytecodePatch(
-    name = "Skip Are you still watching (experimental)",
+    name = "Hide \"Are you still watching?\" (experimental)",
     description = "Stops Disney+ from pausing to ask whether you are still watching. " +
-        "Experimental and not yet confirmed on a device.",
+        "Not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")
