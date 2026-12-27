@@ -158,18 +158,37 @@ public final class PriceCheck {
         }
     }
 
-    /** What a page said. [prices] is true when it had a price table for the item. */
+    /** What a page said: a message, or the item's price table. */
     private static final class Result {
-        final String text;
+        private final String message;
+        private final String[] cells;
+        private final String scan;
+        /** True when the page had a price table for the item. */
         final boolean prices;
         /** Camelmart's highest and average prices in cents, or -1. */
         long high = -1;
         long average = -1;
         final long at = System.currentTimeMillis();
 
-        Result(String text, boolean prices) {
-            this.text = text;
-            this.prices = prices;
+        Result(String message) {
+            this.message = message;
+            cells = null;
+            scan = null;
+            prices = false;
+        }
+
+        Result(String[] cells, String scan) {
+            message = null;
+            this.cells = cells;
+            this.scan = scan;
+            prices = true;
+            high = PriceCheckResult.cents(cells[2]);
+            average = PriceCheckResult.cents(cells[4]);
+        }
+
+        /** The text for the card. The verdict is for [price], the one that Walmart shows now. */
+        String text(String price) {
+            return prices ? PriceCheckResult.describe(cells, scan, price) : message;
         }
     }
 
@@ -215,6 +234,9 @@ public final class PriceCheck {
         private final GradientDrawable shape = new GradientDrawable();
         private int hostPadding;
         private String heading;
+        /** The result on the card, and the Walmart price that its verdict is for. */
+        private Result result;
+        private String judged;
         private boolean expandable;
         private boolean expanded;
 
@@ -292,19 +314,32 @@ public final class PriceCheck {
 
         private void openPage() {
             String id = itemId;
-            open(c, id, price(box), result -> {
-                if (id.equals(itemId)) show(result);
+            open(c, id, price(), result -> {
+                if (id.equals(itemId)) show(result, true);
             });
         }
 
         private void start() {
             Result saved = saved(itemId);
             if (saved == null) {
-                set("Check the price history", "Uses Camelmart. Tap to load.", false);
+                result = null;
+                set("Check the price history", "Uses Camelmart. Tap to load.", false, true);
             } else {
-                show(saved);
-                expand(false);
+                // Closed, because opening it loads the chart, and nothing loads without a tap.
+                show(saved, false);
             }
+        }
+
+        /** The price that Walmart shows for this item, or null when it is not one exact price. */
+        private String price() {
+            return facts != null && facts.now != null ? PriceHistory.money(facts.now) : PriceCheck.price(box);
+        }
+
+        /** Judges the price again when Walmart shows another one than the verdict is for. */
+        private void judge() {
+            if (result == null || !result.prices) return;
+            String price = price();
+            if (price != null && !price.equals(judged)) show(result, expanded);
         }
 
         private TextView line(LinearLayout parent, int size, boolean bold) {
@@ -316,8 +351,11 @@ public final class PriceCheck {
             return t;
         }
 
-        /** Sets the text. With [canExpand], a tap on the card opens and closes the part below the heading. */
-        private void set(String heading, String text, boolean canExpand) {
+        /**
+         * Sets the text, with the part below the heading open or closed. With
+         * [canExpand], a tap on the card opens and closes it.
+         */
+        private void set(String heading, String text, boolean canExpand, boolean open) {
             this.heading = heading;
             // Green for a good price and red for a high one. The heading says the same in words.
             boolean good = heading.startsWith("Good price");
@@ -328,7 +366,7 @@ public final class PriceCheck {
             details.setText(text);
             drawFacts();
             expandable = canExpand;
-            expand(true);
+            expand(open);
         }
 
         private void expand(boolean open) {
@@ -336,7 +374,7 @@ public final class PriceCheck {
             title.setText(!expandable ? heading : heading + (open ? "  \u25B4" : "  \u25BE"));
             details.setVisibility(open && details.length() > 0 ? View.VISIBLE : View.GONE);
             link.setVisibility(open && expandable ? View.VISIBLE : View.GONE);
-            boolean priced = expandable && saved(itemId) != null;
+            boolean priced = result != null && result.prices;
             credit.setVisibility(priced ? View.VISIBLE : View.GONE);
             boolean charted = open && priced;
             periods.setVisibility(charted ? View.VISIBLE : View.GONE);
@@ -395,15 +433,17 @@ public final class PriceCheck {
             w.destroy();
         }
 
-        private void show(Result result) {
+        private void show(Result result, boolean open) {
+            this.result = result;
+            judged = price();
             if (result == null) {
                 set("No price summary yet", "Open Camelmart to see whether it asks you to verify that you are human.",
-                        true);
+                        true, true);
                 return;
             }
-            int end = result.text.indexOf('\n');
-            set(end < 0 ? result.text : result.text.substring(0, end),
-                    end < 0 ? "" : result.text.substring(end + 1), true);
+            String text = result.text(judged);
+            int end = text.indexOf('\n');
+            set(end < 0 ? text : text.substring(0, end), end < 0 ? "" : text.substring(end + 1), true, open);
         }
 
         /** Loads the item's page once, out of view, and shows what it says. */
@@ -411,8 +451,9 @@ public final class PriceCheck {
             if (web != null || saved(itemId) != null) return;
             String id = itemId;
             try {
-                set("Checking Camelmart\u2026", "", false);
-                WebView w = webView(c, id, price(box), result -> {
+                result = null;
+                set("Checking Camelmart\u2026", "", false, true);
+                WebView w = webView(c, id, result -> {
                     if (web != null && id.equals(itemId)) finish(result);
                 });
                 web = w;
@@ -430,7 +471,7 @@ public final class PriceCheck {
         }
 
         private void finish(Result result) {
-            show(result);
+            show(result, true);
             close();
         }
 
@@ -452,12 +493,12 @@ public final class PriceCheck {
          */
         boolean place(View page) {
             View found = WalmartViews.byName(page, "product_name_view");
-            item(itemShown(page));
             Object shown = found == null ? null : found.getTag(FACTS);
-            if (shown != facts) {
-                facts = (ProductFacts) shown;
-                drawFacts();
-            }
+            boolean changed = shown != facts;
+            facts = (ProductFacts) shown;
+            item(itemShown(page));
+            if (changed) drawFacts();
+            judge();
             if (!(found instanceof ViewGroup)) return host != null && host.isAttachedToWindow();
             ViewGroup name = (ViewGroup) found;
             if (host != name) {
@@ -581,13 +622,13 @@ public final class PriceCheck {
         return range == null || range.isEmpty() ? link : link + "?tp=" + range;
     }
 
-    private static WebView webView(Context c, String itemId, String price, Listener listener) {
+    private static WebView webView(Context c, String itemId, Listener listener) {
         WebView web = new WebView(c);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
-        web.setWebViewClient(new Page(c, itemId, price, listener));
+        web.setWebViewClient(new Page(c, itemId, listener));
         return web;
     }
 
@@ -608,8 +649,8 @@ public final class PriceCheck {
             summary.setText("Loading Camelmart\u2026");
             box.addView(summary, new LinearLayout.LayoutParams(-1, -2));
 
-            WebView web = webView(c, itemId, price, result -> {
-                summary.setText(result != null ? result.text : "No price summary for this page. If Camelmart asks "
+            WebView web = webView(c, itemId, result -> {
+                summary.setText(result != null ? result.text(price) : "No price summary for this page. If Camelmart asks "
                         + "you to verify that you are human, do that below.");
                 if (result != null) listener.onRead(result);
             });
@@ -640,15 +681,13 @@ public final class PriceCheck {
     private static final class Page extends WebViewClient {
         private final Context context;
         private final String itemId;
-        private final String price;
         private final Listener listener;
         private int load;
         private boolean finished;
 
-        Page(Context context, String itemId, String price, Listener listener) {
+        Page(Context context, String itemId, Listener listener) {
             this.context = context;
             this.itemId = itemId;
-            this.price = price;
             this.listener = listener;
         }
 
@@ -677,7 +716,7 @@ public final class PriceCheck {
         @Override
         public void onReceivedError(WebView web, WebResourceRequest request, WebResourceError error) {
             if (request.isForMainFrame()) {
-                listener.onRead(new Result("Camelmart did not load. Check your connection.", false));
+                listener.onRead(new Result("Camelmart did not load. Check your connection."));
             }
         }
 
@@ -693,7 +732,7 @@ public final class PriceCheck {
                 if (forLoad != load) return;
                 Result result = null;
                 try {
-                    result = result(new JSONObject(json), itemId, price);
+                    result = result(new JSONObject(json), itemId);
                 } catch (Throwable t) {
                     Log.w(TAG, "could not read the Camelmart page: " + t);
                 }
@@ -714,27 +753,22 @@ public final class PriceCheck {
     }
 
     /** What a page that was read says, or null when it has nothing to show yet. */
-    private static Result result(JSONObject page, String itemId, String price) {
+    private static Result result(JSONObject page, String itemId) {
         String sku = page.optString("sku");
         if (sku.isEmpty()) {
             return page.optBoolean("missing") ? new Result("Camelmart does not track this item yet.\nIt has started "
-                    + "to look the item up, so check again later.", false) : null;
+                    + "to look the item up, so check again later.") : null;
         }
         if (!sku.equals(itemId)) {
-            return new Result("This page is for a different item, so its prices are not compared.", false);
+            return new Result("This page is for a different item, so its prices are not compared.");
         }
         JSONArray row = page.optJSONArray("cells");
         String[] cells = new String[row == null ? 0 : row.length()];
         for (int i = 0; i < cells.length; i++) cells[i] = row.optString(i);
-        String text = PriceCheckResult.describe(cells, page.optString("scan"), price);
-        if (text != null) {
-            Result result = new Result(text, true);
-            result.high = PriceCheckResult.cents(cells[2]);
-            result.average = PriceCheckResult.cents(cells[4]);
-            return result;
-        }
+        String scan = page.optString("scan");
+        if (PriceCheckResult.describe(cells, scan, null) != null) return new Result(cells, scan);
         return new Result("Camelmart has no Walmart price for this item."
-                + "\nIt covers only items that Walmart itself sells and ships.", false);
+                + "\nIt covers only items that Walmart itself sells and ships.");
     }
 
     private static boolean onSite(Uri url) {
