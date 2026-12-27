@@ -1,3 +1,15 @@
+# [1.5.0-dev.14](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.13...v1.5.0-dev.14) (2026-12-27)
+
+
+### Bug Fixes
+
+* **Walmart:** Keep saved price checks closed and judge the current price ([305a46a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/305a46a86808b2b1fcf1cf4b622c78c7e2ec8d38))
+
+
+### Features
+
+* **Walmart:** Add Price check and Show hidden price details (experimental) ([069120f](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/069120f90230867f0e4c2c8d86392c38c87596e3))
+
 # [1.5.0-dev.13](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.12...v1.5.0-dev.13) (2026-12-27)
 
 
