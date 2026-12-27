@@ -3,6 +3,7 @@
 Run from the repository root: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 """
 
+import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -262,6 +263,125 @@ class DevOnlyCloseTest(unittest.TestCase):
         edits, closes = self.run_sync({"com.netflix.mediaclient": "9.93.0 build 7 74878"})
         self.assertIn("The latest main release targets Netflix", closes[0][-1])
         self.assertIn(app_updates.RELEASED_LABEL, edits[0])
+
+
+class FakeGitHub:
+    """Keeps issues in memory, so several runs of sync_issues can follow one another."""
+
+    def __init__(self, *issues):
+        self.issues = {i["number"]: {"state": "OPEN", "body": "", **i} for i in issues}
+        self.created = []
+        self.fail_closed_list = False
+
+    def close(self, number, closer):
+        self.issues[number].update(state="CLOSED", closer=closer)
+
+    def open_titles(self):
+        return [i["title"] for i in self.issues.values() if i["state"] == "OPEN"]
+
+    def gh(self, *args, stdin=None):
+        options = dict(zip(args, args[1:]))
+        if args[0] == "api":
+            return self.issues[int(args[1].rsplit("/", 1)[-1])]["closer"] + "\n"
+        if args[:2] == ("issue", "list"):
+            if options["--state"] == "closed" and self.fail_closed_list:
+                return ""
+            return json.dumps([i for i in self.issues.values() if i["state"] == options["--state"].upper()])
+        if args[:2] == ("issue", "create"):
+            number = max(self.issues, default=0) + 1
+            self.issues[number] = {"number": number, "title": options["--title"], "body": stdin, "state": "OPEN"}
+            self.created.append(number)
+            return f"https://github.com/o/r/issues/{number}\n"
+        if args[:2] == ("issue", "close"):
+            self.close(int(args[2]), "Bot")
+        elif "--title" in options:
+            self.issues[int(args[2])].update(title=options["--title"], body=stdin)
+        return ""
+
+    def sync(self, records, stable):
+        with mock.patch.object(app_updates, "gh", side_effect=self.gh), \
+                mock.patch.object(app_updates.subprocess, "run"):
+            app_updates.sync_issues(records, None, stable)
+
+
+class RepeatIssueTest(unittest.TestCase):
+    """Paramount+ 17.6.0 was reported eight times. The US app (com.cbs.app) and
+    the international app (com.cbs.ca) share a name, so every other run closed the
+    international app's issue because the US app's version was released. A version
+    whose issue a person had closed was also reported again by the next run."""
+
+    US = {"package": "com.cbs.app", "name": "Paramount+", "issue_name": "Paramount+ (com.cbs.app)",
+          "pinned": "17.6.0", "status": "up to date", "latest": "17.6.0", "targets": ["17.6.0"]}
+    INTERNATIONAL = {"package": "com.cbs.ca", "name": "Paramount+", "issue_name": "Paramount+ (com.cbs.ca)",
+                     "pinned": "17.5.0", "status": "update", "latest": "17.6.0", "targets": ["17.5.0"],
+                     "source": "Google Play", "download": "failed"}
+    STABLE = {"com.cbs.app": "17.6.0", "com.cbs.ca": "17.5.0"}
+    TITLE = "App update: Paramount+ (com.cbs.ca) 17.6.0"
+
+    def test_apps_with_one_name_keep_their_own_issue(self):
+        github = FakeGitHub()
+        for _ in range(4):
+            github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.created, [1])
+        self.assertEqual(github.open_titles(), [self.TITLE])
+
+    def test_open_issue_with_the_shared_title_is_kept_and_renamed(self):
+        github = FakeGitHub({"number": 706, "title": "App update: Paramount+ 17.6.0",
+                             "body": "- Package: `com.cbs.ca`\n"})
+        github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.created, [])
+        self.assertEqual(github.open_titles(), [self.TITLE])
+
+    def test_issue_closes_once_its_own_app_is_released(self):
+        github = FakeGitHub({"number": 706, "title": self.TITLE, "body": "- Package: `com.cbs.ca`\n"})
+        released = {**self.INTERNATIONAL, "pinned": "17.6.0", "status": "up to date"}
+        github.sync([self.US, released], {**self.STABLE, "com.cbs.ca": "17.6.0"})
+        self.assertEqual(github.open_titles(), [])
+
+    def test_version_a_person_closed_is_not_reported_again(self):
+        for title in ("App update: Paramount+ 17.6.0", self.TITLE):
+            github = FakeGitHub({"number": 704, "title": title, "body": "- Package: `com.cbs.ca`\n"})
+            github.close(704, "User")
+            github.sync([self.US, self.INTERNATIONAL], self.STABLE)
+            self.assertEqual(github.created, [])
+
+    def test_next_version_is_reported_after_a_person_closed_the_last_one(self):
+        github = FakeGitHub({"number": 704, "title": self.TITLE, "body": "- Package: `com.cbs.ca`\n"})
+        github.close(704, "User")
+        github.sync([{**self.INTERNATIONAL, "latest": "17.7.0"}], self.STABLE)
+        self.assertEqual(github.open_titles(), ["App update: Paramount+ (com.cbs.ca) 17.7.0"])
+
+    def test_closing_one_app_does_not_silence_the_other(self):
+        github = FakeGitHub({"number": 575, "title": "App update: Paramount+ 17.6.0",
+                             "body": "- Package: `com.cbs.app`\n"})
+        github.close(575, "User")
+        github.sync([self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.open_titles(), [self.TITLE])
+
+    def test_version_the_check_closed_can_be_reported_again(self):
+        # The check closes an issue for an Android TV build. The phone build can
+        # follow with the same version.
+        github = FakeGitHub({"number": 690, "title": self.TITLE, "body": "- Package: `com.cbs.ca`\n"})
+        github.close(690, "Bot")
+        github.sync([self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.open_titles(), [self.TITLE])
+
+    def test_nothing_opens_when_closed_issues_cannot_be_read(self):
+        github = FakeGitHub()
+        github.fail_closed_list = True
+        github.sync([self.INTERNATIONAL], self.STABLE)
+        self.assertEqual(github.created, [])
+
+    def test_only_a_shared_name_gets_the_package(self):
+        names = {"com.cbs.app": "Paramount+", "com.cbs.ca": "Paramount+", "com.tubitv": "Tubi"}
+        apps = {package: {"versions": {"1.0"}, "patches": []} for package in names}
+        with mock.patch.object(app_updates, "apkpure_versions", return_value=["1.0"]), \
+                mock.patch.object(app_updates, "play_listed_version", return_value=None):
+            results = app_updates.check(apps, names, {}, "cli", "mpp", "work", "aapt2", "apksigner", None,
+                                        Path("keep"), FakePlay("1.0"))
+        self.assertEqual({r["package"]: r["issue_name"] for r in results},
+                         {"com.cbs.app": "Paramount+ (com.cbs.app)", "com.cbs.ca": "Paramount+ (com.cbs.ca)",
+                          "com.tubitv": "Tubi"})
 
 
 class CoveredVersionTest(unittest.TestCase):

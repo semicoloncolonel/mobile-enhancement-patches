@@ -225,7 +225,7 @@ def bump(report, repo, held=None):
     bumped = []
     for record in results:
         reason = qualifies(record, launches)
-        if reason is None and f"{TITLE_PREFIX}{record['name']} {record['latest']}" in held:
+        if reason is None and f"{TITLE_PREFIX}{record.get('issue_name', record['name'])} {record['latest']}" in held:
             reason = "its issue is labeled resolution: not patchable"
         if reason is None:
             reason = bump_constants(repo, record["package"], record["pinned"], record["latest"],
@@ -235,7 +235,8 @@ def bump(report, repo, held=None):
                 print(f"{record['name']} {record.get('latest')}: not bumped ({reason})")
             continue
         readme = bump_readme(repo, record["name"], record["pinned"], record["latest"])
-        bumped.append({"package": record["package"], "name": record["name"], "from": record["pinned"],
+        bumped.append({"package": record["package"], "name": record["name"],
+                       "issue_name": record.get("issue_name", record["name"]), "from": record["pinned"],
                        "to": record["latest"], "version_code": record.get("version_code"),
                        "launch": launches[record["package"]]["result"], "readme": readme,
                        "rollout": record.get("rollout", False), "play": record.get("play")})
@@ -260,7 +261,7 @@ def comment(report, sha, release=None):
     bumped = json.loads((report / "bumped.json").read_text())
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     for b in bumped:
-        title = f"{TITLE_PREFIX}{b['name']} {b['to']}"
+        title = f"{TITLE_PREFIX}{b['issue_name']} {b['to']}"
         issues = json.loads(subprocess.run(
             ["gh", "issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--search", f'in:title "{title}"',
              "--json", "number,title"], capture_output=True, text=True).stdout or "[]")
