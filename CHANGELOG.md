@@ -1,3 +1,10 @@
+# [1.5.0-dev.15](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.14...v1.5.0-dev.15) (2026-12-27)
+
+
+### Features
+
+* **Taimi:** Add ad, privacy, and interface patches (experimental) ([1daf90c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1daf90ca2e35653e819861c589f94c880400d4d0))
+
 # [1.5.0-dev.14](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.13...v1.5.0-dev.14) (2026-12-27)
 
 
