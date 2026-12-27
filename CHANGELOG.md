@@ -1,3 +1,11 @@
+# [1.5.0-dev.13](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.12...v1.5.0-dev.13) (2026-12-27)
+
+
+### Bug Fixes
+
+* Merge overlapping prompt patches and use consistent patch names ([8ce55ad](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8ce55ad2e98b2923453c9ad674af06f92c37551c))
+* Restore the Disney+ account note and finish the patch renames ([46afa93](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/46afa93933e35f2f7ee723c9a657cbedf5e9f7fe))
+
 # [1.5.0-dev.12](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.11...v1.5.0-dev.12) (2026-12-26)
 
 
