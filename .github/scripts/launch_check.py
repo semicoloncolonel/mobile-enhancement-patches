@@ -207,7 +207,7 @@ def main():
         if args.issues:
             needs_review = result.startswith(("crashed", "closed", "did not install"))
             note = "\n\nThis needs a manual check: open the patched app on a device." if needs_review else ""
-            comment(r["name"], r["latest"],
+            comment(r.get("issue_name", r["name"]), r["latest"],
                     f"Launch check on an Android {version} emulator: the patched {r['name']} `{r['latest']}` {result}{note}\n",
                     needs_review)
     (args.report / "launch.json").write_text(json.dumps(launches, indent=2))

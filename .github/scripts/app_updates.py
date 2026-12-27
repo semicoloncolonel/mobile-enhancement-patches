@@ -27,7 +27,8 @@ For each app in the patch bundle, this script:
    issue per app and version up to date: it opens "App update: <App>
    <version>", updates it on later runs, and closes it once the latest
    main release (--stable-mpp) targets that version. A version bumped on
-   dev stays open for people to report how the pre-release works.
+   dev stays open for people to report how the pre-release works. A version
+   whose issue a person closed is not reported again.
 
 The design follows hxreborn's app update check
 (https://github.com/hxreborn/morphe-patches, GPL-3.0). It does not bypass
@@ -485,8 +486,14 @@ def check(apps, names, certs, cli_path, mpp, workdir, aapt2, apksigner, only, ke
     for package in sorted(apps, key=lambda p: names.get(p, p).lower()):
         if only and package not in only:
             continue
-        results.append(check_phone(package, names.get(package, package), apps[package], certs, cli_path, mpp,
-                                   workdir, aapt2, apksigner, keep_dir, play))
+        name = names.get(package, package)
+        record = check_phone(package, name, apps[package], certs, cli_path, mpp, workdir, aapt2, apksigner,
+                             keep_dir, play)
+        # Two apps can share a name: Paramount+ is com.cbs.app in the US and
+        # com.cbs.ca elsewhere. Their issue titles include the package.
+        shared = list(names.values()).count(name) > 1
+        record["issue_name"] = f"{name} ({package})" if shared else name
+        results.append(record)
     return results
 
 
@@ -787,28 +794,70 @@ def set_review(number, needs_review, owner):
         gh("issue", "edit", str(number), "--add-label", READY_LABEL, "--remove-label", REVIEW_LABEL)
 
 
+ISSUE_PACKAGE = re.compile(r"^- Package: `([^`]+)`", re.M)
+
+
+def issue_version(issue, r):
+    """The version in the issue's title when the issue is about this app, else None.
+    The package in the issue's body decides, because two apps can share a name."""
+    package = ISSUE_PACKAGE.search(issue.get("body") or "")
+    if package and package.group(1) != r["package"]:
+        return None
+    issue_name = r.get("issue_name", r["name"])
+    # Issues opened before shared names got the package have the plain name.
+    # Without a package in the body, such a title does not say which app it is.
+    for name in (issue_name, r["name"]) if package else (issue_name,):
+        prefix = f"{TITLE_PREFIX}{name} "
+        # "App update: Apple TV " also starts "App update: Apple TV (Android TV) 17.0.3".
+        if issue["title"].startswith(prefix) and not issue["title"][len(prefix):].startswith("("):
+            return issue["title"][len(prefix):]
+    return None
+
+
+def closed_by_person(r, closed):
+    """Why a closed issue stops a new one for this app and version, or None: a
+    person closed it, or GitHub did not say who did.
+    An issue the check closed itself does not count: it closes one for an Android
+    TV build, and the phone build can follow with the same version."""
+    for issue in closed:
+        if issue_version(issue, r) != r["latest"]:
+            continue
+        closer = gh("api", f"repos/{{owner}}/{{repo}}/issues/{issue['number']}", "--jq", ".closed_by.type").strip()
+        if not closer:
+            # The next run tries again. Opening an issue now could repeat this one.
+            return f"who closed issue {issue['number']} could not be read"
+        if closer == "User":
+            return f"issue {issue['number']} for it was closed by a person"
+    return None
+
+
 def sync_issues(results, owner, stable=None):
     """stable maps each package to the newest version the latest main release
     targets. An issue closes only when a main release targets its version, so
     a version bumped on dev stays open, labeled "status: testing on dev", for people
-    to report how the pre-release works."""
+    to report how the pre-release works. A version whose issue a person closed is
+    not reported again; reopening that issue resumes its updates."""
     # Colors and descriptions come from .github/labels.json; this only fills in a missing label.
     for label in (ISSUE_LABEL, REVIEW_LABEL, READY_LABEL, TESTING_LABEL, RELEASED_LABEL):
         subprocess.run(["gh", "label", "create", label], capture_output=True, text=True)
-    issues = json.loads(gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--limit", "500",
-                           "--json", "number,title") or "[]")
+    listing = gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--limit", "500",
+                 "--json", "number,title,body")
+    if not listing:
+        # An empty list prints "[]", so no output means the request failed.
+        print("The open issues could not be read, so no issue is changed in this run.", flush=True)
+        return
+    issues = json.loads(listing)
+    closed = None
     for r in results:
-        prefix = f"{TITLE_PREFIX}{r['name']} "
-        # "App update: Apple TV " also starts "App update: Apple TV (Android TV) 17.0.3".
-        mine = [i for i in issues if i["title"].startswith(prefix) and not i["title"][len(prefix):].startswith("(")]
+        mine = [(i, version) for i in issues if (version := issue_version(i, r)) is not None]
+        shut = set()
         # An app that no main release has yet (one only on dev) falls back to
         # its pinned version. Its issue still closes once the pin reaches it,
         # but the comment must not claim a main release.
         key = r.get("key", r["package"])
         on_main = key in (stable or {})
         released = stable[key] if on_main else r["pinned"]
-        for issue in mine:
-            version = issue["title"][len(prefix):]
+        for issue, version in mine:
             if released and covered(version, released):
                 why = (f"The latest main release targets {r['name']} `{released}`" if on_main else
                        f"The patches already target {r['name']} `{released}`, which no main release "
@@ -817,9 +866,9 @@ def sync_issues(results, owner, stable=None):
                 gh("issue", "edit", str(issue["number"]), *labels, "--remove-label", TESTING_LABEL)
                 gh("issue", "close", str(issue["number"]), "--reason", "completed", "--comment",
                    f"{why}, so this is closed.")
+                shut.add(issue["number"])
         tv_only = [v for v in r.get("tv_builds_skipped", []) if r["status"] != "update" or v != r.get("latest")]
-        for issue in mine:
-            version = issue["title"][len(prefix):]
+        for issue, version in mine:
             if version in tv_only and (not released or newer(version, released)):
                 phone = (f"Google Play serves the phone build `{r['latest']}`, which has its own issue"
                          if r["status"] == "update" else
@@ -827,6 +876,7 @@ def sync_issues(results, owner, stable=None):
                 gh("issue", "close", str(issue["number"]), "--reason", "not planned", "--comment",
                    f"`{version}` is the Android TV build, and the patches target the phone app. {phone}, "
                    "so this is closed.")
+                shut.add(issue["number"])
         if r["status"] != "update":
             continue
         # The close step above shuts issues for versions the release already
@@ -836,12 +886,25 @@ def sync_issues(results, owner, stable=None):
             print(f"{r['name']}: not opening an issue for {r['latest']}, already covered by {released}",
                   flush=True)
             continue
-        title = prefix + r["latest"]
-        still_open = [i for i in mine if r["pinned"] is None or not covered(i["title"][len(prefix):], r["pinned"])]
+        title = f"{TITLE_PREFIX}{r.get('issue_name', r['name'])} {r['latest']}"
+        still_open = [i for i, version in mine if i["number"] not in shut
+                      and (r["pinned"] is None or not covered(version, r["pinned"]))]
         if still_open:
             number = still_open[0]["number"]
             gh("issue", "edit", str(number), "--title", title, "--body-file", "-", stdin=issue_body(r))
         else:
+            if closed is None:
+                listing = gh("issue", "list", "--label", ISSUE_LABEL, "--state", "closed", "--limit", "1000",
+                             "--json", "number,title,body")
+                if not listing:
+                    # The next run tries again. Opening issues now could repeat closed ones.
+                    print("The closed issues could not be read, so no issue is opened in this run.", flush=True)
+                closed = json.loads(listing) if listing else False
+            if closed is False:
+                continue
+            if reason := closed_by_person(r, closed):
+                print(f"{r['name']}: not opening an issue for {r['latest']}, {reason}", flush=True)
+                continue
             url = gh("issue", "create", "--title", title, "--label", ISSUE_LABEL, "--body-file", "-",
                      stdin=issue_body(r)).strip()
             number = url.rsplit("/", 1)[-1] if url else None

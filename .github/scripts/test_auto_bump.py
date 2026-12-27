@@ -3,9 +3,11 @@
 Run from the repository root: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 """
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import auto_bump
 
@@ -125,7 +127,6 @@ class QualifiesTest(unittest.TestCase):
 
 class HeldVersionTest(unittest.TestCase):
     def test_version_labeled_not_patchable_is_not_bumped(self):
-        import json
         with tempfile.TemporaryDirectory() as tmp:
             repo, report = Path(tmp, "repo"), Path(tmp, "report")
             path = repo / "patches/src/main/kotlin/app/shared/Constants.kt"
@@ -141,6 +142,26 @@ class HeldVersionTest(unittest.TestCase):
             auto_bump.bump(report, repo, held={"App update: Walgreens 118.1"})
             self.assertEqual(json.loads((report / "bumped.json").read_text()), [])
             self.assertEqual(path.read_text(), SINGLE_LINE)
+
+
+class SharedNameTest(unittest.TestCase):
+    """Two apps named Paramount+ each keep their own issue, titled with the package."""
+
+    def test_comment_goes_to_the_app_that_was_bumped(self):
+        issues = [{"number": 1, "title": "App update: Paramount+ (com.cbs.ca) 17.6.0"},
+                  {"number": 2, "title": "App update: Paramount+ (com.cbs.app) 17.6.0"}]
+        calls = []
+
+        def run(cmd, **kwargs):
+            calls.append(cmd)
+            return mock.Mock(stdout=json.dumps(issues) if cmd[:3] == ["gh", "issue", "list"] else "")
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(auto_bump.subprocess, "run", side_effect=run):
+            Path(tmp, "bumped.json").write_text(json.dumps([{
+                "package": "com.cbs.app", "name": "Paramount+", "issue_name": "Paramount+ (com.cbs.app)",
+                "to": "17.6.0"}]))
+            auto_bump.comment(Path(tmp), "976b2bdf", "v1.0.0-dev.1")
+        self.assertEqual([c[3] for c in calls if c[:3] == ["gh", "issue", "comment"]], ["2"])
 
 
 if __name__ == "__main__":
