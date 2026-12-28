@@ -179,6 +179,8 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide premium upsells | The Weather Channel | The Upgrade tab, the Premium cards in the forecast feed, the "Unlock 15-minute details" banner on Hourly, and the "Special offer" perks card on the Account page. Premium features, such as the locked allergy forecasts, stay locked. |
 | Hide premium upsells | Taimi | Off by default. The plan cards and the empty Power Boost tile on the Profile tab, the unblur and Power Boost buttons and banners in Likes, the Second Chance banner, the Power Boost tile in Trending, and the "Boost yourself" row in Chats. The purchase screens no longer open, because Google Play purchases do not work in a re-signed app. Paid features stay paid, and tapping one does nothing. The sheet for running out of swipes still opens, because it can offer more swipes for a photo. The promotions in Likes and Chats, and most purchase screens, are not yet confirmed on a device. |
 | Hide Premium promotions | Barnes & Noble | **Cart banner**: The "Join Premium Membership" banner in the cart. **Product page message**: The line about Premium savings and Rewards stamps under a product's title. The Membership tab stays. |
+| Hide Membership tab | Barnes & Noble (off by default) | The Membership tab in the bar at the bottom. Leave this off if you use the tab for your membership card. |
+| Hide cart suggestions | Barnes & Noble | The "We'd love to tell you about..." products in the cart. |
 | Hide promotions | White House | The buttons you choose: "Text President Trump" and "Get in Touch". |
 | Hide social feeds | White House | The feeds you choose: Truth Social, X, Instagram, Facebook, LinkedIn, TikTok, YouTube, or the Wire. A hidden feed's tab shows that it could not load. Hiding YouTube also empties the Live tab. |
 | Hide membership upsell | YouTube TV | The "Add to membership" shelf on the home screen and in search results, which promotes paid add-on networks. The shelf is removed from the feed, so no empty space is left behind. |
@@ -336,6 +338,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Remove microphone access | White House | Removes the microphone permission, which no feature uses. |
 | Route traffic through a proxy | ABC News, Al Jazeera, AP News, BBC: World News & Stories, CBS News, CNBC, CNN, C-SPAN Now, Fox Local, Fox News, MS NOW, NBC News, NewsBreak, NewsNation, Newsweek, NHK WORLD-JAPAN, Nikkei Asia, NPR, Reuters, South China Morning Post, Substack, The Business Times, The Daily Wire, The Economist, The New York Times, theScore, The Wall Street Journal, The Washington Post, Truth Social, USA TODAY, White House, Yahoo Finance, Yahoo News | Sends the app's traffic through the proxy you set, such as Orbot for Tor or a SOCKS5 server from a VPN service. A SOCKS5 proxy that needs a login is entered as `socks5://user:password@host:port`, and the login is stored in the patched app. The app cannot connect while the proxy is off, and web pages inside the app do not use it. |
 | Skip location on open | Recreation.gov | Stops the precise location check at every launch. Nearby search and permit check-in still use location. |
+| Disable page debugging | Barnes & Noble | Stops a computer connected with USB debugging from reading the app's pages. Barnes & Noble leaves this on in the released app. |
 
 ### Shared privacy patches
 
@@ -385,6 +388,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 |-------|-----|--------------|
 | Change app name | YouTube TV | Names the app "YT TV+" by default, so it is easy to tell apart from the official app. |
 | Disable forced updates | Truth Social | Keeps the app open when Truth Social's server asks for a newer version. A patched app cannot update from the Play Store. |
+| Disable forced updates (experimental) | Barnes & Noble | Removes the minimum version from the settings that the app receives, so the app stays usable if Barnes & Noble starts to require a newer one. Not confirmed against a real update requirement. |
 | Disable Xfinity auto sign-in | Peacock | Stops automatic sign-in on an Xfinity home network. |
 | Fix launch with DNS blockers | CNBC | Opens the app when a DNS blocker blocks OneTrust, the app's privacy consent service. Without it, the app stays on its splash screen. |
 | GmsCore support | AP News, Beta Maniac, Bookclubs, Bumble, Bumble For Friends, Checkout 51, DrawNames, Flipp, GoWish, Hinge, JustWatch, Koupon, Krazy Coupon Lady, Medscape, MLB, Moviebase, NewsBreak, NYT Cooking, NYT Games, Slickdeals, Substack, The Athletic, The Daily Wire, WebMD, Yahoo Finance, Yahoo News, YouTube TV | Signs in with Google through MicroG instead of Google Play services. It uses MicroG 8 or newer by default. The MicroG version option switches to MicroG 7 or ReVanced GmsCore. On AP News, Bookclubs, Bumble, Bumble For Friends, Checkout 51, Flipp, GoWish, Hinge, JustWatch, Koupon, Krazy Coupon Lady, Medscape, MLB, NewsBreak, NYT Cooking, NYT Games, Slickdeals, Substack, The Athletic, The Daily Wire, WebMD, and Yahoo Finance it is off by default, because those apps also offer other sign-ins; with it on, push notifications come through MicroG too. On Beta Maniac it is off by default, because you can browse without an account. On DrawNames it is off by default, so turn it on to sign in with Google. On Yahoo News it is off by default and moves only push notifications and Firebase, because Yahoo sign-in does not use Google. |
@@ -395,6 +399,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 | Skip cookies | NHK WORLD-JAPAN | Answers the cookie screen with Decline when it opens, so it does not appear and analytics cookies stay off. The app then keeps your language, caption language, and playback speed, which it otherwise forgets each time it closes, so the Functional Cookies switch stays on. It also fixes the error "your request was not approved", which in 9.0.2 stops Accept and Decline from working. |
 | Skip cookies | Al Jazeera | Answers the cookie banner with Reject all before it appears, then turns Functional cookies back on, so embedded posts, such as those from X, still load. You can change the choice later under Profile > Settings > Privacy Preferences. |
 | Skip tracking notice | South China Morning Post | Skips the "We use app tracking" notice that the app shows on launch. The notice offers no choice, so tracking is not changed. Block South China Morning Post analytics & tracking turns the tracking off. |
+| Skip start-up prompts | Barnes & Noble | Declines the requests to track you and to send notifications, without showing them. Its options choose which. You can still allow notifications in Android's settings. |
 
 ## Needed for the app to run
 
@@ -419,6 +424,12 @@ These patches are off by default. Hide device identifiers works on any app, so i
 **Choose launch video (experimental)** (Disney+, off by default) plays one of Disney's themed launch videos every time the app opens, all year. Its option chooses **Winter holidays**, **Halloween**, **Avatar**, **Avengers: Doomsday**, **Grogu**, **Percy Jackson**, **The Devil Wears Prada**, or **Toy Story**. Disney made these videos for TVs, so an upright phone shows them as a band across the middle of the screen. The app downloads the video from Disney the first time it opens, and plays it from the next time on. This patch replaces Skip launch video. Confirmed on a phone with 26.22.0 only.
 
 **Dark mode** (Checkout 51, CNBC, DealSeek, RetailMeNot) lets Android darken the app while the phone is in dark mode. These apps have only a light theme, so Android picks the dark colors itself, and photos and videos keep their own colors.
+
+**Dark mode** (Barnes & Noble, off by default) darkens the pages, the top bar, and the bottom bar while the phone is in dark mode. It needs Android 13 or later. Android picks most of the colors, and the logo keeps a light background. Reopen the app after you switch the phone between light and dark.
+
+**Allow text selection and zoom** (Barnes & Noble) lets you select and copy text, and pinch to zoom. Its options choose which.
+
+**Show library and price links** (Barnes & Noble, off by default) adds links under a book's title that look up its ISBN. They open in your browser. **Find in libraries** searches WorldCat, and **Compare prices** searches BookFinder. To add **Find at my library**, enter your library catalog's search address in the patch options, with `{isbn}` where the ISBN goes, such as `https://example.org/search?q={isbn}`.
 
 **Save content for offline use** (FEMA) keeps the Prepare guides, disaster declarations, FAQ, and the images you have viewed readable without a connection. Long-press the app icon for **Save all**, which downloads every guide in English and Spanish (about 150 MB), or **Refresh**, which updates the saved pages. Saved content is replaced only after the new copy downloads completely.
 

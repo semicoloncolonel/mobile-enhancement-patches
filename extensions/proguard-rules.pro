@@ -591,8 +591,16 @@
     public static boolean blockTrackers();
     public static boolean hideCartBanner();
     public static boolean hideProductMessage();
+    public static boolean hideCartSuggestions();
+    public static boolean allowSelection();
+    public static boolean allowZoom();
+    public static java.lang.String libraryUrl();
+    public static boolean showWorldCat();
+    public static boolean showPrices();
     public static *** intercept(android.webkit.WebResourceRequest);
     public static void onPage(android.webkit.WebView, java.lang.String);
     public static java.lang.String filterJsRequestUrl(java.lang.String);
     public static java.net.URL filterJsRequestUrl(java.net.URL);
 }
+-keep class semicoloncolonel.mobilestream.extension.barnesnoble.BarnesNobleSettings { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.barnesnoble.BarnesNoblePrompts { public static *; }

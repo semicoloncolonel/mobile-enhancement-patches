@@ -60,14 +60,80 @@ public final class BarnesNobleWebFilter {
         return false;
     }
 
-    // The cart's "Join Premium Membership" banner, and the product page's line
-    // about Premium savings. The app loads its pages ahead of time and fills
-    // them later, so the rule is added to every page, whatever it shows.
+    /** Overwritten to return true by "Hide cart suggestions". */
+    public static boolean hideCartSuggestions() {
+        return false;
+    }
+
+    /** Overwritten to return true by "Allow text selection and zoom". */
+    public static boolean allowSelection() {
+        return false;
+    }
+
+    /** Overwritten to return true by "Allow text selection and zoom". */
+    public static boolean allowZoom() {
+        return false;
+    }
+
+    /** Overwritten by "Show library and price links" to return the user's library search address. */
+    public static String libraryUrl() {
+        return "";
+    }
+
+    /** Overwritten to return true by "Show library and price links". */
+    public static boolean showWorldCat() {
+        return false;
+    }
+
+    /** Overwritten to return true by "Show library and price links". */
+    public static boolean showPrices() {
+        return false;
+    }
+
+    // The cart's "Join Premium Membership" banner and "We'd love to tell you
+    // about..." products, and the product page's line about Premium savings.
     private static final String CART_BANNER_ID = "6a10a636ee2abf14488e5ab6";
+    private static final String CART_SUGGESTIONS_ID = "69d91f145208f55951d16dbb";
     private static final String PRODUCT_MESSAGE_ID = "69d91f145208f55951d16f1c";
+
+    /** The product page's title, author, and price. The links go under it. */
+    private static final String PRODUCT_DETAILS_ID = "69d91f145208f55951d16f77";
 
     private static String hideRule(String blockId) {
         return "[data-tc-selectable*=\"" + blockId + "\"]{display:none !important}";
+    }
+
+    private static final String ZOOM_SCRIPT =
+            "var v=document.querySelector('meta[name=viewport]');"
+                    + "if(v)v.content='width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, user-scalable=yes';";
+
+    // A product page names the book's ISBN only in its cover pictures, such as
+    // 9781668224632_p0.jpg. The first one is the product's own. The app reuses
+    // a page for another product, so the links are checked after each change.
+    // The product's own pictures come before its title, and suggested books come after it.
+    private static final String LINKS_SCRIPT =
+            "var t=0;function add(){t=0;var h=document.querySelector('[data-tc-selectable*=\"" + PRODUCT_DETAILS_ID + "\"]');"
+                    + "if(!h)return;var n='';for(var i=0;i<document.images.length;i++){"
+                    + "if(!(h.compareDocumentPosition(document.images[i])&2))break;"
+                    + "var m=/\\/(97[89]\\d{10})_p\\d/.exec(document.images[i].src);if(m){n=m[1];break}}"
+                    + "var o=document.getElementById('msp-links');if(o){if(o.dataset.n===n&&h.contains(o))return;o.remove()}"
+                    + "if(!n)return;var b=document.createElement('div');b.id='msp-links';b.dataset.n=n;"
+                    + "b.style.cssText='display:flex;flex-wrap:wrap;gap:8px 20px;padding:8px 16px';"
+                    + "L.forEach(function(l){var a=document.createElement('a');a.textContent=l[0];"
+                    + "a.style.cssText='color:#00628a;text-decoration:underline;font-size:14px;padding:6px 0';"
+                    + "a.onclick=function(e){e.preventDefault();e.stopPropagation();"
+                    + "Tapcart.action('screen/open',{destination:{type:'web',url:l[1].split('{isbn}').join(n),openInBrowser:true}})};"
+                    + "b.appendChild(a)});h.appendChild(b)}"
+                    + "new MutationObserver(function(){if(!t)t=setTimeout(add,300)})"
+                    + ".observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});add();";
+
+    private static String links() {
+        StringBuilder links = new StringBuilder();
+        // The patch accepts only an https address without quotes or backslashes.
+        if (!libraryUrl().isEmpty()) links.append("['Find at my library','").append(libraryUrl()).append("'],");
+        if (showWorldCat()) links.append("['Find in libraries','https://search.worldcat.org/search?q=bn%3A{isbn}'],");
+        if (showPrices()) links.append("['Compare prices','https://www.bookfinder.com/isbn/{isbn}/'],");
+        return links.toString();
     }
 
     /** Called from the web view clients' onPageFinished and doUpdateVisitedHistory. */
@@ -76,14 +142,26 @@ public final class BarnesNobleWebFilter {
             if (view == null || url == null) return;
             String host = Uri.parse(url).getHost();
             if (host == null || !host.equalsIgnoreCase("tapcart.studio")) return;
+            // The app loads its pages ahead of time and fills them later, so
+            // the rules are added to every page, whatever it shows. A page can
+            // also drop them while it starts, so each call adds what is missing.
             String css = (hideCartBanner() ? hideRule(CART_BANNER_ID) : "")
-                    + (hideProductMessage() ? hideRule(PRODUCT_MESSAGE_ID) : "");
-            if (css.isEmpty()) return;
-            view.evaluateJavascript("(function(){if(document.getElementById('msp-hide'))return;"
-                    + "var s=document.createElement('style');s.id='msp-hide';s.textContent='" + css + "';"
-                    + "(document.head||document.documentElement).appendChild(s);})();", null);
+                    + (hideCartSuggestions() ? hideRule(CART_SUGGESTIONS_ID) : "")
+                    + (hideProductMessage() ? hideRule(PRODUCT_MESSAGE_ID) : "")
+                    + (allowSelection() ? "body,body *:not(button):not(button *)"
+                    + "{-webkit-user-select:text !important;user-select:text !important}" : "")
+                    // The pages call themselves dark along with the phone, although their
+                    // colors stay light. Android darkens only a page that says it is light.
+                    + (BarnesNobleSettings.canDarken() ? ":root{color-scheme:light !important}" : "");
+            String links = links();
+            String script = (css.isEmpty() ? "" : "if(!document.getElementById('msp-style')){var s=document.createElement('style');"
+                    + "s.id='msp-style';s.textContent='" + css + "';(document.head||document.documentElement).appendChild(s)}")
+                    + (allowZoom() ? ZOOM_SCRIPT : "")
+                    + (links.isEmpty() ? "" : "if(!window.__mspLinks){window.__mspLinks=1;var L=[" + links + "];" + LINKS_SCRIPT + "}");
+            if (script.isEmpty()) return;
+            view.evaluateJavascript("(function(){" + script + "})();", null);
         } catch (Throwable t) {
-            Log.w(TAG, "could not hide promotions", t);
+            Log.w(TAG, "could not change a page", t);
         }
     }
 
