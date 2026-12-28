@@ -1,3 +1,16 @@
+# [1.5.0-dev.16](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.15...v1.5.0-dev.16) (2026-12-28)
+
+
+### Bug Fixes
+
+* **Barnes & Noble:** Make pinch to zoom work, and move the wishlist button ([61ef902](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/61ef902e00a81d56f80b14fa1d86a69993230ad8))
+
+
+### Features
+
+* **Barnes & Noble:** Add dark mode, library links, and other interface patches ([d91fb15](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d91fb1540c5eca5ac13403a64a50cad69a68009d))
+* **Barnes & Noble:** Add privacy and promotion patches (experimental) ([861def9](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/861def9f344e7809c2ca29e322adad1514b98a92))
+
 # [1.5.0-dev.15](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.14...v1.5.0-dev.15) (2026-12-27)
 
 
