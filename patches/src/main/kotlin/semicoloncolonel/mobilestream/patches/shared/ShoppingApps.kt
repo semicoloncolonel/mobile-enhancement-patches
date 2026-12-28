@@ -1,6 +1,7 @@
 package semicoloncolonel.mobilestream.patches.shared
 
 import semicoloncolonel.mobilestream.patches.amazon.shared.Constants as Amazon
+import semicoloncolonel.mobilestream.patches.barnesnoble.shared.Constants as BarnesNoble
 import semicoloncolonel.mobilestream.patches.bestbuy.shared.Constants as BestBuy
 import semicoloncolonel.mobilestream.patches.bjs.shared.Constants as Bjs
 import semicoloncolonel.mobilestream.patches.checkout51.shared.Constants as Checkout51
@@ -44,4 +45,5 @@ internal val SHOPPING_APPS = arrayOf(
     SamsClub.COMPATIBILITY,
     Bjs.COMPATIBILITY,
     Kcl.COMPATIBILITY,
+    BarnesNoble.COMPATIBILITY,
 )

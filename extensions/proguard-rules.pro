@@ -584,3 +584,15 @@
     public static java.util.List addresses(java.lang.Enum);
     public static boolean isReady();
 }
+
+# Barnes & Noble: called only from injected smali. The switches are overwritten
+# by patches, so R8 must not fold their constant answers.
+-keep class semicoloncolonel.mobilestream.extension.barnesnoble.BarnesNobleWebFilter {
+    public static boolean blockTrackers();
+    public static boolean hideCartBanner();
+    public static boolean hideProductMessage();
+    public static *** intercept(android.webkit.WebResourceRequest);
+    public static void onPage(android.webkit.WebView, java.lang.String);
+    public static java.lang.String filterJsRequestUrl(java.lang.String);
+    public static java.net.URL filterJsRequestUrl(java.net.URL);
+}

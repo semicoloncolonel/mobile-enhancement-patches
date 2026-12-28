@@ -162,6 +162,8 @@ public final class TrackerBlocker {
             "telemetry.split.io", // Split SDK telemetry
             // Taimi (5.1.437). track.taimi.com is left alone: it also registers the install and push token.
             "metrics.taimi.com", // Taimi's performance metrics
+            // Barnes & Noble (258). Tapcart's own usage events. The rest of Tapcart serves the app's screens.
+            "tapcart-analytics-ingestion-service-783621981726.us-central1.run.app",
             // Fandango at Home (10.24)
             "kochava.kvaedit.site", "kochava.dewrain.life", // Kochava fallback hosts
             "kvaedit.site", "dewrain.life", "dewrain.site", "dewrain.world", // Kochava rotating failover domains
