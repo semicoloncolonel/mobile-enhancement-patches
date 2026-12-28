@@ -399,7 +399,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 | Skip cookies | NHK WORLD-JAPAN | Answers the cookie screen with Decline when it opens, so it does not appear and analytics cookies stay off. The app then keeps your language, caption language, and playback speed, which it otherwise forgets each time it closes, so the Functional Cookies switch stays on. It also fixes the error "your request was not approved", which in 9.0.2 stops Accept and Decline from working. |
 | Skip cookies | Al Jazeera | Answers the cookie banner with Reject all before it appears, then turns Functional cookies back on, so embedded posts, such as those from X, still load. You can change the choice later under Profile > Settings > Privacy Preferences. |
 | Skip tracking notice | South China Morning Post | Skips the "We use app tracking" notice that the app shows on launch. The notice offers no choice, so tracking is not changed. Block South China Morning Post analytics & tracking turns the tracking off. |
-| Skip start-up prompts | Barnes & Noble | Declines the requests to track you and to send notifications, without showing them. Its options choose which. You can still allow notifications in Android's settings. |
+| Skip start-up prompts | Barnes & Noble | Declines the requests to track you and to send notifications, without showing them. Its options choose which. Notification requests are declined whenever the app asks, and you can still allow notifications in Android's settings. |
 
 ## Needed for the app to run
 
@@ -428,6 +428,8 @@ These patches are off by default. Hide device identifiers works on any app, so i
 **Dark mode** (Barnes & Noble, off by default) darkens the pages, the top bar, and the bottom bar while the phone is in dark mode. It needs Android 13 or later. Android picks most of the colors, and the logo keeps a light background. Reopen the app after you switch the phone between light and dark.
 
 **Allow text selection and zoom** (Barnes & Noble) lets you select and copy text, and pinch to zoom. Its options choose which.
+
+**Move wishlist button** (Barnes & Noble) moves the heart on product pages to the right, so it does not cover the edge of a book's cover.
 
 **Show library and price links** (Barnes & Noble, off by default) adds links under a book's title that look up its ISBN. They open in your browser. **Find in libraries** searches WorldCat, and **Compare prices** searches BookFinder. To add **Find at my library**, enter your library catalog's search address in the patch options, with `{isbn}` where the ISBN goes, such as `https://example.org/search?q={isbn}`.
 

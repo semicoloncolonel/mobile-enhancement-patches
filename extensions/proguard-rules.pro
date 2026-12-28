@@ -592,6 +592,7 @@
     public static boolean hideCartBanner();
     public static boolean hideProductMessage();
     public static boolean hideCartSuggestions();
+    public static boolean moveWishlistButton();
     public static boolean allowSelection();
     public static boolean allowZoom();
     public static java.lang.String libraryUrl();

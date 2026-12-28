@@ -65,6 +65,11 @@ public final class BarnesNobleWebFilter {
         return false;
     }
 
+    /** Overwritten to return true by "Move wishlist button". */
+    public static boolean moveWishlistButton() {
+        return false;
+    }
+
     /** Overwritten to return true by "Allow text selection and zoom". */
     public static boolean allowSelection() {
         return false;
@@ -96,6 +101,9 @@ public final class BarnesNobleWebFilter {
     private static final String CART_SUGGESTIONS_ID = "69d91f145208f55951d16dbb";
     private static final String PRODUCT_MESSAGE_ID = "69d91f145208f55951d16f1c";
 
+    /** The product page's pictures, with the wishlist button on top. */
+    private static final String PRODUCT_PICTURES_ID = "6a9858aac2e6cb824e6e3835";
+
     /** The product page's title, author, and price. The links go under it. */
     private static final String PRODUCT_DETAILS_ID = "69d91f145208f55951d16f77";
 
@@ -104,13 +112,16 @@ public final class BarnesNobleWebFilter {
     }
 
     private static final String ZOOM_SCRIPT =
-            "var v=document.querySelector('meta[name=viewport]');"
-                    + "if(v)v.content='width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, user-scalable=yes';";
+            // A product page adds a second tag while it starts, and the last one counts.
+            "function zoom(){document.querySelectorAll('meta[name=viewport]').forEach(function(v){"
+                    + "v.content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover, user-scalable=yes'})}"
+                    + "zoom();if(!window.__mspZoom&&document.head){window.__mspZoom=1;"
+                    + "new MutationObserver(zoom).observe(document.head,{childList:true})}";
 
     // A product page names the book's ISBN only in its cover pictures, such as
-    // 9781668224632_p0.jpg. The first one is the product's own. The app reuses
-    // a page for another product, so the links are checked after each change.
-    // The product's own pictures come before its title, and suggested books come after it.
+    // 9781668224632_p0.jpg. The product's own pictures come before its title, and
+    // suggested books come after it. The app reuses a page for another product, so
+    // the links are checked after each change.
     private static final String LINKS_SCRIPT =
             "var t=0;function add(){t=0;var h=document.querySelector('[data-tc-selectable*=\"" + PRODUCT_DETAILS_ID + "\"]');"
                     + "if(!h)return;var n='';for(var i=0;i<document.images.length;i++){"
@@ -148,11 +159,19 @@ public final class BarnesNobleWebFilter {
             String css = (hideCartBanner() ? hideRule(CART_BANNER_ID) : "")
                     + (hideCartSuggestions() ? hideRule(CART_SUGGESTIONS_ID) : "")
                     + (hideProductMessage() ? hideRule(PRODUCT_MESSAGE_ID) : "")
+                    + (moveWishlistButton() ? "[data-tc-selectable*=\"" + PRODUCT_PICTURES_ID
+                    + "\"] div[style*=\"right: 55px\"]{right:24px !important}" : "")
                     + (allowSelection() ? "body,body *:not(button):not(button *)"
                     + "{-webkit-user-select:text !important;user-select:text !important}" : "")
+                    // The pages allow only panning, which turns pinching off. The picture
+                    // slider must still get sideways swipes itself.
+                    + (allowZoom() ? "body{touch-action:manipulation !important}"
+                    + ".touch-pan-y{touch-action:pan-y pinch-zoom !important}" : "")
                     // The pages call themselves dark along with the phone, although their
                     // colors stay light. Android darkens only a page that says it is light.
-                    + (BarnesNobleSettings.canDarken() ? ":root{color-scheme:light !important}" : "");
+                    + (BarnesNobleSettings.canDarken() ? ":root{color-scheme:light !important}"
+                    // This button's gradient stays light, so its icon must stay dark.
+                    + "[aria-label=\"Quick add to cart\"]{color-scheme:only light !important}" : "");
             String links = links();
             String script = (css.isEmpty() ? "" : "if(!document.getElementById('msp-style')){var s=document.createElement('style');"
                     + "s.id='msp-style';s.textContent='" + css + "';(document.head||document.documentElement).appendChild(s)}")

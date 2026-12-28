@@ -57,7 +57,7 @@ val skipStartUpPromptsPatch = bytecodePatch(
         key = "notifications",
         default = true,
         title = "Notification request",
-        description = "Declines the request to send notifications. You can still allow them in Android's settings.",
+        description = "Declines the request to send notifications, whenever the app asks. You can still allow them in Android's settings.",
     )
 
     execute {

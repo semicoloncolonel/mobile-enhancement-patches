@@ -7,8 +7,8 @@ import semicoloncolonel.mobilestream.patches.barnesnoble.shared.enableWebFilter
 import semicoloncolonel.mobilestream.patches.barnesnoble.shared.requireNativeLibs
 import semicoloncolonel.mobilestream.patches.barnesnoble.shared.webFilterPatch
 
-// Barnes & Noble 258's pages turn off text selection with a style rule and
-// zoom with their viewport tag. BarnesNobleWebFilter overrides both.
+// Barnes & Noble 258's pages turn off text selection with a style rule, and
+// zoom with their viewport tag and another style rule. BarnesNobleWebFilter overrides both.
 
 @Suppress("unused")
 val allowTextSelectionAndZoomPatch = bytecodePatch(
