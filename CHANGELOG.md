@@ -1,3 +1,10 @@
+# [1.5.0-dev.18](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.17...v1.5.0-dev.18) (2026-12-29)
+
+
+### Bug Fixes
+
+* testing DealSeek 1.72.0, Fox One 1.30.0, Lowe's 26.12.6 ([24382de](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/24382de838a5740a32b3eb3db1e8d930bf2ca7b6))
+
 # [1.5.0-dev.17](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.16...v1.5.0-dev.17) (2026-12-29)
 
 
