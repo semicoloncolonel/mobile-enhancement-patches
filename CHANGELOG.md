@@ -1,3 +1,10 @@
+# [1.5.0-dev.17](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.16...v1.5.0-dev.17) (2026-12-29)
+
+
+### Bug Fixes
+
+* testing AP News 6.34.1 PROD, Costco 26.12.1, DealNews 10.7.5, DealSeek 1.71.0, DrawNames 1.81.40, Target 2026.44.2 ([a403f5c](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a403f5c9fcdac404af8218978d7a2f5be42d05bb))
+
 # [1.5.0-dev.16](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.15...v1.5.0-dev.16) (2026-12-28)
 
 
