@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.dealnews.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -13,6 +14,7 @@ object Constants {
         appIconColor = 0xE4002B,
         targets = listOf(
             AppTarget("10.7.4", versionCode = 379),
+            devTarget("10.7.5", versionCode = 382),
             AppTarget(version = "10.7.2", versionCode = 377),
             AppTarget("10.7.1", versionCode = 375),
         )
