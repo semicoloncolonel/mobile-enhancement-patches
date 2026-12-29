@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -18,6 +19,7 @@ object Constants {
             AppTarget("26.10.8", versionCode = 1438),
             AppTarget("26.11.3", versionCode = 1456),
             AppTarget("26.12.4", versionCode = 1480),
+            devTarget("26.12.6", versionCode = 1507),
         )
     )
 }
