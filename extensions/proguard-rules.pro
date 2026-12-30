@@ -110,11 +110,19 @@
     public static *;
 }
 
-# DealSeek — "Strip affiliate links". clean / parse are called only from
-# injected smali via invoke-static.
+# DealSeek — "Strip affiliate links". clean, parse, and filterJsRequestUrl are
+# called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.dealseek.links.DealSeekLinkCleaner {
     public static java.lang.String clean(java.lang.String);
     public static android.net.Uri parse(java.lang.String);
+    public static java.lang.String filterJsRequestUrl(java.lang.String);
+    public static java.net.URL filterJsRequestUrl(java.net.URL);
+}
+
+# DealSeek — "Dark mode". Every hook is called only from injected smali via
+# invoke-static, so R8 must keep the public overloads as they are.
+-keep class semicoloncolonel.mobilestream.extension.dealseek.misc.DarkPalette {
+    public static *;
 }
 
 # DealSeek — "Stop behavioral tracking". filterJsRequestUrl is called only from
@@ -122,6 +130,15 @@
 -keep class semicoloncolonel.mobilestream.extension.dealseek.privacy.BehaviorBlocker {
     public static java.lang.String filterJsRequestUrl(java.lang.String);
     public static java.net.URL filterJsRequestUrl(java.net.URL);
+}
+-keep class semicoloncolonel.mobilestream.extension.dealseek.privacy.AttributionBlocker {
+    public static java.lang.String filterJsRequestUrl(java.lang.String);
+    public static java.net.URL filterJsRequestUrl(java.net.URL);
+}
+
+# DealSeek: "Price history link". resolve is called only from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.dealseek.links.PriceHistoryLink {
+    public static java.lang.String resolve(java.lang.String);
 }
 
 # BJ's Wholesale Club: "Hide sponsored listings". filterJsRequestUrl is called only from
