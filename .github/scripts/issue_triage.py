@@ -6,7 +6,8 @@ version, App version code, and Phone or Android TV build fields, and compares
 them with the targets in the patches on main and dev. When the version, the
 version code, or the build is not one the patches support, it labels the issue
 "status: untargeted version" and comments with the supported versions. When an edit
-fixes that, it removes the label. Reports for apps it does not know, such as
+fixes that, it removes the label. A report can list several versions or version
+codes, and one that is supported is enough. Reports for apps it does not know, such as
 "Other", are left alone.
 
 A report for a dev pre-release, by the Patches release field or a "-dev"
@@ -219,8 +220,44 @@ def is_tv(description):
 def normalize_version(version):
     """The version as the patches name it: reporters often write "v1.2.3", "version 1.2.3", or `1.2.3`."""
     v = version.strip().strip("`").strip()
-    v = re.sub(r"^(?:version\s+|v\s*)(?=\d)", "", v, flags=re.IGNORECASE)
+    v = re.sub(r"^(?:versions?\s+|v\s*)(?=\d)", "", v, flags=re.IGNORECASE)
     return v.lower()
+
+
+def split_list(value):
+    """The entries of a field that lists several, such as "8.32.1 & 8.32.2" or one per line."""
+    return [part.strip() for part in re.split(r"[&,;/\n]|\s(?:and|or)\s", value, flags=re.IGNORECASE) if part.strip()]
+
+
+def matching_versions(written, versions):
+    """The supported versions a report names. The whole field is tried first, in case a version contains a separator."""
+    known = {v.lower(): v for v in versions}
+    whole = known.get(normalize_version(written))
+    if whole:
+        return [whole]
+    names = [normalize_version(part) for part in split_list(written)]
+    return list(dict.fromkeys(known[name] for name in names if name in known))
+
+
+def reported_codes(written):
+    """The version codes a report lists, or [] when any entry is not a number."""
+    # "179,321,403" is one code with thousands separators, not three codes.
+    ungrouped = re.sub(r"\b\d{1,3}(?:,\d{3})+\b", lambda m: m.group().replace(",", ""), written or "")
+    codes = split_list(ungrouped)
+    return [int(code) for code in codes] if all(re.fullmatch(r"[0-9]+", code) for code in codes) else []
+
+
+def build_mismatch(entry, codes, build):
+    """Why the reported file is not a supported build of this version, or None."""
+    if codes and entry["codes"] and not entry["codes"].intersection(codes):
+        listed = " and ".join(f"`{code}`" for code in codes)
+        return f"its version code is {listed}" if len(codes) == 1 else f"its version codes are {listed}"
+    descriptions = entry["descriptions"]
+    if descriptions and build.startswith("Android TV") and not any(is_tv(d) for d in descriptions):
+        return "it is the Android TV build"
+    if descriptions and build.startswith("Phone") and all(is_tv(d) for d in descriptions):
+        return "it is the phone build"
+    return None
 
 
 def evaluate(fields, apps):
@@ -237,22 +274,16 @@ def evaluate(fields, apps):
     if not app or not version or app not in apps:
         return None
     versions = apps[app]
-    match = next((v for v in versions if v.lower() == normalize_version(version)), None)
-    if match is None:
-        return {"kind": "version", "app": app, "version": version.strip(), "versions": versions}
-    entry = versions[match]
-    code = (fields.get("App version code") or "").strip()
-    if code.isdigit() and entry["codes"] and int(code) not in entry["codes"]:
-        return {"kind": "build", "app": app, "version": match, "versions": versions,
-                "reason": f"its version code is `{code}`"}
-    descriptions = entry["descriptions"]
-    if descriptions and build.startswith("Android TV") and not any(is_tv(d) for d in descriptions):
-        return {"kind": "build", "app": app, "version": match, "versions": versions,
-                "reason": "it is the Android TV build"}
-    if descriptions and build.startswith("Phone") and all(is_tv(d) for d in descriptions):
-        return {"kind": "build", "app": app, "version": match, "versions": versions,
-                "reason": "it is the phone build"}
-    return None
+    matches = matching_versions(version, versions)
+    if not matches:
+        # On one line, because the comment shows it as inline code.
+        written = re.sub(r"\s*\n\s*", ", ", version.strip())
+        return {"kind": "version", "app": app, "version": written, "versions": versions}
+    codes = reported_codes(fields.get("App version code"))
+    reasons = [build_mismatch(versions[match], codes, build) for match in matches]
+    if None in reasons:
+        return None
+    return {"kind": "build", "app": app, "version": matches[0], "versions": versions, "reason": reasons[0]}
 
 
 # ── The comment ─────────────────────────────────────────────────────────────

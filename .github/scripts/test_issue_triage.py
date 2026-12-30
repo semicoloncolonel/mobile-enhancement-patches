@@ -128,6 +128,80 @@ class EvaluateTest(unittest.TestCase):
         self.assertIsNone(self.check("JustWatch", "26.44.2", build="Not sure"))
 
 
+class SeveralVersionsTest(unittest.TestCase):
+    """A report can list several versions or version codes. One supported version is enough."""
+
+    apps = {
+        "ESPN": {
+            "8.32.1": {"codes": {28111}, "descriptions": set(), "experimental": False, "refs": {"main"}},
+            "8.32.2": {"codes": {28491}, "descriptions": set(), "experimental": False, "refs": {"main"}},
+        },
+        "Netflix": {
+            "9.95.0 build 3 74836": {"codes": set(), "descriptions": set(), "experimental": False, "refs": {"main"}},
+        },
+        "Odd": {
+            "1.0/2 & 3": {"codes": set(), "descriptions": set(), "experimental": False, "refs": {"main"}},
+        },
+        **apps_from(KOTLIN),
+    }
+
+    def check(self, *args, **kwargs):
+        return t.evaluate(t.parse_form(form(*args, **kwargs)), self.apps)
+
+    def test_issue_720_two_supported_versions(self):
+        self.assertIsNone(self.check("ESPN", "8.32.1 & 8.32.2", code="28111 & 28491"))
+
+    def test_separators(self):
+        for written in ("8.32.1 & 8.32.2", "8.32.1&8.32.2", "8.32.1, 8.32.2", "8.32.1/8.32.2", "8.32.1; 8.32.2",
+                        "8.32.1 and 8.32.2", "8.32.1 or 8.32.2", "8.32.1\n8.32.2", "8.32.1\r\n8.32.2",
+                        "8.32.1, and 8.32.2", "v8.32.1 & v8.32.2", "versions 8.32.1 and 8.32.2",
+                        "`8.32.1` & `8.32.2`"):
+            self.assertIsNone(self.check("ESPN", written), written)
+
+    def test_one_supported_version_is_enough(self):
+        self.assertIsNone(self.check("ESPN", "8.10.0 & 8.32.2", code="20000 & 28491"))
+        self.assertIsNone(self.check("ESPN", "8.32.2 & 8.10.0"))
+
+    def test_no_supported_version_is_flagged(self):
+        problem = self.check("ESPN", "8.10.0 & 8.10.1")
+        self.assertEqual(problem["kind"], "version")
+        self.assertIn("ESPN `8.10.0 & 8.10.1`, so", t.comment(problem))
+
+    def test_versions_on_separate_lines_stay_on_one_line_in_the_comment(self):
+        problem = self.check("ESPN", "8.10.0\n\n8.10.1")
+        self.assertIn("ESPN `8.10.0, 8.10.1`, so", t.comment(problem))
+
+    def test_versions_with_unusual_characters(self):
+        self.assertIsNone(self.check("Disney+", "26.20.0+rc2-2026.10.28 & 26.20.0+rc3-2026.11.02"))
+        self.assertIsNone(self.check("Netflix", "9.95.0 build 3 74836, 9.90.0 build 1 70000"))
+        self.assertEqual(self.check("Netflix", "9.95.0")["kind"], "version")
+
+    def test_a_supported_version_that_contains_a_separator(self):
+        self.assertIsNone(self.check("Odd", "1.0/2 & 3"))
+
+    def test_several_codes_with_one_version(self):
+        self.assertIsNone(self.check("ESPN", "8.32.2", code="28111, 28491"))
+
+    def test_one_code_with_several_versions(self):
+        self.assertIsNone(self.check("ESPN", "8.32.1 & 8.32.2", code="28491"))
+
+    def test_no_supported_code_is_flagged(self):
+        problem = self.check("ESPN", "8.32.1 & 8.32.2", code="1111 & 2222")
+        self.assertEqual(problem["kind"], "build")
+        self.assertEqual(problem["reason"], "its version codes are `1111` and `2222`")
+
+    def test_a_code_with_thousands_separators_is_one_code(self):
+        self.assertIsNone(self.check("ESPN", "8.32.1", code="28,111"))
+        self.assertIsNone(self.check("Disney+", "26.20.0+rc2-2026.10.28", code="179,321,403"))
+
+    def test_codes_that_are_not_all_numbers_are_not_checked(self):
+        self.assertIsNone(self.check("ESPN", "8.32.1", code="1111 & not sure"))
+
+    def test_one_version_with_a_matching_build_is_enough(self):
+        # 22.0.0.36 is the Android TV build, 22.0.0.321 the phone build.
+        self.assertIsNone(self.check("HBO Max", "22.0.0.36 & 22.0.0.321"))
+
+
 class CommentTest(unittest.TestCase):
     """The comment text was approved as written; change these only with a new approval."""
 
