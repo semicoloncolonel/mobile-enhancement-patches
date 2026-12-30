@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-30T03:41:07",
-  "description": "# [1.5.0-dev.22](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.21...v1.5.0-dev.22) (2026-12-30)\n\n\n### Bug Fixes\n\n* **Citizen:** Bundle the extension for the analytics patch ([0fd7dcf](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0fd7dcfb0f527e2a1c4f3b66f3c545f21e94ea5b))\n* **Citizen:** Correct returnEarly import and form list order ([8a01c04](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8a01c047b4f41ede89819d3ec67d554e1e238d40))\n\n\n### Features\n\n* **Citizen:** Add local premium unlock and analytics block ([d15ed85](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d15ed853108279a296d0aba634b4b650ee7561ee))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.22/patches-1.5.0-dev.22.mpp",
+  "created_at": "2026-12-30T04:27:17",
+  "description": "# [1.5.0-dev.23](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.22...v1.5.0-dev.23) (2026-12-30)\n\n\n### Bug Fixes\n\n* **Shudder:** Correct PiP import and rotation lock helper ([44cfd25](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/44cfd256e7418907781e7c60f92026eca4d6c6ae))\n\n\n### Features\n\n* **Shudder:** Add rotation lock and picture-in-picture ([888e6ea](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/888e6eac4caea9058073c92cf202bbf034555dbd))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.23/patches-1.5.0-dev.23.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.22",
+  "version": "1.5.0-dev.23",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

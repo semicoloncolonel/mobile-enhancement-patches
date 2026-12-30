@@ -1,3 +1,15 @@
+# [1.5.0-dev.23](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.22...v1.5.0-dev.23) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Shudder:** Correct PiP import and rotation lock helper ([44cfd25](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/44cfd256e7418907781e7c60f92026eca4d6c6ae))
+
+
+### Features
+
+* **Shudder:** Add rotation lock and picture-in-picture ([888e6ea](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/888e6eac4caea9058073c92cf202bbf034555dbd))
+
 # [1.5.0-dev.22](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.21...v1.5.0-dev.22) (2026-12-30)
 
 
