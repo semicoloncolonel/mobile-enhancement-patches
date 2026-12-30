@@ -41,6 +41,8 @@ import semicoloncolonel.mobilestream.patches.yonhap.shared.Constants as Yonhap
 // category in docs/apps.md. Spread into a compatibleWith() list:
 // compatibleWith(*NEWS_APPS). Add a new news app here so the shared news
 // patches (currently "Route traffic through a proxy") cover it in one place.
+// Kontan is left out: its Flutter code opens its own connections and does not
+// ask the ProxySelector, so its articles would not go through the proxy.
 internal val NEWS_APPS = arrayOf(
     AbcNews.COMPATIBILITY,
     AlJazeera.COMPATIBILITY,

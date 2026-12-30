@@ -23,6 +23,7 @@ import semicoloncolonel.mobilestream.patches.dealnews.shared.Constants as DealNe
 import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants as DealSeek
 import semicoloncolonel.mobilestream.patches.fetch.shared.Constants as Fetch
 import semicoloncolonel.mobilestream.patches.foxone.shared.Constants as FoxOne
+import semicoloncolonel.mobilestream.patches.kontan.shared.Constants as Kontan
 import semicoloncolonel.mobilestream.patches.moviebase.shared.Constants as Moviebase
 import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as WhiteHouse
 import semicoloncolonel.mobilestream.patches.nfg.shared.Constants as Nfg
@@ -66,6 +67,7 @@ val disablePairipLicenseCheckPatch = bytecodePatch(
         WhiteHouse.COMPATIBILITY,
         Nfg.COMPATIBILITY,
         Moviebase.COMPATIBILITY,
+        Kontan.COMPATIBILITY,
     )
 
     // A root mount keeps the stock package name and Google's signature, so it

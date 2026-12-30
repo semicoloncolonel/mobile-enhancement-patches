@@ -622,3 +622,7 @@
 }
 -keep class semicoloncolonel.mobilestream.extension.barnesnoble.BarnesNobleSettings { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.barnesnoble.BarnesNoblePrompts { public static *; }
+
+# Kontan: called only from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.kontan.KontanAds { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.kontan.KontanPrompts { public static *; }
