@@ -10,6 +10,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import semicoloncolonel.mobilestream.patches.dealseek.shared.Constants
+import semicoloncolonel.mobilestream.patches.shared.misc.filterJsRequests
 import semicoloncolonel.mobilestream.patches.shared.links.routeLinksThroughCleaner
 
 private const val LINK_CLEANER =
@@ -94,6 +95,11 @@ val stripAffiliateLinksPatch = bytecodePatch(
             }
         }
         if (replaced == 0) throw PatchException("No Uri.parse call in the web browser module")
+
+        // The app follows some affiliate redirects in JavaScript before it
+        // opens the store. DealSeekLinkCleaner makes those requests fail, and
+        // the app falls back to opening the link through openURL above.
+        filterJsRequests(LINK_CLEANER)
 
         // The shared cleaner covers what the two calls above do not: links
         // shared or copied from the app, and any other outbound intent.

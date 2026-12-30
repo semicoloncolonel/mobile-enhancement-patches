@@ -26,4 +26,16 @@ object Constants {
             AppTarget("1.64.0"),
         )
     )
+
+    /** 1.70.13 (version code 531) and later, which the patches that depend on the newer screens need. */
+    val COMMUNITY_COMPATIBILITY = COMPATIBILITY.run {
+        Compatibility(
+            name = name!!,
+            packageName = packageName!!,
+            description = description,
+            apkFileType = apkFileType,
+            appIconColor = appIconColor,
+            targets = targets!!.filter { target -> target.versionCodes.orEmpty().values.any { it >= 531 } },
+        )
+    }
 }

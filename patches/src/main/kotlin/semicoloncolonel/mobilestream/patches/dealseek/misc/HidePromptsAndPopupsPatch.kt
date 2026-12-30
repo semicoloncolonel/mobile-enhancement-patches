@@ -30,13 +30,32 @@ val hidePromptsAndPopupsPatch: BytecodePatch = bytecodePatch(
         key = "popUps",
         default = true,
         title = "Pop-ups",
-        description = "Removes the review requests, the daily spin-the-wheel pop-up, and the survey after opening a deal.",
+        description = "Removes the review requests, the daily spin-the-wheel pop-up, the surveys, the giveaway " +
+            "page at launch, and the prompts about notifications, copied links, and recent purchases.",
     )
     booleanOption(
         key = "textAlerts",
         default = true,
         title = "Text-alert prompt",
         description = "Removes the card that asks for your phone number to get deal alerts by text.",
+    )
+    booleanOption(
+        key = "sponsoredCards",
+        default = true,
+        title = "Sponsored cards",
+        description = "Removes brand ads and paid membership offers from the feed and the Profile tab.",
+    )
+    booleanOption(
+        key = "socialCards",
+        default = true,
+        title = "Social media cards",
+        description = "Removes the cards in the feeds that show DealSeek's TikTok and Instagram posts.",
+    )
+    booleanOption(
+        key = "introScreens",
+        default = true,
+        title = "Tutorial and holiday screens",
+        description = "Skips the welcome tutorial on first launch and the animated loading screen around holidays.",
     )
     booleanOption(
         key = "emailScreen",

@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.extension.dealseek.links;
 import android.net.Uri;
 import android.util.Log;
 
+import java.net.URL;
 import java.util.Locale;
 
 /**
@@ -33,6 +34,13 @@ import java.util.Locale;
  *       Best Buy, opened in a custom tab. return is the Impact link, whose u
  *       is the store URL.
  *
+ * DealSeek 1.70 and later also follow the redirects of Walmart, Best Buy, and
+ * several Impact stores in JavaScript before opening anything, which counts the
+ * click with the affiliate network. {@link #filterJsRequestUrl} makes those
+ * requests fail, and the app then opens the link it started from, which comes
+ * through {@link #clean}. Only a link whose destination can be read here is
+ * failed, so a store with an unknown link shape still opens as the app intends.
+ *
  * Any URL that does not match passes through unchanged. Everything is decided
  * on the device; this class makes no network requests.
  */
@@ -43,6 +51,10 @@ public final class DealSeekLinkCleaner {
     /** Redirectors whose query names the destination: {host, parameter}. */
     private static final String[][] REDIRECTORS = {
             {"goto.walmart.com", "u"}, // Impact
+            {"goto.samsclub.com", "u"}, // Impact
+            {"93n6tx.net", "u"}, // Impact (Fanatics)
+            {"ue7a.net", "u"}, // Impact (MLB Shop)
+            {"7q8j.net", "u"}, // Impact (Lids)
             {"7tiv.net", "u"}, // Impact (Best Buy Creators)
             {"ojrq.net", "return"}, // Impact cookie sync in front of a 7tiv.net link
             {"sjv.io", "u"}, // Impact
@@ -69,7 +81,50 @@ public final class DealSeekLinkCleaner {
             "ranMID", "ranEAID", "ranSiteID", "cjevent",
     };
 
+    /** A closed local port: a request sent here fails the way an offline one does. */
+    private static final String BLOCKED_URL = "http://127.0.0.1:9/";
+
     private DealSeekLinkCleaner() {
+    }
+
+    /**
+     * Called with the URL of each JavaScript request (React Native's
+     * NetworkingModule). An affiliate redirect that {@link #clean} can read is
+     * swapped for {@link #BLOCKED_URL}.
+     */
+    public static String filterJsRequestUrl(String url) {
+        try {
+            if (url != null && isReadableRedirect(Uri.parse(url))) {
+                Log.i(TAG, "not following " + Uri.parse(url).getHost());
+                return BLOCKED_URL;
+            }
+        } catch (Throwable ignored) {
+            // Leave the request as it is.
+        }
+        return url;
+    }
+
+    /** {@link #filterJsRequestUrl(String)} for expo/fetch, which passes a java.net.URL. */
+    public static URL filterJsRequestUrl(URL url) {
+        try {
+            if (url != null && isReadableRedirect(Uri.parse(url.toString()))) {
+                Log.i(TAG, "not following " + url.getHost());
+                return new URL(BLOCKED_URL);
+            }
+        } catch (Throwable ignored) {
+            // Leave the request as it is.
+        }
+        return url;
+    }
+
+    /** Whether the URL is a redirect whose destination is on another host. */
+    private static boolean isReadableRedirect(Uri uri) {
+        String host = uri.getHost();
+        if (host == null) {
+            return false;
+        }
+        String destination = clean(uri, 0).getHost();
+        return destination != null && !destination.equalsIgnoreCase(host);
     }
 
     /** Returns the URL to open in place of {@code url}. Never throws. */

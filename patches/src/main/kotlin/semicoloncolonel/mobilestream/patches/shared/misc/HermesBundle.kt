@@ -439,6 +439,114 @@ internal class HermesBundle(private val bytes: ByteArray) {
     }
 
     /**
+     * In the functions named [name] that load every string in [using], finds
+     * the one place that copies a [property] into a new object, and stores
+     * false there instead (bytecode version 98 only):
+     *
+     *   GetById          rV, rS, <cache>, "[property]"    45 rV rS cc <id u16>
+     *   PutOwnBySlotIdx  rO, rV, <slot>                   52 rO rV ss
+     *
+     * The six bytes of the GetById become three LoadConstFalse of rV.
+     */
+    fun storeFalse(name: String, using: List<String>, property: String) {
+        if (version != 98) throw PatchException("Expected Hermes bytecode version 98, found $version")
+        val ids = using.map { stringId(it) }
+        val id = stringId(property)
+        val sites = functions.filter { function -> function.name == name && ids.all { function.mentions(it) } }
+            .flatMap { function ->
+                (function.offset..function.offset + function.size - 10).filter { at ->
+                    u8(at) == 0x45 && (u8(at + 4) or (u8(at + 5) shl 8)) == id &&
+                        u8(at + 6) == 0x52 && u8(at + 8) == u8(at + 1)
+                }
+            }
+        val at = sites.singleOrNull()
+            ?: throw PatchException("Hermes property \"$property\": expected 1 copy, found ${sites.size}")
+        val register = bytes[at + 1]
+        for (i in 0 until 3) {
+            bytes[at + 2 * i] = Value.FALSE.v98.toByte()
+            bytes[at + 2 * i + 1] = register
+        }
+    }
+
+    /**
+     * Makes every read of [property] give false (bytecode version 98 only):
+     *
+     *   GetById  rD, rO, <cache>, "[property]"    45 rD rO cc <id u16>
+     *
+     * becomes three LoadConstFalse of rD. The bytes are matched without
+     * decoding the instructions around them, so [expected] is the number of
+     * reads the app has, and any other count fails the patch.
+     */
+    fun readAsFalse(property: String, expected: Int) {
+        if (version != 98) throw PatchException("Expected Hermes bytecode version 98, found $version")
+        val id = stringId(property)
+        val sites = functions.flatMap { function ->
+            (function.offset..function.offset + function.size - 6).filter { at ->
+                u8(at) == 0x45 && (u8(at + 4) or (u8(at + 5) shl 8)) == id &&
+                    u8(at + 1) < function.frameSize && u8(at + 2) < function.frameSize
+            }
+        }.distinct()
+        if (sites.size != expected) {
+            throw PatchException("Hermes property \"$property\": expected $expected reads, found ${sites.size}")
+        }
+        for (at in sites) {
+            val register = bytes[at + 1]
+            for (i in 0 until 3) {
+                bytes[at + 2 * i] = Value.FALSE.v98.toByte()
+                bytes[at + 2 * i + 1] = register
+            }
+        }
+    }
+
+    /** A copy of the bytecode of the one function named [name] that loads every string in [using]. */
+    fun code(name: String, using: List<String>): ByteArray =
+        single(name, using).let { bytes.copyOfRange(it.offset, it.offset + it.size) }
+
+    /**
+     * Writes [code] over the bytecode of the one function named [name] that
+     * loads every string in [using], from byte [at] on. What follows is kept.
+     */
+    fun writeCode(name: String, using: List<String>, at: Int, code: ByteArray) {
+        val function = single(name, using)
+        if (at < 0 || at + code.size > function.size) {
+            throw PatchException("Hermes function \"$name\": ${code.size} bytes do not fit at $at")
+        }
+        code.copyInto(bytes, function.offset + at)
+    }
+
+    /**
+     * Turns the string [old], which the app must have no use for, into the
+     * shorter [new], and returns its id. Fails when another string shares its
+     * bytes in the string storage. Both must be Latin-1.
+     */
+    fun reuseString(old: String, new: String): Int {
+        val id = stringId(old)
+        val entry = u32(stringTableAt + id * 4)
+        val length = entry ushr 24
+        if (entry and 1 != 0 || length == 0xFF || new.length > length) {
+            throw PatchException("Hermes string \"$old\" cannot hold \"$new\"")
+        }
+        val start = (entry ushr 1) and 0x7FFFFF
+        val shared = (0 until stringCountField).any { other ->
+            if (other == id) return@any false
+            val e = u32(stringTableAt + other * 4)
+            var offset = (e ushr 1) and 0x7FFFFF
+            var size = e ushr 24
+            if (size == 0xFF) {
+                val overflow = overflowTableAt + offset * 8
+                offset = u32(overflow)
+                size = u32(overflow + 4)
+            }
+            if (e and 1 != 0) size *= 2
+            offset < start + length && start < offset + size
+        }
+        if (shared) throw PatchException("Hermes string \"$old\" shares its storage")
+        new.toByteArray(Charsets.ISO_8859_1).copyInto(bytes, storageAt + start)
+        bytes[stringTableAt + id * 4 + 3] = new.length.toByte()
+        return id
+    }
+
+    /**
      * Hides the button of the React Navigation bottom tab [tab] in the one
      * function named [function] that loads every string in [using] (the
      * component that lists the Tab.Screen elements), while its route stays
