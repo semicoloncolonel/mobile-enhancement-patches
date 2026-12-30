@@ -50,10 +50,14 @@ public final class BehaviorBlocker {
      *   /deal-impressions/seen          deals you were shown
      *   /deal-impressions/search-depth   how far you scrolled a search
      *   /deal-interactions               deals you clicked
+     *   /fyp/events                      what you did in the For You feed
+     *   /community/events                posts you saw and tapped
      */
     private static final String[] BLOCKED_PATHS = {
             "/deal-impressions",
             "/deal-interactions",
+            "/fyp/events",
+            "/community/events",
     };
 
     private static final Set<String> logged = Collections.synchronizedSet(new HashSet<>());

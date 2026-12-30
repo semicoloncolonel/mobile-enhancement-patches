@@ -22,9 +22,17 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 // XMLHttpRequest) gets the same check. PostHog feature flags (/flags/) are
 // left alone, since the app reads them.
 //
+// The app also sends ad measurement to its own server: the advertising ID with
+// details of the device (/attribution/ad-ids), and the install's AppsFlyer ID
+// and campaign (/attribution/register, /attribution/pending-events).
+// AttributionBlocker (extension) drops those by path.
+//
 // Not touched: sign-in (Supabase, Google, Apple, Meta), Sentry crash
 // reporting, Crisp support chat, push, deals and images.
 // ─────────────────────────────────────────────────────────────────────────────
+
+private const val ATTRIBUTION_BLOCKER =
+    "Lsemicoloncolonel/mobilestream/extension/dealseek/privacy/AttributionBlocker;"
 
 @Suppress("unused")
 val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
@@ -49,6 +57,7 @@ val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
 
     execute {
         filterJsRequests(TRACKER_BLOCKER)
+        filterJsRequests(ATTRIBUTION_BLOCKER)
 
         blockTrackers()
     }
