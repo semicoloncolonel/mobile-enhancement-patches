@@ -1,7 +1,7 @@
 package semicoloncolonel.mobilestream.patches.citizen.misc
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.returnEarly
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.citizen.shared.Constants
 
