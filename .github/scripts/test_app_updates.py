@@ -4,6 +4,7 @@ Run from the repository root: python3 -m unittest discover -s .github/scripts -p
 """
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -537,6 +538,42 @@ class BundleAppsTest(unittest.TestCase):
         self.assertEqual(apps["com.tubitv"]["versions"], {"10.44.1", "10.46.0"})
         self.assertEqual(apps["com.foxnews.android"]["versions"], {"5.50.0"})
         self.assertEqual(apps["com.foxnews.android"]["patches"], ["Hide rating prompt"])
+
+
+class ReviewSkipTest(unittest.TestCase):
+    def test_loads_packages_and_ignores_comment_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "skip.json")
+            path.write_text(json.dumps({"_comment": "why", "com.moviebase": "under review"}))
+            self.assertEqual(app_updates.review_skip(path), {"com.moviebase": "under review"})
+
+    def test_missing_file_is_no_skips(self):
+        self.assertEqual(app_updates.review_skip(Path("does-not-exist.json")), {})
+
+    def test_drop_under_review_removes_packages_and_returns_names(self):
+        apps = {"com.moviebase": {"versions": {"7.7.1"}}, "com.tubitv": {"versions": {"10.1"}}}
+        names = {"com.moviebase": "Moviebase", "com.tubitv": "Tubi"}
+        dropped = app_updates.drop_under_review(apps, names, {"com.moviebase": "under review"})
+        self.assertEqual(dropped, ["Moviebase"])
+        self.assertNotIn("com.moviebase", apps)
+        self.assertIn("com.tubitv", apps)
+
+    def test_drop_under_review_ignores_a_package_not_in_the_bundle(self):
+        apps = {"com.tubitv": {"versions": {"10.1"}}}
+        dropped = app_updates.drop_under_review(apps, {"com.tubitv": "Tubi"}, {"com.gone": "x"})
+        self.assertEqual(dropped, [])
+        self.assertEqual(set(apps), {"com.tubitv"})
+
+    def test_render_lists_under_review_apps(self):
+        out = app_updates.render([], ["Moviebase"])
+        self.assertIn("Under manual review, not checked: Moviebase.", out)
+
+
+class ShippedSkipFileTest(unittest.TestCase):
+    def test_repo_skip_file_parses(self):
+        path = Path(__file__).resolve().parents[1] / "app-review-skip.json"
+        if path.exists():
+            self.assertIsInstance(app_updates.review_skip(path), dict)
 
 
 if __name__ == "__main__":

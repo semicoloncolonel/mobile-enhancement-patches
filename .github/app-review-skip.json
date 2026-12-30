@@ -1,0 +1,4 @@
+{
+  "_comment": "Packages under manual review. While a package is listed here, the app update check (app_updates.py) leaves it alone: it does not download, test-patch, launch-check, open or close issues, or bump it. This is for apps a maintainer is working through by hand, so the automated check does not keep churning on them. Remove an entry to resume automated checks. The value is a short reason, for people reading this file.",
+  "com.moviebase": "Under manual review (issue #710): 7.7.2 and 7.8.1 use Pairip's hard VM tier with signature-keyed string encryption, which no re-signed patch can satisfy. Checking by hand whether a future version becomes patchable."
+}
