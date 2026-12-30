@@ -1,3 +1,10 @@
+# [1.5.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.28...v1.5.0-dev.29) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Beta Maniac:** Target 0.19.0 ([78e0531](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/78e0531359f459fe35eee1e6ab98588d593632c0))
+
 # [1.5.0-dev.28](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.27...v1.5.0-dev.28) (2026-12-30)
 
 
