@@ -1,3 +1,10 @@
+# [1.5.0-dev.19](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.18...v1.5.0-dev.19) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Moviebase:** Stop targeting 7.7.2 and 7.8.1, which crash when patched ([7a36b3e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/7a36b3e7763d26e88e5e76d56b22402806207431))
+
 # [1.5.0-dev.18](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.17...v1.5.0-dev.18) (2026-12-29)
 
 
