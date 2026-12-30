@@ -27,4 +27,14 @@ object Constants {
             AppTarget(version = "0.17.0", versionCode = 161),
         ),
     )
+
+    // Hide premium upsells finds renamed code, so it targets the version it was built on.
+    val PROMPTS_COMPATIBILITY = Compatibility(
+        name = "Beta Maniac",
+        packageName = "it.mirko.beta",
+        description = "The Beta Maniac app-discovery app.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFF5722,
+        targets = listOf(AppTarget(version = "0.18.0", versionCode = 164)),
+    )
 }
