@@ -172,7 +172,7 @@ Whatever the source, check that the version matches the table, and that the vers
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
 | Amazon Alexa | Block Amazon Alexa analytics & tracking (experimental)<br>Disable Bugsnag (experimental)<br>Rename shared permissions | `2.2.739222.0` | Google Play, or a full bundle. Not a single `.apk` | 12/23/26 |
-| Beta Maniac | Disable Pairip license check<br>Hide premium upsells<br>GmsCore support (off by default)<br>Unlock Premium (off by default) | `0.18.0`<br>`0.17.0` | Google Play, or a full bundle | 12/29/26 |
+| Beta Maniac | Disable Pairip license check<br>Hide premium upsells<br>GmsCore support (off by default)<br>Unlock Premium (off by default) | `0.19.0`<br>`0.18.0`<br>`0.17.0` | Google Play, or a full bundle | 12/30/26 |
 | CARROT Weather | Block ads<br>Hide premium upsells<br>Block CARROT Weather analytics & tracking (experimental, off by default) | `2.5.2` | Google Play, or a full bundle | 12/29/26 |
 | Instabridge | Block Instabridge analytics & tracking (experimental, off by default)<br>Hide launcher ads (experimental, off by default) | `26.12.7` | Google Play, root mount only | 12/16/26 |
 | NYT Cooking | Block NYT Cooking analytics & tracking (experimental)<br>Hide rating prompt (experimental)<br>Skip ads (experimental)<br>Disable auto-updates (off by default)<br>GmsCore support (experimental, off by default)<br>Hide device identifiers (experimental, off by default)<br>Library pass reminder (off by default) | `2.144.0` | Google Play, or a full bundle | 12/10/26 |

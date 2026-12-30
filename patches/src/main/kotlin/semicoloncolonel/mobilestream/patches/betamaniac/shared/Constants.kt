@@ -23,6 +23,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFF5722,
         targets = listOf(
+            AppTarget(version = "0.19.0", versionCode = 166),
             AppTarget(version = "0.18.0", versionCode = 164),
             AppTarget(version = "0.17.0", versionCode = 161),
         ),
@@ -35,6 +36,6 @@ object Constants {
         description = "The Beta Maniac app-discovery app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFF5722,
-        targets = listOf(AppTarget(version = "0.18.0", versionCode = 164)),
+        targets = listOf(AppTarget(version = "0.19.0", versionCode = 166), AppTarget(version = "0.18.0", versionCode = 164)),
     )
 }
