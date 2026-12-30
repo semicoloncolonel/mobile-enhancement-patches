@@ -1,3 +1,10 @@
+# [1.5.0-dev.28](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.27...v1.5.0-dev.28) (2026-12-30)
+
+
+### Bug Fixes
+
+* testing NFL 61.0.26, South China Morning Post 7.2.12 ([ad2fec3](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ad2fec3e55699fc06abf591a348c909b68e61b62))
+
 # [1.5.0-dev.27](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.26...v1.5.0-dev.27) (2026-12-30)
 
 
