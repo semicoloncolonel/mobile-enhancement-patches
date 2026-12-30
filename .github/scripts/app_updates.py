@@ -171,6 +171,27 @@ def app_names(repo):
 
 # ── APKPure ─────────────────────────────────────────────────────────────────
 
+def review_skip(path):
+    """Packages a maintainer is reviewing by hand, read from a JSON object of
+    package to reason. While a package is listed, the check leaves it alone.
+    Keys that start with "_" are comments. A missing file means no skips."""
+    if not path.exists():
+        return {}
+    return {k: v for k, v in json.loads(path.read_text()).items() if not k.startswith("_")}
+
+
+def drop_under_review(apps, names, skip):
+    """Removes the packages under manual review from apps, in place, and returns
+    their display names, sorted. The check then does not download, patch,
+    launch-check, open or close an issue for, or bump them."""
+    under_review = []
+    for package in list(apps):
+        if package in skip:
+            under_review.append(names.get(package, package))
+            del apps[package]
+    return sorted(under_review)
+
+
 def apkpure_versions(package):
     out = run(["apkeep", "-a", package, "-d", "apk-pure", "-l"], timeout=120).stdout
     match = re.search(r"\|\s*(.+)", out)
@@ -680,7 +701,7 @@ def summary_cell(record):
     return text
 
 
-def render(results):
+def render(results, under_review=()):
     lines = ["# App updates", "", "| App | Targeted | APKPure | Patches | Status |",
              "|-----|----------|---------|---------|--------|"]
     for r in results:
@@ -695,6 +716,8 @@ def render(results):
     missing = [r["name"] for r in results if r["status"] == "not on APKPure"]
     if missing:
         lines += ["", "Not on APKPure: " + ", ".join(missing) + "."]
+    if under_review:
+        lines += ["", "Under manual review, not checked: " + ", ".join(under_review) + "."]
     return "\n".join(lines) + "\n"
 
 
@@ -923,6 +946,8 @@ def main():
     parser.add_argument("--play-device", default=".github/play-device.properties",
                         help="device profile for the anonymous Google Play login")
     parser.add_argument("--only", default="", help="comma-separated package names")
+    parser.add_argument("--review-skip", default=".github/app-review-skip.json",
+                        help="JSON of packages under manual review to leave alone")
     parser.add_argument("--out", default="app-updates")
     parser.add_argument("--workdir", default=tempfile.mkdtemp(prefix="app-updates-"))
     parser.add_argument("--issues", action="store_true", help="open, update, and close GitHub issues")
@@ -934,15 +959,19 @@ def main():
     apps = bundle_apps(args.cli, args.mpp)
     if not apps:
         sys.exit("No apps found in the patch bundle.")
+    names = app_names(args.repo)
+    under_review = drop_under_review(apps, names, review_skip(Path(args.review_skip)))
+    for name in under_review:
+        print(f"{name}: skipped, under manual review", flush=True)
     certs_path = Path(args.certs)
     certs = json.loads(certs_path.read_text()) if certs_path.exists() else {}
     out = Path(args.out)
-    results = check(apps, app_names(args.repo), certs, args.cli, args.mpp, args.workdir,
+    results = check(apps, names, certs, args.cli, args.mpp, args.workdir,
                     args.aapt2, args.apksigner, only, out / "patched", PlayStore(args.play_device, args.aapt2, args.workdir))
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "app-updates.json").write_text(json.dumps(results, indent=2))
-    (out / "app-updates.md").write_text(render(results))
+    (out / "app-updates.md").write_text(render(results, under_review))
     if args.issues:
         stable_apps = bundle_apps(args.cli, args.stable_mpp) if args.stable_mpp else apps
         stable = {}
