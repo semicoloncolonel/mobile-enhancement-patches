@@ -2,6 +2,7 @@ package semicoloncolonel.mobilestream.patches.espn.privacy
 
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.espn.shared.Constants
+import semicoloncolonel.mobilestream.patches.espn.shared.googlePlayBuildPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 
@@ -26,7 +27,7 @@ val blockAnalyticsPatch = bytecodePatch(
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
 
-    dependsOn(analyticsKillSwitchesPatch)
+    dependsOn(googlePlayBuildPatch, analyticsKillSwitchesPatch)
 
     extendWith("extensions/extension.mpe")
 

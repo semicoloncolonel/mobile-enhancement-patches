@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import semicoloncolonel.mobilestream.patches.espn.shared.Constants
+import semicoloncolonel.mobilestream.patches.espn.shared.googlePlayBuildPatch
 
 private const val MEDIA_PREFERENCES = "Lcom/dss/sdk/media/MediaPreferences;"
 private const val VIDEO_RESOLUTION = "Lcom/dss/sdk/media/VideoResolution;"
@@ -53,6 +54,8 @@ val forceHighestQualityPatch = bytecodePatch(
 ) {
     category("Playback")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(googlePlayBuildPatch)
 
     execute {
         val helper = ImmutableMethod(

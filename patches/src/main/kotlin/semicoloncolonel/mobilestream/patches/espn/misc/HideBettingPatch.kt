@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.espn.shared.Constants
+import semicoloncolonel.mobilestream.patches.espn.shared.googlePlayBuildPatch
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ESPN 8.29.0 — Hide betting.
@@ -96,6 +97,8 @@ val hideBettingPatch = bytecodePatch(
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(googlePlayBuildPatch)
 
     extendWith("extensions/extension.mpe")
 
