@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-30T06:03:51",
-  "description": "# [1.5.0-dev.26](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.25...v1.5.0-dev.26) (2026-12-30)\n\n\n### Bug Fixes\n\n* **Shudder:** Make Enable picture-in-picture change the player's switch ([9c5b885](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9c5b885e25077bd335ea3f929d09ef3c09978633))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.26/patches-1.5.0-dev.26.mpp",
+  "created_at": "2026-12-30T10:01:08",
+  "description": "# [1.5.0-dev.27](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.26...v1.5.0-dev.27) (2026-12-30)\n\n\n### Bug Fixes\n\n* testing Walmart 26.49.2 ([c612e4e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c612e4eeeae3a7cca20030bc0394dc7e93e69171))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.27/patches-1.5.0-dev.27.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.26",
+  "version": "1.5.0-dev.27",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
