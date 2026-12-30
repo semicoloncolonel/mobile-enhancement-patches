@@ -18,4 +18,14 @@ object Constants {
             AppTarget("26.16.0"),
         ),
     )
+
+    // Hide prompts and pop-ups finds renamed code, so it targets the version it was built on.
+    val PROMPTS_COMPATIBILITY = Compatibility(
+        name = "theScore",
+        packageName = "com.fivemobile.thescore",
+        description = "The theScore sports news and scores app.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x1B1B1B,
+        targets = listOf(AppTarget("26.17.0", versionCode = 40597)),
+    )
 }
