@@ -437,6 +437,13 @@
 # called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.FixedRotationLock { public static *; }
 
+# CARROT Weather — "Block ads" and "Hide premium upsells". Called only from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.carrotweather.CarrotUpsells { public static *; }
+
+# theScore — "Hide prompts and pop-ups". hiddenDialogs is overwritten by the patch, so R8
+# must not fold its constant answer.
+-keep class semicoloncolonel.mobilestream.extension.thescore.DialogFilter { public static *; }
+
 # Movies Anywhere — "Picture-in-picture". enter is called only from the injected
 # onUserLeaveHint override via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.moviesanywhere.misc.PictureInPicture { public static *; }

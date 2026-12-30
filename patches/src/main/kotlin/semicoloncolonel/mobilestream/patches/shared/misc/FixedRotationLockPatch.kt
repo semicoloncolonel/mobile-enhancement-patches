@@ -4,7 +4,7 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Respect rotation lock for Fandango at Home and Fox One. Every
+// Respect rotation lock for AMC+, Fandango at Home, Fox One, Plex, and Shudder. Every
 // Activity.setRequestedOrientation and getRequestedOrientation call in the app
 // goes through the FixedRotationLock extension (routeOrientationCalls in
 // RotationLockCalls.kt), which swaps SENSOR_LANDSCAPE for USER_LANDSCAPE (and
@@ -18,7 +18,7 @@ import app.morphe.patcher.patch.bytecodePatch
 
 private const val FIXED_ROTATION_LOCK = "Lsemicoloncolonel/mobilestream/extension/shared/misc/FixedRotationLock;"
 
-/** The "Respect rotation lock" patch for Fandango at Home or Fox One, using FixedRotationLock. */
+/** The "Respect rotation lock" patch for one app, using FixedRotationLock. */
 internal fun fixedRotationLockPatch(
     compatibility: Compatibility,
     description: String,

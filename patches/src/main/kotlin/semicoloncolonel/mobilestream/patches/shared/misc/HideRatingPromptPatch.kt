@@ -19,12 +19,19 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.shared.GOV_APPS
 import semicoloncolonel.mobilestream.patches.shared.SHOPPING_APPS
-import semicoloncolonel.mobilestream.patches.abcnews.shared.Constants as AbcNews
 import semicoloncolonel.mobilestream.patches.amc.shared.Constants as Amc
 import semicoloncolonel.mobilestream.patches.apnews.shared.Constants as ApNews
+import semicoloncolonel.mobilestream.patches.abcnews.shared.Constants as AbcNews
+import semicoloncolonel.mobilestream.patches.betamaniac.shared.Constants as BetaManiac
+import semicoloncolonel.mobilestream.patches.msnow.shared.Constants as MsNow
+import semicoloncolonel.mobilestream.patches.newsnation.shared.Constants as NewsNation
+import semicoloncolonel.mobilestream.patches.thescore.shared.Constants as TheScore
+import semicoloncolonel.mobilestream.patches.xumo.shared.Constants as Xumo
 import semicoloncolonel.mobilestream.patches.att.shared.Constants as Att
+import semicoloncolonel.mobilestream.patches.citizen.shared.Constants as Citizen
 import semicoloncolonel.mobilestream.patches.cnn.shared.Constants as Cnn
 import semicoloncolonel.mobilestream.patches.consumerreports.shared.Constants as ConsumerReports
 import semicoloncolonel.mobilestream.patches.costco.shared.Constants as Costco
@@ -39,9 +46,7 @@ import semicoloncolonel.mobilestream.patches.justwatch.shared.Constants as JustW
 import semicoloncolonel.mobilestream.patches.mgm.shared.Constants as Mgm
 import semicoloncolonel.mobilestream.patches.mint.shared.Constants as Mint
 import semicoloncolonel.mobilestream.patches.moviebase.shared.Constants as Moviebase
-import semicoloncolonel.mobilestream.patches.msnow.shared.Constants as MsNow
 import semicoloncolonel.mobilestream.patches.nba.shared.Constants as Nba
-import semicoloncolonel.mobilestream.patches.newsnation.shared.Constants as NewsNation
 import semicoloncolonel.mobilestream.patches.nfl.shared.Constants as Nfl
 import semicoloncolonel.mobilestream.patches.npr.shared.Constants as Npr
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants as NyTimes
@@ -56,7 +61,6 @@ import semicoloncolonel.mobilestream.patches.siriusxm.shared.Constants as Sirius
 import semicoloncolonel.mobilestream.patches.starz.shared.Constants as Starz
 import semicoloncolonel.mobilestream.patches.substack.shared.Constants as Substack
 import semicoloncolonel.mobilestream.patches.sundancenow.shared.Constants as SundanceNow
-import semicoloncolonel.mobilestream.patches.thescore.shared.Constants as TheScore
 import semicoloncolonel.mobilestream.patches.tlife.shared.Constants as TLife
 import semicoloncolonel.mobilestream.patches.tmobileplay.shared.Constants as TMobilePlay
 import semicoloncolonel.mobilestream.patches.tubi.shared.Constants as Tubi
@@ -64,7 +68,6 @@ import semicoloncolonel.mobilestream.patches.verizon.shared.Constants as Verizon
 import semicoloncolonel.mobilestream.patches.visible.shared.Constants as Visible
 import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as WhiteHouse
 import semicoloncolonel.mobilestream.patches.xfinity.shared.Constants as Xfinity
-import semicoloncolonel.mobilestream.patches.xumo.shared.Constants as Xumo
 import semicoloncolonel.mobilestream.patches.bbcnews.shared.Constants as BbcNews
 import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants as WeatherChannel
 
@@ -82,9 +85,13 @@ import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants as 
 // nothing sent to Apptentive. Its engage() calls then find no client and do
 // nothing, as the SDK does before registration.
 //
-// Apps that rename Google's review classes (myAT&T 2026.10.2, Recreation.gov
-// 2.2.67.1, and the Apple TV phone app 3.0.0) or its Task class (Tubi 10.44.2)
-// have no call to match, so the patch applies and does nothing there.
+// Many apps rename Google's review classes (Citizen 0.1323.0, MS NOW 14.8.0,
+// theScore 26.17.0, and Beta Maniac 0.18.0 among them), so they have no call
+// to match by name. Google Play's answer to a review request is a ReviewInfo,
+// which carries a "no-op" flag. When the flag is set, the library's own launch
+// code returns a finished task and opens nothing. Every ReviewInfo is now built
+// with the flag set. Its toString text survives renaming and locates the class.
+//
 // App-specific prompt patches, for apps that also decide on their own when
 // to ask for a rating, depend on this one, and those apps are
 // left out of the list below so no app lists the name twice.
@@ -97,6 +104,9 @@ private const val TASKS_FOR_RESULT = "Lcom/google/android/gms/tasks/Tasks;->forR
 private const val REPLACEMENT =
     "Lsemicoloncolonel/mobilestream/extension/shared/misc/RatingPromptBlocker;->" +
         "launchReviewFlow(Ljava/lang/Object;Landroid/app/Activity;Ljava/lang/Object;)$GMS_TASK"
+
+private const val REVIEW_INFO_TEXT = "ReviewInfo{pendingIntent="
+private val REVIEW_INFO_PARAMETERS = listOf("Landroid/app/PendingIntent;", "Z")
 
 private val INVOKE_OPCODES = setOf(
     Opcode.INVOKE_INTERFACE,
@@ -119,7 +129,8 @@ private fun Instruction.isLaunchReviewFlow(): Boolean {
 
 /**
  * Replaces every call to Google Play's launchReviewFlow with
- * RatingPromptBlocker.launchReviewFlow. App-specific rating patches depend on
+ * RatingPromptBlocker.launchReviewFlow, and marks every ReviewInfo as one that
+ * shows nothing. App-specific rating patches depend on
  * it, so it carries no name of its own.
  */
 internal val blockPlayReviewSheetPatch = bytecodePatch {
@@ -131,7 +142,7 @@ internal val blockPlayReviewSheetPatch = bytecodePatch {
 /**
  * The work of [blockPlayReviewSheetPatch], for a patch that runs it only when
  * one of its options is on. That patch must extend with the extension itself.
- * Returns how many calls it replaced.
+ * Returns how many places it changed.
  */
 internal fun BytecodePatchContext.blockPlayReviewSheet(): Int {
     var replaced = 0
@@ -174,8 +185,34 @@ internal fun BytecodePatchContext.blockPlayReviewSheet(): Int {
             }
         }
     }
+    replaced += markReviewInfoNoOp()
     replaced += blockApptentive()
     return replaced
+}
+
+/** Builds every ReviewInfo with its no-op flag set. Returns how many constructors changed. */
+private fun BytecodePatchContext.markReviewInfoNoOp(): Int {
+    val targets = mutableListOf<String>()
+    classDefForEach { classDef ->
+        if (classDef.methods.any { method ->
+                method.name == "toString" && method.implementation?.instructions?.any {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == REVIEW_INFO_TEXT
+                } == true
+            }
+        ) {
+            targets += classDef.type
+        }
+    }
+    var changed = 0
+    targets.forEach { type ->
+        mutableClassDefBy(type).methods.filter { method ->
+            method.name == "<init>" && method.parameterTypes.map { it.toString() } == REVIEW_INFO_PARAMETERS
+        }.forEach { constructor ->
+            constructor.addInstructions(0, "const/4 p2, 0x1")
+            changed++
+        }
+    }
+    return changed
 }
 
 /** Stops Apptentive from registering, in an app that bundles it. Returns how many methods changed. */
@@ -245,6 +282,8 @@ val hideRatingPromptPatch = bytecodePatch(
         MsNow.COMPATIBILITY,
         Cnn.COMPATIBILITY,
         AbcNews.COMPATIBILITY,
+        Citizen.COMPATIBILITY,
+        BetaManiac.COMPATIBILITY,
         Npr.COMPATIBILITY,
         ApNews.COMPATIBILITY,
         Substack.COMPATIBILITY,

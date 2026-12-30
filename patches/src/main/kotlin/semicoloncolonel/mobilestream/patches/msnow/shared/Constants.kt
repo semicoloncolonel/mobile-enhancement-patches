@@ -18,4 +18,14 @@ object Constants {
             AppTarget("14.7.1", versionCode = 1405990),
         )
     )
+
+    // Hide prompts and pop-ups finds renamed code, so it targets the version it was built on.
+    val PROMPTS_COMPATIBILITY = Compatibility(
+        name = "MS NOW",
+        packageName = "com.nbcnews.msnbc.mobile",
+        description = "The MS NOW (formerly MSNBC) app.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x0A2240,
+        targets = listOf(AppTarget("14.8.0", versionCode = 1406133)),
+    )
 }

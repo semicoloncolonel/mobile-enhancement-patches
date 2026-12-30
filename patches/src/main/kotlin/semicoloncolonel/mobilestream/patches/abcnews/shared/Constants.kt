@@ -20,4 +20,14 @@ object Constants {
             AppTarget("8.98.2"),
         )
     )
+
+    // Hide prompts and pop-ups finds renamed code, so it targets the version it was built on.
+    val PROMPTS_COMPATIBILITY = Compatibility(
+        name = "ABC News",
+        packageName = "com.abc.abcnews",
+        description = "The ABC News app.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x0A0A0A,
+        targets = listOf(AppTarget("8.103.0", versionCode = 53500753)),
+    )
 }
