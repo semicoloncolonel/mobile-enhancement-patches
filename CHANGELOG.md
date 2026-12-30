@@ -1,3 +1,21 @@
+# [1.5.0-dev.20](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.19...v1.5.0-dev.20) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Beta Maniac:** Support 0.18.0 ([55add77](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/55add77de05353a71328c7eb690637eb0141c6fa))
+* **ESPN:** Get team alerts working and refuse the Amazon Appstore build ([3d19950](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/3d19950e23c03ac2ba972367df8b3eb3ef371136))
+
+
+### Features
+
+* **DealSeek:** Add Hide community and Hide giveaways (experimental) ([427cebb](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/427cebb55de6142660f48f019fb946c1508dfa85))
+* **DealSeek:** Add Price history link (experimental) ([853ffae](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/853ffae75f1b55a2629bcef8e9508f536410c1e8))
+* **DealSeek:** Block ad measurement and add Remove unused permissions ([4ed9425](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/4ed942564c3e1d3ef970af72b6e0926c41415cba))
+* **DealSeek:** Hide more pop-ups, sponsored and social cards, and the tutorial ([9fcd193](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9fcd1935d2475a55c4148ff0be69b97b31c736f8))
+* **DealSeek:** Improve dark mode ([a808a0d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a808a0dd47fc8030ec225c0f8039bd20a2bfdb16))
+* **DealSeek:** Strip affiliate links from more stores ([5213464](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/52134642158026d386f4324c86eafa5e3d570faa))
+
 # [1.5.0-dev.19](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.18...v1.5.0-dev.19) (2026-12-30)
 
 
