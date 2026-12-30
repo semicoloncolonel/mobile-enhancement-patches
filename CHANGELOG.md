@@ -1,3 +1,15 @@
+# [1.5.0-dev.24](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.23...v1.5.0-dev.24) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Citizen:** Refuse files without the native libraries ([8ff69ab](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8ff69abc3eeb0d14d5da28aba4f210248aac07ab))
+
+
+### Features
+
+* **Citizen:** Add location, upsell, and Google sign-in patches ([1a97203](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1a972037ec51d2ff2b33120c497913f9688ca197))
+
 # [1.5.0-dev.23](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.22...v1.5.0-dev.23) (2026-12-30)
 
 
