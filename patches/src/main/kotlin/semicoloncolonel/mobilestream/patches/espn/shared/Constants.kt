@@ -15,6 +15,9 @@ object Constants {
         description = "The phone app, not the Android TV app.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xCC0000,
+        // Google Play's certificate. The Amazon Appstore build is signed with
+        // another one and has alerts compiled out: see GooglePlayBuildPatch.
+        signatures = setOf("14d237b8b932a435d0f5194749808f19be03358478ccfce2b685a6adaa8c7b7d"),
         targets = listOf(
             AppTarget("8.31.0", versionCode = 27743),
             AppTarget("8.32.1", versionCode = 28111),

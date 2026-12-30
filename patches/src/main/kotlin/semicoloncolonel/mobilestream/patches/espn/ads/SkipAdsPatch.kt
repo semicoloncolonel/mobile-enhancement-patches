@@ -17,6 +17,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.espn.shared.Constants
+import semicoloncolonel.mobilestream.patches.espn.shared.googlePlayBuildPatch
 
 // The ad-disabled flag of Disney's DMP SGAI InterstitialManager (see
 // Fingerprints.kt). In 8.27.0 and 8.29.0 the class and field keep their names.
@@ -37,6 +38,8 @@ val skipAdsPatch = bytecodePatch(
 ) {
     category("Ads")
     compatibleWith(Constants.COMPATIBILITY)
+
+    dependsOn(googlePlayBuildPatch)
 
     execute {
         // The field that holds the flag: from the log lambda, or by name.
