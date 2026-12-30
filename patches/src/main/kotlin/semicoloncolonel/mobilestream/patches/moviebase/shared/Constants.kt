@@ -15,8 +15,11 @@ object Constants {
         targets = listOf(
             // No version code: predates the version code rule.
             AppTarget("7.7.1"),
-            AppTarget("7.7.2", versionCode = 70702),
-            AppTarget("7.8.1", versionCode = 70801),
+            // 7.7.2 and 7.8.1 ship Pairip's hard VM tier (libpairipcore.so) with
+            // signature-keyed string encryption. A re-signed build fails a native
+            // integrity check that no dex or Java patch can satisfy, so the app
+            // redirects to the Play Store and self-destructs on launch. Removed
+            // until a native bypass exists. See issue #710.
             // No version code: predates the version code rule.
             AppTarget("7.7.0"),
         )
