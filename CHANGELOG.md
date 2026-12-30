@@ -1,3 +1,10 @@
+# [1.5.0-dev.26](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.25...v1.5.0-dev.26) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Shudder:** Make Enable picture-in-picture change the player's switch ([9c5b885](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9c5b885e25077bd335ea3f929d09ef3c09978633))
+
 # [1.5.0-dev.25](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.24...v1.5.0-dev.25) (2026-12-30)
 
 
