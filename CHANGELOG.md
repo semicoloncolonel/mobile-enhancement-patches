@@ -1,3 +1,17 @@
+# [1.5.0-dev.25](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.24...v1.5.0-dev.25) (2026-12-30)
+
+
+### Bug Fixes
+
+* Hide the rating prompt in apps that rename Google's review code ([a0b8479](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a0b847905ea51be3802c518d0440e1a5dd355899))
+
+
+### Features
+
+* **ABC News, iHeartRadio, MS NOW, theScore:** Add Hide prompts and pop-ups ([ef24219](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ef2421982d779fe4268e9a44ef5cf088524f9158))
+* **AMC+, Plex:** Add Respect rotation lock ([bdd5a73](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/bdd5a73e9a71fffc56ce08bd31ba4057c727170a))
+* **CARROT Weather, Beta Maniac:** Add Hide premium upsells ([6303e9a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6303e9af4825b9a44c79ee108887f48d1f24b3e3))
+
 # [1.5.0-dev.24](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.23...v1.5.0-dev.24) (2026-12-30)
 
 

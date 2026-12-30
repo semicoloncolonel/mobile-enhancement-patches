@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-30T05:12:00",
-  "description": "# [1.5.0-dev.24](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.23...v1.5.0-dev.24) (2026-12-30)\n\n\n### Bug Fixes\n\n* **Citizen:** Refuse files without the native libraries ([8ff69ab](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8ff69abc3eeb0d14d5da28aba4f210248aac07ab))\n\n\n### Features\n\n* **Citizen:** Add location, upsell, and Google sign-in patches ([1a97203](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1a972037ec51d2ff2b33120c497913f9688ca197))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.24/patches-1.5.0-dev.24.mpp",
+  "created_at": "2026-12-30T05:57:53",
+  "description": "# [1.5.0-dev.25](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.24...v1.5.0-dev.25) (2026-12-30)\n\n\n### Bug Fixes\n\n* Hide the rating prompt in apps that rename Google's review code ([a0b8479](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a0b847905ea51be3802c518d0440e1a5dd355899))\n\n\n### Features\n\n* **ABC News, iHeartRadio, MS NOW, theScore:** Add Hide prompts and pop-ups ([ef24219](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/ef2421982d779fe4268e9a44ef5cf088524f9158))\n* **AMC+, Plex:** Add Respect rotation lock ([bdd5a73](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/bdd5a73e9a71fffc56ce08bd31ba4057c727170a))\n* **CARROT Weather, Beta Maniac:** Add Hide premium upsells ([6303e9a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6303e9af4825b9a44c79ee108887f48d1f24b3e3))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.25/patches-1.5.0-dev.25.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.24",
+  "version": "1.5.0-dev.25",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
