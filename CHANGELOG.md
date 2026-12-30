@@ -1,3 +1,16 @@
+# [1.5.0-dev.22](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.21...v1.5.0-dev.22) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Citizen:** Bundle the extension for the analytics patch ([0fd7dcf](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/0fd7dcfb0f527e2a1c4f3b66f3c545f21e94ea5b))
+* **Citizen:** Correct returnEarly import and form list order ([8a01c04](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8a01c047b4f41ede89819d3ec67d554e1e238d40))
+
+
+### Features
+
+* **Citizen:** Add local premium unlock and analytics block ([d15ed85](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d15ed853108279a296d0aba634b4b650ee7561ee))
+
 # [1.5.0-dev.21](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.20...v1.5.0-dev.21) (2026-12-30)
 
 
