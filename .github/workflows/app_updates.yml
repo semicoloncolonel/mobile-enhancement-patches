@@ -139,6 +139,9 @@ jobs:
     permissions:
       contents: read
       issues: write
+    env:
+      # Android 16. See the note at api-level below.
+      API_LEVEL: '36'
     steps:
       # A run started by hand from a branch other than main uses that branch's
       # launch check, so a change to it can be tried before it reaches dev.
@@ -153,10 +156,16 @@ jobs:
           name: app-updates
           path: app-updates
 
-      - name: Find patched apps
+      # An app whose patched APK did not change since its last result is not
+      # launched again. When that is every app, the emulator does not start, and
+      # this step writes the earlier results to launch.json for the bump job.
+      - name: Find apps to launch
         id: apps
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if ls app-updates/patched/*.apk >/dev/null 2>&1; then echo "any=true" >> "$GITHUB_OUTPUT"; fi
+          any=$(python3 .github/scripts/launch_check.py app-updates --issues --pending "$API_LEVEL") || any=true
+          echo "any=$any" >> "$GITHUB_OUTPUT"
 
       - name: Enable KVM
         if: steps.apps.outputs.any == 'true'
@@ -183,7 +192,7 @@ jobs:
           # every 15 to 30 seconds with swiftshader_indirect, and the framework
           # restarts with it, killing every app. swangle_indirect and guest
           # fail the same way. Try 37 again with a newer system image.
-          api-level: '36'
+          api-level: ${{ env.API_LEVEL }}
           arch: x86_64
           # Android 17 did not finish booting in 10 minutes on the default 2
           # cores. GitHub's Linux runners have 4 cores and 16 GB.
@@ -197,11 +206,10 @@ jobs:
           script: python3 .github/scripts/launch_check.py app-updates --issues
 
       - name: Summary
-        if: steps.apps.outputs.any == 'true'
         run: sed -n '/## Launch check/,$p' app-updates/app-updates.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Upload launch results
-        if: always() && steps.apps.outputs.any == 'true'
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: launch-results

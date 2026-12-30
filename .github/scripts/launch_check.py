@@ -7,17 +7,30 @@ whether the app is still running or crashed (a "FATAL EXCEPTION" in the
 log). With --issues it adds the result as a comment on the app's "App
 update" issue.
 
+An app that is not bumped, such as one without a recorded certificate, comes
+back in every run. Its result is posted again only when the version, the
+result, or the applied patches changed, and the app is not launched again
+while the patched APK and the emulator are the same. The comments hold this
+state: the script reads its own earlier ones.
+
 This shows that the patched app starts. It cannot show that each patch
 still does its job, because most apps need a sign-in or a real device for
 that.
 
     python3 .github/scripts/launch_check.py app-updates --issues
+
+With --pending and the API level of the emulator, it launches nothing and
+prints whether any app needs a launch, so the workflow can leave the emulator
+off.
 """
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import subprocess
+import sys
 import time
 import zipfile
 from pathlib import Path
@@ -166,20 +179,119 @@ def verdict(package, wait, running, log, restarted, translated=False):
     return f"opened and was still running after {wait} seconds"
 
 
-def comment(name, version, text, needs_review):
+FAILURES = ("crashed", "closed", "did not install")
+
+# The account the workflow comments with. Anyone can comment on an issue, so
+# only its comments count as earlier results.
+BOT = "github-actions[bot]"
+COMMENT = re.compile(r"Launch check on an Android \S+ emulator: the patched .+? `([^`]+)` (.+)", re.S)
+MARKER = re.compile(r"\n*<!-- launch-check (\{.*?\}) -->\s*$")
+
+
+def gh(*args, stdin=None):
+    return subprocess.run(["gh", *args], input=stdin, capture_output=True, text=True)
+
+
+def find_issue(name, version):
+    """The number of the app's open update issue, or None."""
     title = f"{TITLE_PREFIX}{name} {version}"
-    issues = json.loads(subprocess.run(
-        ["gh", "issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--search", f'in:title "{title}"',
-         "--json", "number,title"], capture_output=True, text=True).stdout or "[]")
-    match = next((i for i in issues if i["title"] == title), None)
-    if match:
-        subprocess.run(["gh", "issue", "comment", str(match["number"]), "--body-file", "-"],
-                       input=text, capture_output=True, text=True)
+    issues = json.loads(gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--search",
+                           f'in:title "{title}"', "--json", "number,title").stdout or "[]")
+    return next((i["number"] for i in issues if i["title"] == title), None)
+
+
+def tested_state(record, apk, api_level):
+    """What a launch result depends on, besides the version: the applied patches,
+    the patched APK's content, and the emulator's API level. Patching the same
+    APK with the same patches gives the same content, so the checksums in the
+    APK's file list are enough to see a change."""
+    patches = sorted((record.get("patches") or {}).get("applied") or [])
+    with zipfile.ZipFile(apk) as z:
+        entries = sorted((i.filename, i.CRC, i.file_size) for i in z.infolist())
+    return {"patches": hashlib.sha256(json.dumps(patches).encode()).hexdigest()[:16],
+            "build": hashlib.sha256(json.dumps(entries).encode()).hexdigest()[:16],
+            "api": str(api_level)}
+
+
+def outcome(result):
+    """The part of a result that is the same when the same thing happens again.
+    A crash log has times and process IDs, and an install error can end in
+    different lines, so only the exception or the install error code counts."""
+    if result.startswith("crashed"):
+        exception = re.search(r"[\w.$]+(?:Exception|Error)\b", result)
+        return f"crashed {exception.group(0) if exception else ''}"
+    if result.startswith("did not install"):
+        code = re.search(r"INSTALL_[A-Z_]+", result)
+        return f"did not install {code.group(0) if code else ''}"
+    return result.splitlines()[0]
+
+
+def previous_result(number, version):
+    """The newest result this script posted on the issue for the version, or None.
+    Its state is empty when the comment is from before the state was recorded."""
+    listing = gh("api", "--paginate", f"repos/{{owner}}/{{repo}}/issues/{number}/comments?per_page=100", "--jq",
+                 f'.[] | select(.user.login == "{BOT}") | {{id, body}} | @json')
+    if listing.returncode != 0:
+        # The app is launched and the result posted. A repeated comment is
+        # better than a crash nobody hears about.
+        print(f"The comments on issue {number} could not be read.", file=sys.stderr, flush=True)
+        return None
+    newest = None
+    for line in listing.stdout.splitlines():
+        comment = json.loads(line)
+        match = COMMENT.match(comment["body"])
+        if match and match.group(1) == version:
+            marker = MARKER.search(comment["body"])
+            newest = {"id": comment["id"], "body": comment["body"],
+                      "result": MARKER.sub("", match.group(2)).strip(),
+                      "state": json.loads(marker.group(1)) if marker else {}}
+    return newest
+
+
+def carries_over(previous, state):
+    """Whether the earlier result still holds, so the app is not launched again.
+    A failure is tried again, since the emulator can be at fault."""
+    return (previous is not None and previous["state"] == state
+            and not previous["result"].startswith((*FAILURES, RESTARTED)))
+
+
+def worth_posting(previous, result, state):
+    """Whether the result says something the newest comment for the version does not."""
+    if previous is None:
+        return True
+    if result == RESTARTED:
+        return False
+    return outcome(result) != outcome(previous["result"]) or patches_changed(previous, state)
+
+
+def patches_changed(previous, state):
+    return bool(previous and previous["state"]) and previous["state"]["patches"] != state["patches"]
+
+
+def with_state(text, state):
+    return f"{MARKER.sub('', text).rstrip()}\n\n<!-- launch-check {json.dumps(state)} -->\n"
+
+
+def report_result(number, previous, record, result, state, android):
+    """Comments on the issue when the result is new, and labels a failure."""
+    needs_review = result.startswith(FAILURES)
+    if worth_posting(previous, result, state):
+        text = f"Launch check on an Android {android} emulator: the patched {record['name']} `{record['latest']}` {result}"
+        if patches_changed(previous, state):
+            text += "\n\nThe applied patches changed since the last result."
         if needs_review:
-            owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
-            subprocess.run(["gh", "issue", "edit", str(match["number"]), "--add-label", REVIEW_LABEL,
-                            "--remove-label", READY_LABEL, *(["--add-assignee", owner] if owner else [])],
-                           capture_output=True, text=True)
+            text += "\n\nThis needs a manual check: open the patched app on a device."
+        gh("issue", "comment", str(number), "--body-file", "-", stdin=with_state(text, state))
+    elif result != RESTARTED and previous["state"] != state:
+        # The same result for a new build. Recording the build in the comment,
+        # which notifies nobody, lets the next run skip the launch.
+        gh("api", "--method", "PATCH", f"repos/{{owner}}/{{repo}}/issues/comments/{previous['id']}", "--input", "-",
+           stdin=json.dumps({"body": with_state(previous["body"], state)}))
+    if needs_review:
+        # app_updates.py resets the label in every run, so a repeated failure needs it again.
+        owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
+        gh("issue", "edit", str(number), "--add-label", REVIEW_LABEL, "--remove-label", READY_LABEL,
+           *(["--add-assignee", owner] if owner else []))
 
 
 def main():
@@ -187,29 +299,47 @@ def main():
     parser.add_argument("report", type=Path, help="the app-updates output folder")
     parser.add_argument("--wait", type=int, default=20)
     parser.add_argument("--issues", action="store_true")
+    parser.add_argument("--pending", metavar="API_LEVEL",
+                        help="launch nothing, and print true when an app needs a launch on this emulator, else false")
     args = parser.parse_args()
 
     results = json.loads((args.report / "app-updates.json").read_text())
     launches = {}
+    pending = False
     lines = ["", "## Launch check", "", "| App | Version | Result |", "|-----|---------|--------|"]
-    if not wait_for_stable_system():
-        print("The emulator's Android system did not stay up for a minute; the results may say so.", flush=True)
-    version = android_version()
+    if args.pending:
+        api_level = args.pending.split(".")[0]  # "37.0" is reported as 37 by the emulator
+    else:
+        if not wait_for_stable_system():
+            print("The emulator's Android system did not stay up for a minute; the results may say so.", flush=True)
+        android = android_version()
+        api_level = adb("shell", "getprop", "ro.build.version.sdk").stdout.strip()
     for r in results:
         apk = args.report / "patched" / str(r.get("patched_apk", ""))
         if not r.get("patched_apk") or not apk.exists():
             continue
-        result = launch(apk, r["package"], args.wait)
-        launches[r["package"]] = {"version": r["latest"], "result": result.splitlines()[0],
-                                  "ok": not result.startswith(("crashed", "closed", "did not install"))}
-        print(f"{r['name']} {r['latest']}: {result.splitlines()[0]}", flush=True)
-        lines.append(f"| {r['name']} | `{r['latest']}` | {result.splitlines()[0]} |")
-        if args.issues:
-            needs_review = result.startswith(("crashed", "closed", "did not install"))
-            note = "\n\nThis needs a manual check: open the patched app on a device." if needs_review else ""
-            comment(r.get("issue_name", r["name"]), r["latest"],
-                    f"Launch check on an Android {version} emulator: the patched {r['name']} `{r['latest']}` {result}{note}\n",
-                    needs_review)
+        state = tested_state(r, apk, api_level)
+        number = find_issue(r.get("issue_name", r["name"]), r["latest"]) if args.issues else None
+        previous = previous_result(number, r["latest"]) if number else None
+        note = ""
+        if carries_over(previous, state):
+            result, note = previous["result"], " (unchanged since an earlier run, not launched again)"
+        elif args.pending:
+            pending = True
+            continue
+        else:
+            result = launch(apk, r["package"], args.wait)
+            if number:
+                report_result(number, previous, r, result, state, android)
+        first = result.splitlines()[0]
+        launches[r["package"]] = {"version": r["latest"], "result": first, "ok": not result.startswith(FAILURES)}
+        print(f"{r['name']} {r['latest']}: {first}{note}", file=sys.stderr if args.pending else sys.stdout, flush=True)
+        lines.append(f"| {r['name']} | `{r['latest']}` | {first}{note} |")
+    if args.pending:
+        print("true" if pending else "false")
+        if pending:
+            # The run on the emulator writes the results of every app.
+            return
     (args.report / "launch.json").write_text(json.dumps(launches, indent=2))
     if len(lines) > 5:
         with open(args.report / "app-updates.md", "a") as summary:
