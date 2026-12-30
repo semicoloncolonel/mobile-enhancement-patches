@@ -16,6 +16,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import semicoloncolonel.mobilestream.patches.citizen.shared.Constants
+import semicoloncolonel.mobilestream.patches.citizen.shared.requireNativeLibs
 
 // Citizen 0.1323.0. The server turns most offers on through settings that the
 // app reads as FeatureConfigValue classes, which keep their names. Each offer's
@@ -179,6 +180,7 @@ val hideUpsellsPatch = bytecodePatch(
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
+    dependsOn(requireNativeLibs)
 
     execute {
         OFFER_SWITCHES.forEach { (config, getter) ->

@@ -13,6 +13,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import semicoloncolonel.mobilestream.patches.citizen.shared.Constants
+import semicoloncolonel.mobilestream.patches.citizen.shared.requireNativeLibs
 import semicoloncolonel.mobilestream.patches.shared.misc.gms.gmsCoreSupportPatch
 import org.w3c.dom.Element
 
@@ -85,5 +86,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     // SHA-1 of the app signing certificate.
     signature = "76a23f554da8e9747a2259e4df14ae324eddf364",
     launcherActivity = "Lsp0n/citizen/splash/SplashActivity;",
-    extraPatches = setOf(renameFileProviderPatch, useOlderSignInPatch),
+    extraPatches = setOf(requireNativeLibs, renameFileProviderPatch, useOlderSignInPatch),
 )

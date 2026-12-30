@@ -16,6 +16,7 @@ import semicoloncolonel.mobilestream.patches.citizen.shared.Constants
 import semicoloncolonel.mobilestream.patches.citizen.shared.LOCATION_HELPER
 import semicoloncolonel.mobilestream.patches.citizen.shared.askForApproximateInsteadOf
 import semicoloncolonel.mobilestream.patches.citizen.shared.removePermission
+import semicoloncolonel.mobilestream.patches.citizen.shared.requireNativeLibs
 
 // Citizen 0.1323.0 follows the phone in the background in three ways:
 //
@@ -74,7 +75,7 @@ val disableBackgroundLocationPatch = bytecodePatch(
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
-    dependsOn(removeBackgroundLocationPatch)
+    dependsOn(requireNativeLibs, removeBackgroundLocationPatch)
 
     execute {
         RegisterLocationUpdatesFingerprint.method.returnEarly()

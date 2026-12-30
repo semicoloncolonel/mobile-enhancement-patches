@@ -6,6 +6,7 @@ import semicoloncolonel.mobilestream.patches.citizen.shared.Constants
 import semicoloncolonel.mobilestream.patches.citizen.shared.FINE_LOCATION
 import semicoloncolonel.mobilestream.patches.citizen.shared.askForApproximateInsteadOf
 import semicoloncolonel.mobilestream.patches.citizen.shared.removePermission
+import semicoloncolonel.mobilestream.patches.citizen.shared.requireNativeLibs
 
 // Android gives an app without ACCESS_FINE_LOCATION a position that is accurate
 // to about 3 square kilometers. See LocationPermissions for how the app's
@@ -24,7 +25,7 @@ val useApproximateLocationPatch = bytecodePatch(
 ) {
     category("Privacy")
     compatibleWith(Constants.COMPATIBILITY)
-    dependsOn(removePreciseLocationPatch)
+    dependsOn(requireNativeLibs, removePreciseLocationPatch)
 
     execute { askForApproximateInsteadOf(FINE_LOCATION) }
 }
