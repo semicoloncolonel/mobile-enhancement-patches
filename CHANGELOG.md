@@ -1,3 +1,10 @@
+# [1.5.0-dev.21](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.20...v1.5.0-dev.21) (2026-12-30)
+
+
+### Features
+
+* **Kontan:** Add ad, privacy, and sign-in patches ([f2efb2e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/f2efb2e2799785b36564c432fa4f08ef5239c1f5))
+
 # [1.5.0-dev.20](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.19...v1.5.0-dev.20) (2026-12-30)
 
 
