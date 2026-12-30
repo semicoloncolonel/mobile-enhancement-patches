@@ -17,6 +17,8 @@ val blockAnalyticsPatch = bytecodePatch(
 
     dependsOn(analyticsKillSwitchesPatch)
 
+    extendWith("extensions/extension.mpe")
+
     execute {
         blockTrackers()
     }
