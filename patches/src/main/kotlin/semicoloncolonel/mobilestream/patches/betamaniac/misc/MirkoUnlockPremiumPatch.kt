@@ -2,15 +2,13 @@ package semicoloncolonel.mobilestream.patches.betamaniac.misc
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
+import semicoloncolonel.mobilestream.patches.betamaniac.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
-// Beta Maniac 0.17.0 (versionCode 161).
+// Beta Maniac 0.18.0 (versionCode 164).
 //
 // Premium is a local SharedPreferences flag "key_pro_plan" (default false).
 // The check lives in an R8-obfuscated class that reads the boolean and is
@@ -23,17 +21,9 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 // launches LicenseActivity and kills the process. LicenseResponseHelper
 // validates the RSA signature. Both are neutralized.
 
-private val COMPATIBILITY = Compatibility(
-    name = "Beta Maniac",
-    packageName = "it.mirko.beta",
-    apkFileType = ApkFileType.APKM,
-    appIconColor = 0xFF5722,
-    targets = listOf(AppTarget(version = "0.17.0", versionCode = 161))
-)
-
 internal object ProPlanFingerprint : Fingerprint(
     returnType = "Z",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
     filters = listOf(
         string("key_pro_plan"),
@@ -67,7 +57,7 @@ val mirkoUnlockPremiumPatch = bytecodePatch(
     description = "Unlocks premium in Beta Maniac by forcing the pro-plan flag true and neutralizing PairIP license checks.",
 ) {
     category("Premium")
-    compatibleWith(COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY)
 
     execute {
         // Force key_pro_plan reader to always return true.
