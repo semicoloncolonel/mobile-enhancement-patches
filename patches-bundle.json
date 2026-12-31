@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T10:02:18",
-  "description": "# [1.5.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.30...v1.5.0-dev.31) (2026-12-31)\n\n\n### Bug Fixes\n\n* testing Costco 26.12.2, Fox News 5.55.1, NewsBreak 26.53.0 ([1ddaa2d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1ddaa2d9a89cf4dcfe73327089c4f607393b9aea))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.31/patches-1.5.0-dev.31.mpp",
+  "created_at": "2026-12-31T21:19:49",
+  "description": "# [1.5.0-dev.32](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.31...v1.5.0-dev.32) (2026-12-31)\n\n\n### Bug Fixes\n\n* testing Koupon 3.1.12 ([8181e74](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8181e74b198e3ff4c05f3075a74fadc5c6181c59))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.32/patches-1.5.0-dev.32.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.31",
+  "version": "1.5.0-dev.32",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
