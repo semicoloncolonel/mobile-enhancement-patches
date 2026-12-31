@@ -1,3 +1,10 @@
+# [1.5.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.30...v1.5.0-dev.31) (2026-12-31)
+
+
+### Bug Fixes
+
+* testing Costco 26.12.2, Fox News 5.55.1, NewsBreak 26.53.0 ([1ddaa2d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1ddaa2d9a89cf4dcfe73327089c4f607393b9aea))
+
 # [1.5.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.29...v1.5.0-dev.30) (2026-12-31)
 
 

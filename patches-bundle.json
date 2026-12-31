@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T03:33:18",
-  "description": "# [1.5.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.29...v1.5.0-dev.30) (2026-12-31)\n\n\n### Features\n\n* **GTA 6 Life:** Add ad, upsell, and privacy patches ([363ae3a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/363ae3a775bbd40c9b8863f70a17d64fd1ce255f))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.30/patches-1.5.0-dev.30.mpp",
+  "created_at": "2026-12-31T10:02:18",
+  "description": "# [1.5.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.30...v1.5.0-dev.31) (2026-12-31)\n\n\n### Bug Fixes\n\n* testing Costco 26.12.2, Fox News 5.55.1, NewsBreak 26.53.0 ([1ddaa2d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1ddaa2d9a89cf4dcfe73327089c4f607393b9aea))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.31/patches-1.5.0-dev.31.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.30",
+  "version": "1.5.0-dev.31",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
