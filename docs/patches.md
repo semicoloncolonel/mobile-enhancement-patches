@@ -67,6 +67,8 @@ Everything runs on the device, inside the patched app. The patches do not send d
 
 **Block ads** (CARROT Weather) removes the app's own banner for its Premium membership from the forecast, daily details, alerts, location search, and secret locations screens.
 
+**Block ads** (GTA 6 Life) removes the banner above the tab bar, the ad cards in lists and articles, and the full-screen ads. It turns on the ad-free mode that the app uses in some countries, so the ad networks never start and the app does not ask for ad consent.
+
 **Block ads** (Bumble and Bumble For Friends) removes the Google banner, native, and full-screen ads. Each ad request returns no ad, as it does when none is available. It is off by default and not yet confirmed on a device.
 
 **Remove ads** (Taimi) removes the ad cards, including video ads, that appear between the profiles you swipe. It is off by default and not yet confirmed on a device.
@@ -105,6 +107,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide prompts and pop-ups | ABC News | **Notification and location requests**: The full-screen requests on the home screen. You can still allow both in Android's settings. **Tips**: The bubbles on the home screen that point out features. **Setup reminder**: The setup screens that come back after you leave them early. **Update prompt**: The suggested update screen. A required update still shows. Only the notification request is confirmed on a device. |
 | Hide premium upsells | Beta Maniac | The Premium offer during setup and the purchase screen, which cannot sell to a patched app. Paid features stay locked. The setup offer is not yet confirmed on a device. |
 | Hide premium upsells | CARROT Weather | The Premium entry in the menu and the purchase screen, which cannot sell to a patched app. Tapping a Premium feature does nothing. Adding a widget shows a message that widgets need Premium. |
+| Hide premium upsells | GTA 6 Life | The offers to remove ads, the requests for tips, and their purchase sheets, which cannot sell to a patched app. Restore purchase stays in Settings. |
 | Hide prompts and pop-ups | iHeartRadio | **Tips**: The tooltips that point out features. **Update prompt**: The optional update dialog at launch. A required update still shows. Experimental, and not yet confirmed on a device. |
 | Hide prompts and pop-ups | MS NOW | **Surveys**: The survey pop-ups. **Update prompt**: The optional update notice. A required update still shows. Experimental, and not yet confirmed on a device. |
 | Hide prompts and pop-ups | theScore | **Rating card**: The app's own card that asks for a rating. **Betting promotions**: The announcements for theScore Bet. Experimental, and not yet confirmed on a device. |
@@ -268,6 +271,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Fox Local: AppsFlyer, comScore, Conviva, Mux, Nielsen, Datadog, LiveRamp, and Fox's own ad and app analytics. Braze, which sends the breaking-news alerts, is left alone.
 - Fox News: Adobe, AppsFlyer, Chartbeat, comScore, Nielsen, and Fox's own ad telemetry and ad-ID graph.
 - Fox One: AppsFlyer, Braze, Conviva, comScore, Adobe Analytics, Nielsen, Mux, Datadog, Segment, and Contentsquare session replay.
+- GTA 6 Life: Sentry, the app's own usage counts, and its reports of the first launch and later visits. It also removes the advertising ID permissions. News alerts are left alone.
 - HBO Max: Branch, Braze, comScore, AppsFlyer, and MediaMelon.
 - Hinge: AppsFlyer and Split's event logging. Split's feature flags, and Hinge's own data collection, which shares servers with the app, are left alone.
 - Hulu: AppsFlyer, Adobe Analytics, Conviva, and Nielsen.
@@ -424,7 +428,7 @@ These patches are off by default. Hide device identifiers works on any app, so i
 | Patch | App | Why |
 |-----|-----|-----|
 | Bypass tamper protection | Netflix | Netflix closes a few seconds after it opens when it is not signed by Netflix, which includes every patched copy. A bundled native library stops that, so the app runs and plays without root. Every other Netflix patch needs it. |
-| Disable Pairip license check | DealNews, DealSeek, Fetch Rewards, Fox One, Kontan, Moviebase, National Forests & Grasslands, RetailMeNot, White House | Google's Pairip check blocks any copy not installed from the Play Store, which includes every patched app. |
+| Disable Pairip license check | DealNews, DealSeek, Fetch Rewards, Fox One, GTA 6 Life, Kontan, Moviebase, National Forests & Grasslands, RetailMeNot, White House | Google's Pairip check blocks any copy not installed from the Play Store, which includes every patched app. |
 | Disable signature check | CBS News | CBS News erases its data and closes when it is not signed by CBS. This also skips its block on rooted phones. |
 | Fix media connection crash | NPR | NPR closes when Android Auto, the Google app, or another approved player connects with a signature the app does not expect. The connection is refused or allowed instead. |
 | Rename shared permissions | Amazon Alexa, Prime Video | Lets Amazon Shopping and other Amazon apps install beside the patched app. |
