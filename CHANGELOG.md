@@ -1,3 +1,10 @@
+# [1.5.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.29...v1.5.0-dev.30) (2026-12-31)
+
+
+### Features
+
+* **GTA 6 Life:** Add ad, upsell, and privacy patches ([363ae3a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/363ae3a775bbd40c9b8863f70a17d64fd1ce255f))
+
 # [1.5.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.28...v1.5.0-dev.29) (2026-12-30)
 
 
