@@ -1,3 +1,10 @@
+# [1.5.0-dev.36](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.35...v1.5.0-dev.36) (2027-01-01)
+
+
+### Features
+
+* **AccuWeather:** Add Faster launch ([f5a6b85](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/f5a6b85dc33d2dbf2d1524ff4aac59304750d61e))
+
 # [1.5.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.34...v1.5.0-dev.35) (2027-01-01)
 
 
