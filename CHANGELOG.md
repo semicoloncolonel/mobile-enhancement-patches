@@ -1,3 +1,12 @@
+# [1.5.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.32...v1.5.0-dev.33) (2027-01-01)
+
+
+### Features
+
+* **AccuWeather:** Add Unlock Premium+ ([1b83cec](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1b83cec8b67b1be956dd0ebd85cb91332c423bce))
+* Add AccuWeather and Red Cross Emergency ([e565840](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e565840481f0e7d02ea8c5b235599254745d20e7))
+* **FEMA:** Save offline content faster and keep maps offline ([6d186a9](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6d186a9cc16d4240c1e451c0768025724e1440e0))
+
 # [1.5.0-dev.32](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.31...v1.5.0-dev.32) (2026-12-31)
 
 
