@@ -16,4 +16,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     // Google Maps refuses a re-signed app, so the shelter map is blank without
     // GmsCore. Alerts do not need it: see FixAlertsPatch.
     required = true,
+    extraPatches = setOf(Constants.REQUIRE_NATIVE_LIBS),
 )
