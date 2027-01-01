@@ -17,6 +17,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Runs the two shortcuts from the app's long-press menu:
@@ -38,6 +42,7 @@ public final class OfflineSaveService extends Service {
     private static final String TAG = OfflineStore.TAG;
     private static final String CHANNEL = "msp_offline_content";
     private static final int NOTIFICATION = 7301;
+    private static final int IMAGE_DOWNLOADS = 4;
 
     // Every feed the app reads for its Prepare, Recover, and home screens.
     private static final String[] FEEDS = {
@@ -58,6 +63,8 @@ public final class OfflineSaveService extends Service {
             "https://m.fema.gov/feeds/callout-settings",
             "https://m.fema.gov/es/feeds/callout-settings",
             "https://m.fema.gov/whats-new",
+            "https://m.fema.gov/dynamic-modal-content",
+            "https://m.fema.gov/es/dynamic-modal-content",
             "https://www.fema.gov/fema-mobile-home-page-features-en",
             "https://www.fema.gov/fema-mobile-home-page-features-es",
             "https://www.fema.gov/fema-mobile-faq-en",
@@ -148,12 +155,24 @@ public final class OfflineSaveService extends Service {
         for (String url : urls) {
             if (!OfflineStore.image(this, url).isFile()) missing.add(url);
         }
-        int saved = 0;
-        for (int i = 0; i < missing.size(); i++) {
-            if (i % 10 == 0) notify(progress("Saving images", i, missing.size()));
-            if (OfflineStore.fetchImage(this, missing.get(i))) saved++;
+        // There are more than a thousand images, so a few download at once.
+        AtomicInteger saved = new AtomicInteger();
+        AtomicInteger done = new AtomicInteger();
+        ExecutorService downloads = Executors.newFixedThreadPool(IMAGE_DOWNLOADS);
+        for (String url : missing) {
+            downloads.execute(() -> {
+                if (OfflineStore.fetchImage(this, url)) saved.incrementAndGet();
+                int count = done.incrementAndGet();
+                if (count % 10 == 0) notify(progress("Saving images", count, missing.size()));
+            });
         }
-        return saved;
+        downloads.shutdown();
+        try {
+            downloads.awaitTermination(1, TimeUnit.HOURS);
+        } catch (InterruptedException ex) {
+            downloads.shutdownNow();
+        }
+        return saved.get();
     }
 
     private boolean online() {
