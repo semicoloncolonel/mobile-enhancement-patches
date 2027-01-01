@@ -1,3 +1,10 @@
+# [1.5.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.33...v1.5.0-dev.34) (2027-01-01)
+
+
+### Bug Fixes
+
+* **Red Cross Emergency:** Refuse incomplete APKs in GmsCore support ([e233a54](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e233a54dd189e8ca173ea043c59ae20556a84037))
+
 # [1.5.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.32...v1.5.0-dev.33) (2027-01-01)
 
 

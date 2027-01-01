@@ -1,8 +1,8 @@
 {
-  "created_at": "2027-01-01T00:24:47",
-  "description": "# [1.5.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.32...v1.5.0-dev.33) (2027-01-01)\n\n\n### Features\n\n* **AccuWeather:** Add Unlock Premium+ ([1b83cec](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1b83cec8b67b1be956dd0ebd85cb91332c423bce))\n* Add AccuWeather and Red Cross Emergency ([e565840](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e565840481f0e7d02ea8c5b235599254745d20e7))\n* **FEMA:** Save offline content faster and keep maps offline ([6d186a9](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6d186a9cc16d4240c1e451c0768025724e1440e0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.33/patches-1.5.0-dev.33.mpp",
+  "created_at": "2027-01-01T00:28:04",
+  "description": "# [1.5.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.33...v1.5.0-dev.34) (2027-01-01)\n\n\n### Bug Fixes\n\n* **Red Cross Emergency:** Refuse incomplete APKs in GmsCore support ([e233a54](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e233a54dd189e8ca173ea043c59ae20556a84037))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.34/patches-1.5.0-dev.34.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.33",
+  "version": "1.5.0-dev.34",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }
