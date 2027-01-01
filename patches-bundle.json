@@ -1,8 +1,8 @@
 {
-  "created_at": "2027-01-01T00:28:04",
-  "description": "# [1.5.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.33...v1.5.0-dev.34) (2027-01-01)\n\n\n### Bug Fixes\n\n* **Red Cross Emergency:** Refuse incomplete APKs in GmsCore support ([e233a54](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/e233a54dd189e8ca173ea043c59ae20556a84037))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.34/patches-1.5.0-dev.34.mpp",
+  "created_at": "2027-01-01T00:40:50",
+  "description": "# [1.5.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.34...v1.5.0-dev.35) (2027-01-01)\n\n\n### Bug Fixes\n\n* **AccuWeather:** Anchor Unlock Premium+ on Success class ([5f1c74e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5f1c74e6446502bbe3576f7060358ca39c5e7888))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.5.0-dev.35/patches-1.5.0-dev.35.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.34",
+  "version": "1.5.0-dev.35",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

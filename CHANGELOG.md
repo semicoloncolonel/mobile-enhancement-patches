@@ -1,3 +1,10 @@
+# [1.5.0-dev.35](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.34...v1.5.0-dev.35) (2027-01-01)
+
+
+### Bug Fixes
+
+* **AccuWeather:** Anchor Unlock Premium+ on Success class ([5f1c74e](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/5f1c74e6446502bbe3576f7060358ca39c5e7888))
+
 # [1.5.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.5.0-dev.33...v1.5.0-dev.34) (2027-01-01)
 
 
