@@ -639,6 +639,7 @@
 # overwritten at patch time, so they must not be inlined.
 -keep class semicoloncolonel.mobilestream.extension.accuweather.KetchPrivacy { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.accuweather.AccuWeatherWebFilter { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.accuweather.LaunchLocation { public static *; }
 
 # Red Cross Emergency: "Save shelters for offline use". Called only from
 # injected smali in EocManager.getEocFacilities.

@@ -10,6 +10,7 @@ Patched apps are re-signed, not signed with the developer's key, which is detect
 
 | App | Issue | Cause or workaround |
 |-----|-------|---------------------|
+| AccuWeather | The screen stays blank for about 30 seconds when the app opens, or it opens with an old location. | The app looks for your location before it shows anything, and the official app does the same. With Faster launch on, it opens with your last location after about 3 seconds. To help it find your location sooner, turn on Google Location Accuracy in Android's location settings. If you do not need your current location, deny the app location access. |
 | Amazon Shopping | With Android's forced dark mode on, pictures look dimmed. | Forced dark mode darkens apps that have no dark theme of their own, and the official app looks the same. Turn off forced dark mode for Amazon Shopping. Amazon's own dark theme is not finished in the supported versions, so the patches cannot turn it on. |
 | AMC+ | Skip launch video is not offered for 3.10.0, or it fails on 3.10.0 with an older release of the patches. | 3.10.0 opens without the AMC+ logo video, so it does not need the patch. Update the patches, which offer it only for 1.8.62.1. |
 | AMC+ | Subscribing or starting a free trial in the patched app does not work. | Purchases go through Google Play Billing, which does not work in a re-signed app. Subscribe in the official app or on the AMC+ website, then sign in to the patched app. |
