@@ -13,22 +13,19 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.accuweather.shared.Constants
-import java.lang.reflect.Field
 import java.lang.reflect.ParameterizedType
 
-// AccuWeather 21.2.3. The app builds a set of active SKUs from the storefront
-// response and Play Billing, then feature gates check that set for PREMIUM_PLUS.
-// This forces the set that the gates see to contain PREMIUM_PLUS, and clears the
-// storefront set so no mismatch dialog appears. Server-side content may still
-// be withheld.
+// AccuWeather 21.2.3. Feature gates check the set returned by the Success
+// wrapper for PREMIUM_PLUS. This forces that set to contain the SKU.
+// The original class-finder for the subscription flow no longer matches;
+// this version anchors on the Success toString and the SKU class instead.
 
 private fun MutableMethod.ensureRegisters(needed: Int) {
     val impl = implementation ?: return
     if (impl.registerCount >= needed) return
     val field = MutableMethodImplementation::class.java.declaredFields
         .firstOrNull { it.type == Int::class.javaPrimitiveType }
-        ?.apply { isAccessible = true }
-        ?: return
+        ?.apply { isAccessible = true } ?: return
     field.setInt(impl, needed)
 }
 
@@ -41,8 +38,7 @@ private fun MutableMethod.clearBody() {
             val arg = generic.actualTypeArguments.firstOrNull() ?: return@firstOrNull false
             arg.typeName.startsWith(BuilderTryBlock::class.java.name)
         }
-        ?.apply { isAccessible = true }
-        ?: return
+        ?.apply { isAccessible = true } ?: return
     @Suppress("UNCHECKED_CAST")
     (field.get(impl) as MutableList<*>).clear()
     val n = impl.instructions.toList().size
@@ -59,28 +55,13 @@ val unlockPremiumPlusPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        val subFlowClass = classDefByStrings("loginManager")
-            .intersect(classDefByStrings("Bearer ").toSet())
-            .intersect(classDefByStrings("uploadSubscriptionsToStorefrontUseCase").toSet())
-            .firstOrNull()
-            ?: throw PatchException("AccuWeather: subscription flow class not found")
-
-        val buildSubSet = mutableClassDefBy(subFlowClass).methods
-            .firstOrNull { m ->
-                AccessFlags.PRIVATE.isSet(m.accessFlags) &&
-                    !AccessFlags.STATIC.isSet(m.accessFlags) &&
-                    m.returnType == "Ljava/util/Set;" &&
-                    m.parameterTypes.size == 1 &&
-                    m.parameterTypes[0] == "Ljava/util/List;"
-            }
-            ?: throw PatchException("AccuWeather: buildSubscriptionSet not found")
-
         val skuClass = classDefByStrings("ActiveSubscription(userEntitlement=").firstOrNull()
             ?: throw PatchException("AccuWeather: SKU class not found")
         val skuType = skuClass.type
 
         val skuCtor = skuClass.methods.firstOrNull { m ->
-            m.name == "<init>" && m.parameterTypes.size == 2 && m.parameterTypes[1] == "Ljava/lang/String;"
+            m.name == "<init>" && m.parameterTypes.size == 2 &&
+                m.parameterTypes[1] == "Ljava/lang/String;"
         } ?: throw PatchException("AccuWeather: SKU constructor not found")
         val tierEnumType = skuCtor.parameterTypes[0].toString()
 
@@ -94,7 +75,7 @@ val unlockPremiumPlusPatch = bytecodePatch(
         }
         if (ppIdx < 0) throw PatchException("AccuWeather: PREMIUM_PLUS string not found")
 
-        val premiumPlusField = clinit.drop(ppIdx + 1).take(6)
+        val premiumPlusField = clinit.drop(ppIdx + 1).take(8)
             .firstOrNull { instr ->
                 instr.opcode == Opcode.SPUT_OBJECT &&
                     ((instr as? ReferenceInstruction)?.reference as? FieldReference)?.type == tierEnumType
@@ -104,14 +85,6 @@ val unlockPremiumPlusPatch = bytecodePatch(
 
         val premiumPlusSmali = "sget-object v1, ${premiumPlusField.definingClass}->${premiumPlusField.name}:${premiumPlusField.type}"
         val skuCtorDesc = "$skuType-><init>($tierEnumType Ljava/lang/String;)V"
-
-        buildSubSet.clearBody()
-        buildSubSet.ensureRegisters(2)
-        buildSubSet.addInstructions(0, """
-            invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
-            move-result-object v0
-            return-object v0
-        """)
 
         val successClass = classDefByStrings("Success(active=").firstOrNull()
             ?: throw PatchException("AccuWeather: Success class not found")
