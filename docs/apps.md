@@ -171,7 +171,7 @@ Whatever the source, check that the version matches the table, and that the vers
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
-| AccuWeather | Block AccuWeather analytics & tracking<br>Block ads<br>Fix alerts<br>Hide premium upsells<br>Unlock Premium+ (experimental, off by default) | `21.2.3-1-rc`<br>`21.2.1-1-rc` | Google Play, or a full bundle | 12/31/26 |
+| AccuWeather | Block AccuWeather analytics & tracking<br>Block ads<br>Faster launch<br>Fix alerts<br>Hide premium upsells<br>Unlock Premium+ (experimental, off by default) | `21.2.3-1-rc`<br>`21.2.1-1-rc` | Google Play, or a full bundle | 12/31/26 |
 | Amazon Alexa | Block Amazon Alexa analytics & tracking (experimental)<br>Disable Bugsnag (experimental)<br>Rename shared permissions | `2.2.739222.0` | Google Play, or a full bundle. Not a single `.apk` | 12/23/26 |
 | Beta Maniac | Disable Pairip license check<br>Hide premium upsells<br>GmsCore support (off by default)<br>Unlock Premium (off by default) | `0.19.0`<br>`0.18.0`<br>`0.17.0` | Google Play, or a full bundle | 12/30/26 |
 | CARROT Weather | Block ads<br>Hide premium upsells<br>Block CARROT Weather analytics & tracking (experimental, off by default) | `2.5.2` | Google Play, or a full bundle | 12/29/26 |
