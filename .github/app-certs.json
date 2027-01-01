@@ -11,6 +11,9 @@
   "com.abc.abcnews": [
     "84ffa7412f76777e76a22f5b51874e012bd81607110c1b2bda3e6008c4bc75be"
   ],
+  "com.accuweather.android": [
+    "46120af63fcc75ca5844d181a87c66e284cb0e1d6b7f7fa56d3254720ba68e02"
+  ],
   "com.aljazeera.mobile": [
     "a4df3413cdd0f70ef4b8d2191bf99c0b6d6900712d7924ceb92d6c4e77ff05d3"
   ],
@@ -70,6 +73,10 @@
   ],
   "com.costco.app.android": [
     "cec08537be5151905759a0e0301669582eff8e6b98b6676bbd0a654a535245fc"
+  ],
+  "com.cube.arc.hzd": [
+    "0d544ce9087e183ea4e1036c30f641fb48a7caba667642ba27f8863ea48ab8d0",
+    "9717510c6097fb8e723f9811e12d64f16ef6a7c81918ad3940b0dd84b2c60b55"
   ],
   "com.cvs.launchers.cvs": [
     "37bff7c0ee776177f0fdcb98bca438901149533e4cb82fbcfc948222cbc11050"

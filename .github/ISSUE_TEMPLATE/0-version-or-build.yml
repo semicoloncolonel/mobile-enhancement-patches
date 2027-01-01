@@ -36,6 +36,7 @@ body:
       options:
         - "7-Eleven"
         - "ABC News"
+        - "AccuWeather"
         - "Al Jazeera"
         - "Amazon Alexa"
         - "Amazon Shopping"
@@ -121,6 +122,7 @@ body:
         - "Pluto TV"
         - "Prime Video"
         - "Recreation.gov"
+        - "Red Cross Emergency"
         - "RetailMeNot"
         - "Reuters"
         - "Sam's Club"

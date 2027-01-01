@@ -38,11 +38,14 @@ final class OfflineStore {
     static final String TAG = "MSP-FEMA-CACHE";
     private static final String DIR = "msp-offline-cache";
     private static final String[] CONTENT_HOSTS = {"m.fema.gov", "www.fema.gov", "fema.gov"};
+    // The guides' main pictures are on Ready.gov, FEMA's preparedness site.
+    private static final String[] IMAGE_HOSTS = {"www.ready.gov", "ready.gov"};
     private static final String[] IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"};
     private static final Pattern IMAGE_URL = Pattern.compile(
             // Saved JSON escapes slashes as \/, so backslashes are allowed in the path.
-            "https?:(?:\\\\?/){2}(?:m\\.|www\\.)?fema\\.gov[^\"'\\s<>]*?\\.(?:jpe?g|png|gif|webp|svg)",
+            "https?:(?:\\\\?/){2}(?:(?:m\\.|www\\.)?fema|(?:www\\.)?ready)\\.gov[^\"'\\s<>]*?\\.(?:jpe?g|png|gif|webp|svg)",
             Pattern.CASE_INSENSITIVE);
+    private static final String SCRIPTS = "public/assets";
     private static final int TIMEOUT_MS = 20_000;
 
     private OfflineStore() {
@@ -52,6 +55,14 @@ final class OfflineStore {
         if (host == null) return false;
         for (String contentHost : CONTENT_HOSTS) {
             if (contentHost.equalsIgnoreCase(host)) return true;
+        }
+        return false;
+    }
+
+    static boolean isImageHost(String host) {
+        if (isContentHost(host)) return true;
+        for (String imageHost : IMAGE_HOSTS) {
+            if (imageHost.equalsIgnoreCase(host)) return true;
         }
         return false;
     }
@@ -123,9 +134,21 @@ final class OfflineStore {
         return requests;
     }
 
-    /** Image URLs referenced by any saved page. */
+    /** Image URLs referenced by the app's own scripts and by any saved page. */
     static Set<String> referencedImages(Context context) {
         Set<String> urls = new LinkedHashSet<>();
+        try {
+            String[] scripts = context.getAssets().list(SCRIPTS);
+            for (String script : scripts == null ? new String[0] : scripts) {
+                if (!script.endsWith(".js")) continue;
+                try (InputStream in = context.getAssets().open(SCRIPTS + "/" + script)) {
+                    Matcher matcher = IMAGE_URL.matcher(new String(readAll(in), StandardCharsets.UTF_8));
+                    while (matcher.find()) urls.add(matcher.group());
+                }
+            }
+        } catch (Exception ex) {
+            Log.w(TAG, "could not scan the app's scripts", ex);
+        }
         File[] files = dir(context).listFiles((d, name) -> name.endsWith(".json"));
         if (files == null) return urls;
         for (File file : files) {

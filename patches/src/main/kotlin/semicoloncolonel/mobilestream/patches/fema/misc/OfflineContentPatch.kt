@@ -23,12 +23,13 @@ import semicoloncolonel.mobilestream.patches.fema.shared.Constants
 // those pages are empty without a connection. The plugin's request runs in
 // CapacitorHttp$1.run(); its call to HttpRequestHandler.request() now goes
 // through OfflineCache, which saves each successful GET from FEMA's content
-// hosts and returns the saved copy when the request fails.
+// hosts and returns the saved copy when the request fails or is slow.
 //
 // The guides' images load in the web view, not through the plugin.
 // BridgeWebViewClient.shouldInterceptRequest() answers only for the app's
 // own files, so for every other request its null result now goes through
-// ImageCache, which saves FEMA's images and serves the saved copies.
+// ImageCache, which saves the images from FEMA and Ready.gov and serves the
+// saved copies.
 //
 // The resource patch adds two shortcuts to the app icon's long-press menu,
 // "Save everything" and "Refresh saved content", which run OfflineSaveService
@@ -40,6 +41,16 @@ private const val OFFLINE_CACHE = "$EXTENSION/OfflineCache;"
 private const val IMAGE_CACHE = "$EXTENSION/ImageCache;"
 private const val EXTENSION_CLASSES = "semicoloncolonel.mobilestream.extension.fema"
 private const val SHORTCUTS = "msp_offline_shortcuts"
+private const val LEAFLET = "assets/leaflet"
+private val LEAFLET_FILES = listOf(
+    "LICENSE",
+    "leaflet.css",
+    "images/layers.png",
+    "images/layers-2x.png",
+    "images/marker-icon.png",
+    "images/marker-icon-2x.png",
+    "images/marker-shadow.png",
+)
 private const val FEMA_PACKAGE = "gov.fema.mobile.android"
 
 internal object CapacitorHttpRunFingerprint : Fingerprint(
@@ -133,6 +144,33 @@ private val offlineShortcutsPatch = resourcePatch {
     }
 }
 
+// The start page loads the Leaflet map library's script and styles from
+// unpkg.com, and the page waits for them. Without a connection the app starts
+// slowly and its maps have no layout or markers. The app's own script already
+// contains Leaflet 1.9.4, so the outside script goes, and the matching styles
+// and marker images are added to the app.
+private val bundledLeafletPatch = resourcePatch {
+    execute {
+        val page = get("assets/public/index.html")
+        val html = page.readText()
+        val script = Regex("""<script src="https://unpkg\.com/leaflet@[^>]*></script>""")
+        val styles = Regex("""<link rel="stylesheet" href="https://unpkg\.com/leaflet@[^>]*>""")
+        if (!script.containsMatchIn(html) || !styles.containsMatchIn(html)) {
+            throw PatchException("FEMA: Leaflet is no longer loaded from unpkg.com")
+        }
+        page.writeText(
+            html.replace(script, "").replace(styles, "<link rel=\"stylesheet\" href=\"/$LEAFLET/leaflet.css\">"),
+        )
+        LEAFLET_FILES.forEach { name ->
+            val target = get("assets/public/$LEAFLET/$name", false)
+            target.parentFile.mkdirs()
+            val source = object {}.javaClass.getResourceAsStream("/fema/leaflet/$name")
+                ?: throw PatchException("$name is missing from the patch bundle")
+            source.use { input -> target.outputStream().use { input.copyTo(it) } }
+        }
+    }
+}
+
 private fun shortcut(id: String, label: String, action: String) = """
     <shortcut android:shortcutId="$id" android:enabled="true" android:icon="@mipmap/ic_launcher"
         android:shortcutShortLabel="@string/${label}_short" android:shortcutLongLabel="@string/${label}_long">
@@ -150,7 +188,7 @@ val offlineContentPatch = bytecodePatch(
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
 
-    dependsOn(offlineShortcutsPatch)
+    dependsOn(offlineShortcutsPatch, bundledLeafletPatch)
 
     extendWith("extensions/extension.mpe")
 

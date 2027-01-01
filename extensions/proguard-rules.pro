@@ -633,3 +633,18 @@
 # Kontan: called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.kontan.KontanAds { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.kontan.KontanPrompts { public static *; }
+
+# AccuWeather: "Block ads", "Hide premium upsells", and "Block AccuWeather
+# analytics & tracking". Called only from injected smali. The switches are
+# overwritten at patch time, so they must not be inlined.
+-keep class semicoloncolonel.mobilestream.extension.accuweather.KetchPrivacy { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.accuweather.AccuWeatherWebFilter { public static *; }
+
+# Red Cross Emergency: "Save shelters for offline use". Called only from
+# injected smali in EocManager.getEocFacilities.
+-keep class semicoloncolonel.mobilestream.extension.redcross.OfflineShelters { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.redcross.RadarTiles { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.redcross.LocationSearch {
+    public static *;
+    private static void resume(java.lang.Object, java.lang.Object);
+}

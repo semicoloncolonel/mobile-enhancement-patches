@@ -34,7 +34,7 @@ public final class ImageCache {
         try {
             if (!"GET".equalsIgnoreCase(request.getMethod())) return null;
             Uri uri = request.getUrl();
-            if (!OfflineStore.isContentHost(uri.getHost()) || !OfflineStore.isImage(uri)) return null;
+            if (!OfflineStore.isImageHost(uri.getHost()) || !OfflineStore.isImage(uri)) return null;
 
             Context context = context(client);
             if (context == null) return null;
